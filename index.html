@@ -1,4 +1,3 @@
-<span style="display: none;">html</span>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1197,30 +1196,158 @@
         width: 100%;
       }
     }
-      .github-corner-link {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-muted, #a89984);
-      transition: all 0.2s ease;
+
+    /* ================= PREVIOUS BUTTON & DIRECTIONAL SLIDE ================= */
+    .btn-prev {
+      min-width: 148px;
     }
 
-    .github-corner-link:hover {
-      color: var(--accent, #fe8019);
-      border-color: var(--accent, #fe8019);
-      transform: translateY(-1px);
+    .btn-action:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      pointer-events: none;
+      transform: none !important;
+      box-shadow: none;
+    }
+
+    .flashcard-scene.slide-leave-right {
+      transform: translate3d(28px, 0, 0);
+      opacity: 0;
+    }
+
+    .flashcard-scene.slide-enter-left-start {
+      transition: none !important;
+      transform: translate3d(-28px, 0, 0);
+      opacity: 0;
+    }
+
+    /* ================= LEFT-SIDE TAP/CLICK GESTURE ZONE ================= */
+    .left-tap-zone {
+      position: fixed;
+      left: 0;
+      top: 70px;
+      bottom: 120px;
+      width: clamp(42px, 6vw, 84px);
+      z-index: 25;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: pan-y;
+    }
+
+    .left-tap-zone.is-disabled {
+      cursor: default;
+    }
+
+    @media (max-width: 768px) {
+      .btn-prev {
+        min-width: 0;
+      }
+
+      .left-tap-zone {
+        top: 126px;
+        bottom: 76px;
+        width: 34px;
+      }
+    }
+
+    /* ================= UPDATES HEADER BADGE & PATCH MODAL ================= */
+    .nav-btn-updates {
+      gap: 6px;
+    }
+
+    .updates-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D97757;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    #patch-modal .modal-panel {
+      background: #23211E;
+      border: 1px solid #3A3630;
+      color: #F4F0E8;
+      max-width: 470px;
+    }
+
+    #patch-modal .modal-title {
+      color: #F4F0E8;
+    }
+
+    #patch-modal .modal-close {
+      background: #2E2B27;
+      border-color: #3E3A34;
+      color: #C4BDB2;
+    }
+
+    #patch-modal .modal-close:hover {
+      color: #F4F0E8;
+      border-color: #D97757;
+    }
+
+    .patch-version-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #D97757;
+      background: rgba(217, 119, 87, 0.14);
+      border: 1px solid rgba(217, 119, 87, 0.34);
+      padding: 4px 10px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    .patch-intro {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #C4BDB2;
+    }
+
+    .patch-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .patch-item {
+      background: #2B2824;
+      border: 1px solid #3A3630;
+      border-left: 3px solid #D97757;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #EFEAE0;
+    }
+
+    .patch-item strong {
+      color: #F6A285;
+      font-weight: 600;
+    }
+
+    .patch-dismiss-btn {
+      background: #D97757;
+      color: #FFFFFF;
+      border: 1px solid #D97757;
+      min-width: 120px;
+      padding: 10px 20px;
+    }
+
+    .patch-dismiss-btn:hover {
+      background: #C25F3F;
+      border-color: #C25F3F;
     }
   </style>
-
 </head>
 <body>
   <!-- 3D ROTATING FORMULA BACKDROP (GLOBE OR RIBBON) -->
@@ -1261,6 +1388,10 @@
         <div class="progress-pill" id="nav-progress">
           Progress: <strong>1 / 850</strong> cards
         </div>
+        <button class="nav-btn nav-btn-updates" id="open-patch-modal" title="What's New">
+          <span class="updates-dot" aria-hidden="true"></span>
+          <span>Updates</span>
+        </button>
         <button class="nav-btn nav-btn-ai" id="open-ai-modal" title="Generate new cards with Gemini">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/>
@@ -1395,6 +1526,13 @@
       <!-- ACTION CONTROLS -->
       <div class="controls-area">
         <div class="button-row">
+          <button class="btn-action btn-secondary btn-prev" id="btn-prev" disabled aria-label="Previous Card">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+            <span>Previous</span>
+          </button>
           <button class="btn-action btn-secondary" id="btn-flip">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M1 4v6h6"/><path d="M23 20v-6h-6"/>
@@ -1411,7 +1549,7 @@
           </button>
         </div>
         <div class="shortcut-hint">
-          Press <span class="kbd">Space</span> to Flip &bull; <span class="kbd">Right Arrow</span> for Next
+          Press <span class="kbd">Left Arrow</span> for Previous &bull; <span class="kbd">Space</span> to Flip &bull; <span class="kbd">Right Arrow</span> for Next
         </div>
       </div>
     </div>
@@ -1561,6 +1699,44 @@
     </div>
   </div>
 
+  <!-- LEFT-SIDE TAP / CLICK ZONE FOR PREVIOUS CARD -->
+  <button
+    type="button"
+    class="left-tap-zone is-disabled"
+    id="left-tap-zone"
+    aria-label="Go to previous card"
+    title="Previous card"
+  ></button>
+
+  <!-- WHAT'S NEW / PATCH UPDATE MODAL -->
+  <div class="modal-backdrop" id="patch-modal">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="patch-modal-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="patch-modal-title">What’s New in Momentum</h3>
+        <button class="modal-close" id="patch-close-x" data-close="patch-modal" aria-label="Close">✕</button>
+      </div>
+
+      <span class="patch-version-tag">Patch Update • Navigation &amp; Gestures</span>
+
+      <p class="patch-intro">
+        Smooth backward card navigation is now live across both desktop and mobile:
+      </p>
+
+      <ul class="patch-list">
+        <li class="patch-item">
+          <strong>Previous Card Button &amp; Shortcut:</strong> Added a <strong>← Previous</strong> button to the control bar with a card history stack, plus the <strong>Left Arrow</strong> keyboard shortcut.
+        </li>
+        <li class="patch-item">
+          <strong>Left-Side Tap / Click Gesture:</strong> Tap or click along the left edge of the screen on mobile or PC to jump back to your previous card without interrupting card flips or scrolling.
+        </li>
+      </ul>
+
+      <div class="modal-actions">
+        <button class="btn-action patch-dismiss-btn" id="patch-dismiss-btn" type="button">Got it</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PROFILE & STATS MODAL -->
   <div class="modal-backdrop" id="profile-modal">
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
@@ -1646,14 +1822,6 @@
         accent: '#467A5E',
         text: '#1A241E'
       },
-      {
-      id: 'gruvbox-dark',
-      name: 'Gruvbox Dark',
-      bg: '#282828',
-      card: '#32302F',
-      accent: '#FE8019',
-      text: '#EBDBB2'
-    },
       {
         id: 'midnight',
         name: 'Midnight Ink',
@@ -2805,15 +2973,13 @@
     }
 
     const DEFAULT_THEME = {
-  presetId: 'gruvbox-dark',
-  bg: '#282828',
-  card: '#32302F',
-  accent: '#FE8019',
-  text: '#EBDBB2',
-  bgMode: 'globe',
-  bgOpacity: 72
-};
-
+      presetId: 'alabaster',
+      bg: '#F8F6F1',
+      card: '#FFFFFF',
+      accent: '#D97757',
+      text: '#1F1D1A',
+      bgMode: 'globe',
+      bgOpacity: 72
     };
 
     let themeConfig = { ...DEFAULT_THEME, ...loadJSON(STORAGE_KEYS.THEME, {}) };
@@ -2827,6 +2993,8 @@
     let showBookmarksOnly = false;
     let currentCard = null;
     let isFlipped = false;
+    let cardHistory = [];
+    let prevNavLock = false;
 
     // =========================================================================
     // 6. KATEX SAFE RENDERING UTILITIES (HUMAN-READABLE MATH GUARANTEED)
@@ -3051,6 +3219,7 @@
     }
 
     function renderStage() {
+      updatePrevButtonState();
       const stageContainer = document.getElementById('stage-container');
 
       if (!currentCard) {
@@ -3176,6 +3345,10 @@
 
     function nextRandomCard() {
       const next = pickRandomCard(currentCard ? currentCard.id : null);
+      if (next && currentCard) {
+        cardHistory.push(currentCard.id);
+        if (cardHistory.length > 50) cardHistory.shift();
+      }
       currentCard = next;
 
       if (next) {
@@ -3185,7 +3358,52 @@
       renderStage();
     }
 
+    function updatePrevButtonState() {
+      const hasHistory = cardHistory.length > 0;
+      const prevBtn = document.getElementById('btn-prev');
+      const leftZone = document.getElementById('left-tap-zone');
+      if (prevBtn) prevBtn.disabled = !hasHistory;
+      if (leftZone) leftZone.classList.toggle('is-disabled', !hasHistory);
+    }
+
+    function prevCard() {
+      if (prevNavLock || cardHistory.length === 0) return;
+
+      const prevId = cardHistory.pop();
+      const prev = allCards.find((c) => c.id === prevId);
+      if (!prev) {
+        updatePrevButtonState();
+        return;
+      }
+
+      const scene = document.querySelector('.flashcard-scene');
+      if (!scene) {
+        currentCard = prev;
+        renderStage();
+        return;
+      }
+
+      prevNavLock = true;
+      scene.classList.add('slide-leave-right');
+
+      setTimeout(() => {
+        currentCard = prev;
+        renderStage();
+
+        scene.classList.remove('slide-leave-right');
+        scene.classList.add('slide-enter-left-start');
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            scene.classList.remove('slide-enter-left-start');
+            setTimeout(() => { prevNavLock = false; }, 190);
+          });
+        });
+      }, 155);
+    }
+
     function setSubjectFilter(subject) {
+      cardHistory = [];
       activeSubject = subject;
       document.querySelectorAll('.subject-tab').forEach((tab) => {
         tab.classList.toggle('active', tab.dataset.subject === subject);
@@ -3195,6 +3413,7 @@
     }
 
     function toggleBookmarksFilter(forceState = null) {
+      cardHistory = [];
       showBookmarksOnly = forceState !== null ? forceState : !showBookmarksOnly;
       currentCard = pickRandomCard();
       renderStage();
@@ -3326,6 +3545,10 @@
     });
 
     document.getElementById('card-bookmark-btn').addEventListener('click', toggleCurrentBookmark);
+    document.getElementById('btn-prev').addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      prevCard();
+    });
     document.getElementById('btn-flip').addEventListener('click', (e) => {
       e.currentTarget.blur();
       flipCard();
@@ -3336,7 +3559,7 @@
     });
     document.getElementById('toggle-bookmarks').addEventListener('click', () => toggleBookmarksFilter());
 
-    // Keyboard Shortcuts: [Space] to Flip • [Right Arrow] for Next
+    // Keyboard Shortcuts: [Space] to Flip • [Left Arrow] Previous • [Right Arrow] for Next
     document.addEventListener('keydown', (e) => {
       const anyModalOpen = document.querySelector('.modal-backdrop.open');
       if (anyModalOpen) {
@@ -3353,6 +3576,9 @@
       } else if (e.code === 'ArrowRight') {
         e.preventDefault();
         nextRandomCard();
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        prevCard();
       }
     });
 
@@ -3592,6 +3818,69 @@ Return ONLY a valid JSON array of 3 objects. Each object must have these exact k
     });
 
     // =========================================================================
+    // LEFT-SIDE TAP/CLICK GESTURE & PATCH UPDATE MODAL
+    // =========================================================================
+    (() => {
+      const leftZone = document.getElementById('left-tap-zone');
+      if (!leftZone) return;
+
+      let tapX = 0, tapY = 0, suppressZoneClick = false;
+
+      leftZone.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        tapX = e.touches[0].clientX;
+        tapY = e.touches[0].clientY;
+      }, { passive: true });
+
+      leftZone.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = Math.abs(e.changedTouches[0].clientX - tapX);
+        const dy = Math.abs(e.changedTouches[0].clientY - tapY);
+
+        // Ignore vertical scrolls or horizontal swipes
+        if (dx < 12 && dy < 12) {
+          e.preventDefault();
+          suppressZoneClick = true;
+          prevCard();
+          setTimeout(() => { suppressZoneClick = false; }, 350);
+        }
+      });
+
+      leftZone.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (suppressZoneClick) return;
+        prevCard();
+      });
+    })();
+
+    const PATCH_STORAGE_KEY = 'momentum_patch_seen_v2_1';
+    const patchModalEl = document.getElementById('patch-modal');
+
+    function dismissPatchModal() {
+      if (patchModalEl) patchModalEl.classList.remove('open');
+      try {
+        localStorage.setItem(PATCH_STORAGE_KEY, '1');
+      } catch (e) {}
+    }
+
+    document.getElementById('open-patch-modal')?.addEventListener('click', () => {
+      patchModalEl?.classList.add('open');
+    });
+
+    document.getElementById('patch-dismiss-btn')?.addEventListener('click', dismissPatchModal);
+    document.getElementById('patch-close-x')?.addEventListener('click', dismissPatchModal);
+
+    patchModalEl?.addEventListener('click', (e) => {
+      if (e.target === patchModalEl) dismissPatchModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && patchModalEl?.classList.contains('open')) {
+        dismissPatchModal();
+      }
+    });
+
+    // =========================================================================
     // 11. BOOTSTRAP APP
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
@@ -3613,25 +3902,15 @@ Return ONLY a valid JSON array of 3 objects. Each object must have these exact k
         buildBackdropCards();
       };
       boot();
+
+      let patchSeen = false;
+      try { patchSeen = !!localStorage.getItem(PATCH_STORAGE_KEY); } catch (e) {}
+      if (!patchSeen) {
+        setTimeout(() => {
+          patchModalEl?.classList.add('open');
+        }, 350);
+      }
     });
   </script>
-    </script>
-
-  <!-- Floating GitHub Corner Button -->
-  <a
-    href="https://github.com/prathampspspspps/Momentum-1"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="View source on GitHub"
-    class="github-corner-link"
-  >
-    <svg height="20" width="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-    </svg>
-  </a>
 </body>
 </html>
-
-</body>
-</html>
-```
