@@ -1,3 +1,4 @@
+<span style="display: none;">html</span>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,18 +39,9 @@
       --text-muted: #8A847B;
 
       --accent: #D97757;
-      --accent-secondary: #B85A3A;
       --accent-hover: #C25F3F;
-      --accent-contrast: #FFFFFF;
       --accent-soft: rgba(217, 119, 87, 0.11);
       --accent-border: rgba(217, 119, 87, 0.30);
-
-      --glow-primary: rgba(217, 119, 87, 0.16);
-      --glow-secondary: rgba(184, 90, 58, 0.10);
-      --surface-depth: radial-gradient(ellipse at 50% 0%, rgba(217, 119, 87, 0.06), transparent 65%);
-
-      --corner-btn-bg: #3c3836;
-      --corner-btn-fg: #fbf1c7;
 
       --trap-bg: rgba(223, 158, 38, 0.10);
       --trap-border: #DF9E26;
@@ -65,9 +57,9 @@
       --font-serif: 'Newsreader', Georgia, serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
-      --shadow-card: 0 18px 46px -14px rgba(20, 18, 15, 0.16),
-                     0 3px 10px -2px rgba(20, 18, 15, 0.06);
-      --shadow-float: 0 10px 28px -6px rgba(20, 18, 15, 0.14);
+      --shadow-card: 0 18px 46px -14px rgba(20, 18, 15, 0.12),
+                     0 3px 10px -2px rgba(20, 18, 15, 0.05);
+      --shadow-float: 0 10px 28px -6px rgba(20, 18, 15, 0.12);
       --radius-card: 18px;
     }
 
@@ -79,8 +71,6 @@
 
     html, body {
       min-height: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
       background-color: var(--bg-canvas);
       color: var(--text-primary);
       font-family: var(--font-sans);
@@ -93,10 +83,10 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      background-image: var(--surface-depth);
+      overflow-x: hidden;
     }
 
-    /* ================= 3D BACKGROUND STAGE (DESKTOP ONLY) ================= */
+    /* ================= 3D BACKGROUND STAGE (GLOBE & RIBBON) ================= */
     .bg-stage {
       position: fixed;
       inset: 0;
@@ -192,8 +182,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      width: 100%;
-      background: color-mix(in srgb, var(--bg-canvas) 90%, transparent);
+      background: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-hairline);
@@ -201,7 +190,6 @@
 
     .navbar-inner {
       max-width: 1280px;
-      width: 100%;
       margin: 0 auto;
       padding: 0 24px;
       min-height: 64px;
@@ -255,7 +243,6 @@
       border: 1px solid var(--border-hairline);
       padding: 4px;
       border-radius: 999px;
-      max-width: 100%;
     }
 
     .subject-tab {
@@ -272,26 +259,18 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      transition: all 0.18s ease;
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.18s ease,
-                  color 0.18s ease,
-                  box-shadow 0.18s ease;
     }
 
     .subject-tab:hover {
       color: var(--text-primary);
     }
 
-    .subject-tab:active {
-      transform: scale(0.97);
-    }
-
     .subject-tab.active {
       background: var(--bg-card);
       color: var(--text-primary);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
     .subject-dot {
@@ -347,21 +326,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      white-space: nowrap;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.16s ease,
-                  border-color 0.16s ease,
-                  color 0.16s ease;
+      transition: all 0.16s ease;
     }
 
     .nav-btn:hover {
       border-color: var(--border-strong);
       color: var(--text-primary);
-      transform: translate3d(0, -1px, 0);
-    }
-
-    .nav-btn:active {
-      transform: scale(0.97);
     }
 
     .nav-btn.active {
@@ -386,10 +356,9 @@
       padding: 0;
       justify-content: center;
       border-radius: 50%;
-      flex-shrink: 0;
     }
 
-    /* ================= MAIN STAGE & GPU ANIMATIONS ================= */
+    /* ================= MAIN STAGE ================= */
     .stage-wrapper {
       position: relative;
       z-index: 10;
@@ -401,14 +370,7 @@
       padding: 18px 20px 88px;
       max-width: 810px;
       width: 100%;
-      min-width: 0;
       margin: 0 auto;
-    }
-
-    #stage-container {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
     }
 
     .daily-mantra {
@@ -420,68 +382,31 @@
       text-align: center;
       padding: 4px 14px;
       border-radius: 999px;
-      max-width: 100%;
       background: color-mix(in srgb, var(--bg-canvas) 78%, transparent);
+      backdrop-filter: blur(6px);
     }
 
-    /* 3D Flashcard Container with Ambient Glow & Slide Transition */
+    /* 3D Flashcard Container */
     .flashcard-scene {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       perspective: 1400px;
-      position: relative;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
-    }
-
-    .flashcard-scene::before {
-      content: "";
-      position: absolute;
-      inset: -18px -22px;
-      z-index: -1;
-      border-radius: 28px;
-      background:
-        radial-gradient(ellipse at 28% 24%, var(--glow-primary), transparent 60%),
-        radial-gradient(ellipse at 76% 78%, var(--glow-secondary), transparent 60%);
-      filter: blur(26px);
-      opacity: 0.88;
-      pointer-events: none;
-      transition: background 0.3s ease, opacity 0.3s ease;
-    }
-
-    .flashcard-scene.slide-leave {
-      transform: translate3d(-28px, 0, 0);
-      opacity: 0;
-    }
-
-    .flashcard-scene.slide-enter-start {
-      transition: none !important;
-      transform: translate3d(28px, 0, 0);
-      opacity: 0;
     }
 
     .flashcard {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
       position: relative;
       transform-style: preserve-3d;
-      transform: translateZ(0);
-      will-change: transform;
-      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
     }
 
     .flashcard.is-flipped {
-      transform: rotateY(180deg) translateZ(0);
+      transform: rotateY(180deg);
     }
 
     .card-face {
       grid-area: 1 / 1;
-      min-width: 0;
-      max-width: 100%;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       background: var(--bg-card);
@@ -493,12 +418,11 @@
       flex-direction: column;
       justify-content: space-between;
       min-height: 500px;
-      transform: translateZ(0);
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .card-face-back {
-      transform: rotateY(180deg) translateZ(0);
+      transform: rotateY(180deg);
       cursor: default;
     }
 
@@ -507,10 +431,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
-      min-width: 0;
-      max-width: 100%;
       padding-bottom: 15px;
       border-bottom: 1px solid var(--border-hairline);
     }
@@ -524,16 +446,12 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      min-width: 0;
-      overflow-wrap: anywhere;
     }
 
     .card-header-right {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-      max-width: 100%;
     }
 
     .yield-badge {
@@ -544,7 +462,6 @@
       border: 1px solid var(--border-hairline);
       padding: 4px 11px;
       border-radius: 999px;
-      max-width: 100%;
     }
 
     .bookmark-card-btn {
@@ -558,17 +475,12 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.15s ease, border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+      transition: all 0.16s ease;
     }
 
     .bookmark-card-btn:hover {
       border-color: var(--accent-border);
       color: var(--accent);
-    }
-
-    .bookmark-card-btn:active {
-      transform: scale(0.94);
     }
 
     .bookmark-card-btn.saved {
@@ -580,8 +492,6 @@
     /* Card Front Body */
     .card-front-body {
       flex: 1;
-      min-width: 0;
-      max-width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -592,36 +502,28 @@
     }
 
     .card-title-block {
-      width: 100%;
       max-width: 640px;
-      min-width: 0;
     }
 
     .card-title {
       font-family: var(--font-serif);
-      font-size: clamp(20px, 3vw, 29px);
+      font-size: clamp(23px, 3vw, 29px);
       font-weight: 500;
-      line-height: 1.24;
+      line-height: 1.22;
       letter-spacing: -0.015em;
       color: var(--text-primary);
       margin-bottom: 6px;
-      overflow-wrap: break-word;
-      word-wrap: break-word;
     }
 
     .card-subtitle {
       font-size: 13.5px;
       color: var(--text-secondary);
-      line-height: 1.5;
-      overflow-wrap: break-word;
-      word-wrap: break-word;
+      line-height: 1.48;
     }
 
     /* Formula Showcase */
     .formula-box {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       background: var(--bg-subtle);
       border: 1px solid var(--border-hairline);
       border-radius: 14px;
@@ -634,25 +536,17 @@
 
     .formula-display {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       overflow-x: auto;
-      overflow-y: hidden;
-      -webkit-overflow-scrolling: touch;
       padding: 4px 0;
       color: var(--text-primary);
     }
 
     .formula-display .katex-display {
       margin: 0;
-      max-width: 100%;
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: 2px 0;
     }
 
     .formula-display .katex {
-      font-size: clamp(1.02em, 2.2vw, 1.32em);
+      font-size: 1.32em;
     }
 
     .variables-row {
@@ -663,20 +557,14 @@
       padding-top: 10px;
       border-top: 1px dashed var(--border-hairline);
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
     }
 
     .var-item {
       font-size: 12.5px;
       color: var(--text-secondary);
       display: inline-flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
       gap: 4px;
-      max-width: 100%;
-      overflow-wrap: break-word;
     }
 
     .var-item .katex {
@@ -693,14 +581,11 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      overflow: hidden;
     }
 
     .visual-aid-box svg {
       width: 100%;
-      max-width: 100%;
       height: 100%;
-      max-height: 134px;
       overflow: visible;
     }
 
@@ -709,14 +594,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px 12px;
+      gap: 12px;
       padding-top: 13px;
       border-top: 1px solid var(--border-hairline);
       font-size: 12px;
       color: var(--text-muted);
-      min-width: 0;
-      max-width: 100%;
     }
 
     .footer-tested {
@@ -747,8 +629,6 @@
     /* ================= CARD BACK FACE ================= */
     .card-back-body {
       flex: 1;
-      min-width: 0;
-      max-width: 100%;
       display: flex;
       flex-direction: column;
       gap: 13px;
@@ -760,15 +640,13 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      min-width: 0;
     }
 
     .back-title {
       font-family: var(--font-serif);
-      font-size: clamp(19px, 2.5vw, 22px);
+      font-size: 22px;
       font-weight: 500;
       color: var(--text-primary);
-      overflow-wrap: break-word;
     }
 
     .flip-hint-pill {
@@ -778,7 +656,6 @@
       border: 1px solid var(--border-hairline);
       padding: 3px 9px;
       border-radius: 999px;
-      white-space: nowrap;
     }
 
     .callout-box {
@@ -787,8 +664,6 @@
       border: 1px solid transparent;
       border-left-width: 3px;
       text-align: left;
-      min-width: 0;
-      max-width: 100%;
     }
 
     .callout-trick {
@@ -822,15 +697,12 @@
 
     .callout-trick .callout-label { color: var(--accent); }
     .callout-deriv .callout-label { color: var(--text-secondary); }
-    .callout-trap .callout-label { color: #D49217; }
+    .callout-trap .callout-label { color: #B8790A; }
 
     .callout-content {
       font-size: 13.75px;
       line-height: 1.58;
       color: var(--text-primary);
-      overflow-wrap: break-word;
-      word-wrap: break-word;
-      max-width: 100%;
     }
 
     .callout-content .katex {
@@ -847,7 +719,6 @@
     .deriv-steps li {
       position: relative;
       padding-left: 16px;
-      overflow-wrap: break-word;
     }
 
     .deriv-steps li::before {
@@ -889,19 +760,8 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      transition: all 0.16s ease;
       min-width: 215px;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.16s ease,
-                  border-color 0.16s ease,
-                  box-shadow 0.16s ease;
-    }
-
-    .btn-action:hover {
-      transform: translate3d(0, -1px, 0);
-    }
-
-    .btn-action:active {
-      transform: scale(0.97);
     }
 
     .btn-secondary {
@@ -917,14 +777,15 @@
 
     .btn-primary {
       background: var(--accent);
-      color: var(--accent-contrast);
+      color: #FFFFFF;
       border: 1px solid var(--accent);
-      box-shadow: 0 4px 14px -2px color-mix(in srgb, var(--accent) 42%, transparent);
+      box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--accent) 45%, transparent);
     }
 
     .btn-primary:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
+      transform: translateY(-1px);
     }
 
     .shortcut-hint {
@@ -950,11 +811,10 @@
     .streak-widget {
       position: fixed;
       left: 20px;
-      bottom: 16px;
+      bottom: 20px;
       z-index: 30;
-      background: color-mix(in srgb, var(--bg-card) 92%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg-card) 94%, transparent);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border-hairline);
       border-radius: 14px;
       padding: 12px 15px;
@@ -997,24 +857,20 @@
     }
 
     .goal-bar-fill {
-      width: 100%;
       height: 100%;
       border-radius: 999px;
       background: var(--accent);
-      transform-origin: left center;
-      transform: scaleX(0.02);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.3s ease;
     }
 
-    /* Quick Backdrop & Theme Floating Pill (Positioned left of Corner Utility Buttons) */
+    /* Quick Backdrop & Theme Floating Pill (Bottom-Right) */
     .backdrop-dock {
       position: fixed;
-      right: 72px;
-      bottom: 16px;
+      right: 20px;
+      bottom: 20px;
       z-index: 30;
-      background: color-mix(in srgb, var(--bg-card) 92%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg-card) 94%, transparent);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border-hairline);
       border-radius: 999px;
       padding: 5px;
@@ -1038,15 +894,11 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: transform 0.14s ease, color 0.15s ease, background-color 0.15s ease;
+      transition: all 0.15s ease;
     }
 
     .dock-btn:hover {
       color: var(--text-primary);
-    }
-
-    .dock-btn:active {
-      transform: scale(0.96);
     }
 
     .dock-btn.active {
@@ -1061,180 +913,11 @@
       margin: 0 2px;
     }
 
-    /* ================= CORNER UTILITY BUTTONS (GITHUB + GRUVBOX TOGGLE) ================= */
-    .corner-utils {
-      position: fixed;
-      bottom: 16px;
-      right: 16px;
-      z-index: 50;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .corner-util-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 4px;
-      background-color: var(--corner-btn-bg);
-      color: var(--corner-btn-fg);
-      border: 1px solid rgba(128, 128, 128, 0.25);
-      display: grid;
-      place-items: center;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
-      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s ease;
-    }
-
-    .corner-util-btn:hover {
-      transform: translate3d(0, -1px, 0);
-      opacity: 0.92;
-    }
-
-    .corner-util-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* ================= SLEEK THEME-SWITCHER POPOVER ================= */
-    .theme-popover {
-      position: fixed;
-      right: 72px;
-      bottom: 66px;
-      z-index: 60;
-      width: min(358px, calc(100vw - 24px));
-      max-height: 74vh;
-      overflow-y: auto;
-      background: color-mix(in srgb, var(--bg-card) 96%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-hairline);
-      border-radius: 16px;
-      box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.30);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      opacity: 0;
-      transform: translate3d(0, 10px, 0) scale(0.97);
-      pointer-events: none;
-      transform-origin: bottom right;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
-    }
-
-    .theme-popover.open {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-      pointer-events: auto;
-    }
-
-    .theme-popover-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .theme-popover-title {
-      font-family: var(--font-serif);
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    .theme-popover-studio {
-      appearance: none;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 11px;
-      font-weight: 500;
-      padding: 4px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .theme-popover-studio:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .theme-family {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .theme-family-name {
-      font-size: 10.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-    }
-
-    .theme-variants {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .theme-chip {
-      appearance: none;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 11.5px;
-      font-weight: 500;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
-    }
-
-    .theme-chip:hover {
-      border-color: var(--accent);
-      transform: translate3d(0, -1px, 0);
-    }
-
-    .theme-chip:active {
-      transform: scale(0.96);
-    }
-
-    .theme-chip.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .theme-dots {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .theme-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: 1px solid rgba(128, 128, 128, 0.25);
-    }
-
-    .theme-dot + .theme-dot {
-      margin-left: -4px;
-    }
-
     /* ================= MODALS ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(20, 18, 15, 0.48);
+      background: rgba(20, 18, 15, 0.42);
       backdrop-filter: blur(4px);
       z-index: 100;
       display: none;
@@ -1253,12 +936,12 @@
       border-radius: 18px;
       box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.25);
       width: 100%;
-      max-width: 540px;
+      max-width: 500px;
       padding: 24px 26px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
     }
 
@@ -1330,7 +1013,6 @@
       justify-content: flex-end;
       gap: 10px;
       margin-top: 4px;
-      flex-wrap: wrap;
     }
 
     .status-msg {
@@ -1377,7 +1059,7 @@
     /* Theme Studio Controls */
     .preset-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
       gap: 8px;
     }
 
@@ -1386,7 +1068,7 @@
       background: var(--bg-subtle);
       border: 1px solid var(--border-hairline);
       border-radius: 11px;
-      padding: 8px 10px;
+      padding: 9px 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1395,7 +1077,7 @@
       font-size: 12px;
       font-weight: 500;
       color: var(--text-primary);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: all 0.15s ease;
     }
 
     .preset-chip:hover {
@@ -1411,7 +1093,7 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      border: 1px solid rgba(128, 128, 128, 0.25);
+      border: 1px solid rgba(0, 0, 0, 0.15);
       flex-shrink: 0;
     }
 
@@ -1479,7 +1161,7 @@
       margin-bottom: 18px;
     }
 
-    /* ================= RESPONSIVE & 60FPS MOBILE OPTIMIZATIONS ================= */
+    /* ================= RESPONSIVE ================= */
     @media (max-width: 1080px) {
       .navbar-inner {
         flex-wrap: wrap;
@@ -1493,165 +1175,32 @@
       }
     }
 
-    @media (max-width: 768px) {
-      /* Smooth 60fps Mobile Performance: eliminate heavy blurs, filters & background loops */
-      .bg-stage {
-        display: none !important;
-      }
-
-      .flashcard-scene::before {
-        display: none !important;
-      }
-
-      .navbar, .streak-widget, .backdrop-dock, .theme-popover, .modal-backdrop {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-      }
-
-      .navbar {
-        background: var(--bg-canvas);
-      }
-
-      .card-face, .streak-widget, .backdrop-dock {
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      }
-
-      .btn-primary {
-        box-shadow: none;
-      }
-
+    @media (max-width: 760px) {
       .brand-badge, .progress-pill {
         display: none;
       }
-
-      .navbar-inner {
-        padding: 10px 12px;
-        gap: 8px;
-      }
-
-      .nav-right {
-        width: 100%;
-        justify-content: flex-start;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-
-      .nav-btn {
-        padding: 5px 10px;
-        font-size: 12px;
-      }
-
-      .subject-tabs {
-        order: 3;
-        width: 100%;
-        justify-content: flex-start;
-        overflow-x: auto;
-        white-space: nowrap;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-        padding: 4px 6px;
-      }
-
-      .subject-tabs::-webkit-scrollbar {
-        display: none;
-      }
-
-      .subject-tab {
-        min-height: 40px;
-        padding: 8px 14px;
-        flex-shrink: 0;
-      }
-
-      .stage-wrapper {
-        padding: 12px 12px 16px;
-        width: 100%;
-      }
-
-      .daily-mantra {
-        font-size: 13px;
-        padding: 4px 10px;
-      }
-
-      .flashcard-scene {
-        width: 94vw;
-        max-width: 100%;
-        margin: 0 auto;
-        touch-action: pan-y;
-      }
-
       .card-face {
-        padding: 16px 14px;
-        min-height: 410px;
+        padding: 20px 18px;
+        min-height: 455px;
       }
-
-      .card-title {
-        font-size: clamp(19px, 5.1vw, 24px);
-      }
-
-      .card-subtitle {
-        font-size: clamp(12.5px, 3.4vw, 13.5px);
-      }
-
-      .formula-box {
-        padding: 14px 10px;
-      }
-
-      .formula-display .katex {
-        font-size: clamp(0.92em, 3.5vw, 1.15em);
-      }
-
-      .callout-content {
-        font-size: 13px;
-      }
-
-      .button-row {
-        gap: 10px;
-      }
-
-      .btn-action {
-        width: 100%;
-        min-height: 44px;
-      }
-
-      .shortcut-hint {
-        display: none;
-      }
-
-      /* Stack docks cleanly below card with clearance for fixed corner buttons */
       .streak-widget, .backdrop-dock {
         position: static;
-        width: 94vw;
-        max-width: 440px;
-        margin: 0 auto 12px;
+        margin: 0 auto 14px;
+        width: calc(100% - 36px);
+        max-width: 420px;
+        justify-content: center;
       }
-
-      .backdrop-dock {
-        justify-content: space-between;
-        padding: 6px 8px;
-        margin-bottom: 112px;
+      .stage-wrapper {
+        padding-bottom: 20px;
       }
-
-      .dock-btn {
-        min-height: 36px;
-        padding: 6px 10px;
-      }
-
-      .theme-popover {
-        left: 50%;
-        right: auto;
-        bottom: 16px;
-        transform: translate3d(-50%, 14px, 0) scale(0.97);
-        transform-origin: bottom center;
-      }
-
-      .theme-popover.open {
-        transform: translate3d(-50%, 0, 0) scale(1);
+      .btn-action {
+        width: 100%;
       }
     }
   </style>
 </head>
 <body>
-  <!-- 3D ROTATING FORMULA BACKDROP (DESKTOP ONLY) -->
+  <!-- 3D ROTATING FORMULA BACKDROP (GLOBE OR RIBBON) -->
   <div class="bg-stage" id="bg-stage" aria-hidden="true">
     <div class="bg-scene-layer" id="bg-scene-layer"></div>
   </div>
@@ -1724,7 +1273,7 @@
   <main class="stage-wrapper">
     <div class="daily-mantra" id="daily-mantra"></div>
 
-    <div id="stage-container">
+    <div id="stage-container" style="width: 100%;">
       <div class="flashcard-scene">
         <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Flashcard — click or press Space to flip">
           <!-- FRONT FACE -->
@@ -1852,7 +1401,7 @@
       <strong id="daily-goal-text">1 / 50 Cards</strong>
     </div>
     <div class="goal-bar-track">
-      <div class="goal-bar-fill" id="daily-goal-bar" style="transform: scaleX(0.02);"></div>
+      <div class="goal-bar-fill" id="daily-goal-bar" style="width: 2%;"></div>
     </div>
     <div class="streak-row">
       <span class="streak-flame">
@@ -1883,46 +1432,10 @@
       Clean
     </button>
     <span class="dock-divider"></span>
-    <button class="dock-btn" id="dock-open-theme" title="Switch Theme Palette">
+    <button class="dock-btn" id="dock-open-theme" title="Customize Colors">
       Colors
     </button>
   </aside>
-
-  <!-- CORNER UTILITY BUTTONS (GITHUB REPO + GRUVBOX DARK/LIGHT TOGGLE) -->
-  <div class="corner-utils" aria-label="Quick Utility Buttons">
-    <a
-      class="corner-util-btn"
-      href="https://github.com/prathampspspspps/Momentum-1"
-      target="_blank"
-      rel="noopener noreferrer"
-      title="View Momentum Repository on GitHub"
-      aria-label="GitHub Repository"
-    >
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-      </svg>
-    </a>
-    <button
-      type="button"
-      class="corner-util-btn"
-      id="gruvbox-quick-toggle"
-      title="Toggle Gruvbox Dark / Light"
-      aria-label="Toggle Gruvbox Dark / Light"
-    >
-      <svg id="gruvbox-toggle-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>
-    </button>
-  </div>
-
-  <!-- SLEEK THEME-SWITCHER POPOVER -->
-  <div class="theme-popover" id="theme-popover" role="dialog" aria-label="Theme Switcher">
-    <div class="theme-popover-head">
-      <span class="theme-popover-title">Color Palettes</span>
-      <button type="button" class="theme-popover-studio" id="popover-open-studio">Custom &amp; 3D →</button>
-    </div>
-    <div id="theme-popover-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
-  </div>
 
   <!-- THEME & BACKDROP STUDIO MODAL -->
   <div class="modal-backdrop" id="theme-modal">
@@ -1933,7 +1446,7 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label">Aesthetic Color Presets</label>
+        <label class="form-label">Editorial Color Presets</label>
         <div class="preset-grid" id="preset-grid"></div>
       </div>
 
@@ -1960,7 +1473,7 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="bg-mode-select">Background Formula Animation (Desktop)</label>
+        <label class="form-label" for="bg-mode-select">Background Formula Animation</label>
         <select class="form-select" id="bg-mode-select">
           <option value="globe">3D Rotating Formula Globe (Earth Orbit)</option>
           <option value="ribbon">3D Perspective Corridor Ribbon</option>
@@ -2075,69 +1588,50 @@
     ];
 
     // =========================================================================
-    // 2. THEME FAMILIES, PRESETS & ADAPTIVE CSS VARIABLE ENGINE
+    // 2. THEME PRESETS & CUSTOM COLOR ENGINE
     // =========================================================================
-    const THEME_FAMILIES = [
+    const THEME_PRESETS = [
       {
-        family: 'Editorial Default',
-        variants: [
-          { id: 'alabaster', name: 'Alabaster', bg: '#F8F6F1', card: '#FFFFFF', accent: '#D97757', accent2: '#B85A3A', text: '#1F1D1A' }
-        ]
+        id: 'alabaster',
+        name: 'Claude Alabaster',
+        bg: '#F8F6F1',
+        card: '#FFFFFF',
+        accent: '#D97757',
+        text: '#1F1D1A'
       },
       {
-        family: 'Catppuccin',
-        variants: [
-          { id: 'catppuccin-mocha', name: 'Mocha', bg: '#1e1e2e', card: '#252538', accent: '#cba6f7', accent2: '#f38ba8', text: '#cdd6f4' },
-          { id: 'catppuccin-macchiato', name: 'Macchiato', bg: '#24273a', card: '#2c3047', accent: '#c6a0f6', accent2: '#ed8796', text: '#cad3f5' },
-          { id: 'catppuccin-frappe', name: 'Frappé', bg: '#303446', card: '#383d52', accent: '#ca9ee6', accent2: '#e78284', text: '#c6d0f5' },
-          { id: 'catppuccin-latte', name: 'Latte', bg: '#eff1f5', card: '#ffffff', accent: '#8839ef', accent2: '#d20f39', text: '#4c4f69' }
-        ]
+        id: 'parchment',
+        name: 'Warm Parchment',
+        bg: '#F2ECE1',
+        card: '#FFFDF8',
+        accent: '#B85A3A',
+        text: '#241F1B'
       },
       {
-        family: 'Tokyo Night',
-        variants: [
-          { id: 'tokyo-night', name: 'Night', bg: '#1a1b26', card: '#222434', accent: '#7aa2f7', accent2: '#bb9af7', text: '#c0caf5' },
-          { id: 'tokyo-storm', name: 'Storm', bg: '#24283b', card: '#2c3147', accent: '#7aa2f7', accent2: '#bb9af7', text: '#c0caf5' },
-          { id: 'tokyo-moon', name: 'Moon', bg: '#222436', card: '#2a2d42', accent: '#82aaff', accent2: '#c099ff', text: '#c8d3f5' },
-          { id: 'tokyo-day', name: 'Day', bg: '#e1e2e7', card: '#f5f6fa', accent: '#2e7de9', accent2: '#9854f1', text: '#262d47' }
-        ]
+        id: 'slate',
+        name: 'Slate Ivory',
+        bg: '#F1F4F8',
+        card: '#FFFFFF',
+        accent: '#3B6E8C',
+        text: '#182026'
       },
       {
-        family: 'Gruvbox',
-        variants: [
-          { id: 'gruvbox-dark', name: 'Dark', bg: '#282828', card: '#32302f', accent: '#fe8019', accent2: '#fabd2f', text: '#ebdbb2' },
-          { id: 'gruvbox-light', name: 'Light', bg: '#fbf1c7', card: '#fffaf0', accent: '#d65d0e', accent2: '#b57614', text: '#3c3836' }
-        ]
+        id: 'sage',
+        name: 'Sage Studio',
+        bg: '#F1F5F0',
+        card: '#FFFFFF',
+        accent: '#467A5E',
+        text: '#1A241E'
       },
       {
-        family: 'Nord',
-        variants: [
-          { id: 'nord-polar', name: 'Polar Night', bg: '#2e3440', card: '#3b4252', accent: '#88c0d0', accent2: '#81a1c1', text: '#eceff4' },
-          { id: 'nord-snow', name: 'Snow Storm', bg: '#eceff4', card: '#ffffff', accent: '#5e81ac', accent2: '#81a1c1', text: '#2e3440' }
-        ]
-      },
-      {
-        family: 'Rosé Pine',
-        variants: [
-          { id: 'rose-pine', name: 'Main', bg: '#191724', card: '#1f1d2e', accent: '#ebbcba', accent2: '#f6c177', text: '#e0def4' },
-          { id: 'rose-pine-moon', name: 'Moon', bg: '#232136', card: '#2a273f', accent: '#ea9a97', accent2: '#f6c177', text: '#e0def4' },
-          { id: 'rose-pine-dawn', name: 'Dawn', bg: '#faf4ed', card: '#fffaf3', accent: '#d7827e', accent2: '#ea9d34', text: '#575279' }
-        ]
-      },
-      {
-        family: 'Dracula',
-        variants: [
-          { id: 'dracula', name: 'Dracula', bg: '#282a36', card: '#313442', accent: '#bd93f9', accent2: '#ff79c6', accent3: '#50fa7b', text: '#f8f8f2' }
-        ]
+        id: 'midnight',
+        name: 'Midnight Ink',
+        bg: '#161513',
+        card: '#211F1C',
+        accent: '#E28463',
+        text: '#F4F0E8'
       }
     ];
-
-    const THEME_PRESETS = THEME_FAMILIES.flatMap((g) =>
-      g.variants.map((v) => ({
-        ...v,
-        name: g.family === 'Editorial Default' ? v.name : `${g.family.split(' ')[0]} ${v.name}`
-      }))
-    );
 
     function hexToRgb(hex) {
       const clean = hex.replace('#', '');
@@ -2159,57 +1653,33 @@
       return `rgb(${r}, ${g}, ${b})`;
     }
 
-    function updateCornerToggleIcon(isDark) {
-      const iconEl = document.getElementById('gruvbox-toggle-icon');
-      if (!iconEl) return;
-      if (isDark) {
-        iconEl.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
-      } else {
-        iconEl.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-      }
-    }
-
     function applyThemeConfig(cfg) {
       const root = document.documentElement;
       const isDark = luminance(cfg.card) < 0.45;
-      const accent2 = cfg.accent2 || cfg.accent;
 
       root.style.setProperty('--bg-canvas', cfg.bg);
       root.style.setProperty('--bg-card', cfg.card);
       root.style.setProperty('--accent', cfg.accent);
-      root.style.setProperty('--accent-secondary', accent2);
       root.style.setProperty('--text-primary', cfg.text);
-      root.style.setProperty('--accent-contrast', luminance(cfg.accent) > 0.56 ? '#181822' : '#FFFFFF');
 
-      // Gruvbox Corner Utility Button Styling
-      root.style.setProperty('--corner-btn-bg', isDark ? '#ebdbb2' : '#3c3836');
-      root.style.setProperty('--corner-btn-fg', isDark ? '#282828' : '#fbf1c7');
-
+      // Derived adaptive tokens
       const { r, g, b } = hexToRgb(cfg.accent);
-      const rgb2 = hexToRgb(accent2);
-      root.style.setProperty('--accent-hover', mixHex(cfg.accent, isDark ? '#FFFFFF' : '#000000', 0.12));
+      root.style.setProperty('--accent-hover', mixHex(cfg.accent, '#000000', 0.14));
       root.style.setProperty('--accent-soft', `rgba(${r}, ${g}, ${b}, ${isDark ? 0.18 : 0.11})`);
-      root.style.setProperty('--accent-border', `rgba(${r}, ${g}, ${b}, 0.36)`);
-      root.style.setProperty('--trick-bg', `rgba(${r}, ${g}, ${b}, ${isDark ? 0.15 : 0.09})`);
-      root.style.setProperty('--glow-primary', `rgba(${r}, ${g}, ${b}, ${isDark ? 0.24 : 0.15})`);
-      root.style.setProperty('--glow-secondary', `rgba(${rgb2.r}, ${rgb2.g}, ${rgb2.b}, ${isDark ? 0.18 : 0.10})`);
-      root.style.setProperty(
-        '--surface-depth',
-        `radial-gradient(ellipse at 50% 0%, rgba(${r}, ${g}, ${b}, ${isDark ? 0.12 : 0.07}), transparent 62%)`
-      );
+      root.style.setProperty('--accent-border', `rgba(${r}, ${g}, ${b}, 0.34)`);
+      root.style.setProperty('--trick-bg', `rgba(${r}, ${g}, ${b}, ${isDark ? 0.16 : 0.09})`);
 
       if (isDark) {
         root.style.setProperty('--bg-subtle', mixHex(cfg.card, '#FFFFFF', 0.05));
-        root.style.setProperty('--bg-pill', mixHex(cfg.card, '#FFFFFF', 0.10));
-        root.style.setProperty('--border-hairline', 'rgba(255, 255, 255, 0.10)');
+        root.style.setProperty('--bg-pill', mixHex(cfg.card, '#FFFFFF', 0.09));
+        root.style.setProperty('--border-hairline', 'rgba(255, 255, 255, 0.11)');
         root.style.setProperty('--border-strong', 'rgba(255, 255, 255, 0.22)');
         root.style.setProperty('--text-secondary', mixHex(cfg.text, cfg.card, 0.28));
         root.style.setProperty('--text-muted', mixHex(cfg.text, cfg.card, 0.48));
-        const cardRgb = hexToRgb(cfg.card);
-        root.style.setProperty('--backdrop-card-bg', `rgba(${cardRgb.r}, ${cardRgb.g}, ${cardRgb.b}, 0.80)`);
+        root.style.setProperty('--backdrop-card-bg', 'rgba(38, 35, 31, 0.82)');
         root.style.setProperty('--backdrop-card-border', 'rgba(255, 255, 255, 0.12)');
       } else {
-        root.style.setProperty('--bg-subtle', mixHex(cfg.card, cfg.bg, 0.52));
+        root.style.setProperty('--bg-subtle', mixHex(cfg.card, cfg.bg, 0.55));
         root.style.setProperty('--bg-pill', mixHex(cfg.bg, '#000000', 0.05));
         root.style.setProperty('--border-hairline', mixHex(cfg.bg, '#000000', 0.09));
         root.style.setProperty('--border-strong', mixHex(cfg.bg, '#000000', 0.17));
@@ -2221,7 +1691,6 @@
       }
 
       root.style.setProperty('--backdrop-opacity', (cfg.bgOpacity ?? 72) / 100);
-      updateCornerToggleIcon(isDark);
     }
 
     // =========================================================================
@@ -2556,6 +2025,7 @@
     // 4. PRE-POPULATED 36 HIGH-YIELD JEE MAIN & ADVANCED FLASHCARDS
     // =========================================================================
     const BASE_CARDS = [
+      // --- PHYSICS (12 CARDS) ---
       {
         id: 1,
         subject: 'Physics',
@@ -2784,6 +2254,8 @@
         ],
         trap: 'For a SINGLE atom transitioning from $n=4$ to $n=1$, the maximum number of photons emitted is $n-1 = 3$, NOT $6$ (which applies to a large sample of atoms)!'
       },
+
+      // --- MATHEMATICS (12 CARDS) ---
       {
         id: 13,
         subject: 'Mathematics',
@@ -3010,6 +2482,8 @@
         ],
         trap: 'For "exactly $k$ items in the right place", choose those $k$ in $\\binom{n}{k}$ ways and derange the rest: $\\binom{n}{k}D_{n-k}$.'
       },
+
+      // --- CHEMISTRY (12 CARDS) ---
       {
         id: 25,
         subject: 'Chemistry',
@@ -3304,7 +2778,6 @@
       bg: '#F8F6F1',
       card: '#FFFFFF',
       accent: '#D97757',
-      accent2: '#B85A3A',
       text: '#1F1D1A',
       bgMode: 'globe',
       bgOpacity: 72
@@ -3321,7 +2794,6 @@
     let showBookmarksOnly = false;
     let currentCard = null;
     let isFlipped = false;
-    let isTransitioning = false;
 
     // =========================================================================
     // 6. KATEX SAFE RENDERING UTILITIES (HUMAN-READABLE MATH GUARANTEED)
@@ -3387,13 +2859,12 @@
     }
 
     // =========================================================================
-    // 7. 3D ROTATING FORMULA GLOBE & PERSPECTIVE RIBBON ENGINE (DESKTOP ONLY)
+    // 7. 3D ROTATING FORMULA GLOBE & PERSPECTIVE RIBBON ENGINE
     // =========================================================================
     let bgNodes = [];
     let bgAnimFrame = null;
-    let bgAngle = Math.random() * Math.PI * 2;
+    let bgAngle = Math.random() * Math.PI * 2; // Random starting rotation on every refresh!
     let bgScrollOffset = Math.random() * 100;
-    const mobileQuery = window.matchMedia('(max-width: 768px)');
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -3415,21 +2886,25 @@
         bgAnimFrame = null;
       }
 
-      if (mobileQuery.matches || themeConfig.bgMode === 'off') {
+      if (themeConfig.bgMode === 'off') {
         stage.style.display = 'none';
         return;
       }
 
       stage.style.display = 'block';
 
+      // Pick a freshly shuffled subset of formula cards on every page refresh / mode rebuild
       const count = themeConfig.bgMode === 'globe' ? 28 : 16;
       const sample = shuffleArray(allCards).slice(0, Math.min(count, allCards.length));
+
+      // Fibonacci Sphere Lattice for Globe mode
       const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
       sample.forEach((card, i) => {
         const el = document.createElement('div');
         el.className = `bg-mini-card ${themeConfig.bgMode === 'globe' ? 'globe-item' : 'ribbon-item'}`;
 
+        // Take only the primary formula clause before \quad or \qquad so mini cards stay clean & readable
         const shortFormula = card.formula.split(/\\q?quad/)[0].trim();
         const tag = `${card.subject} • ${card.chapter}`;
 
@@ -3439,6 +2914,7 @@
         `;
         layer.appendChild(el);
 
+        // Fibonacci sphere unit coordinates
         const y = 1 - (i / Math.max(1, sample.length - 1)) * 2;
         const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
         const theta = goldenAngle * i;
@@ -3457,17 +2933,12 @@
     }
 
     function animateBackdrop() {
-      if (mobileQuery.matches || themeConfig.bgMode === 'off') {
-        bgAnimFrame = null;
-        return;
-      }
-
       const vw = window.innerWidth;
       const vh = window.innerHeight;
 
       if (themeConfig.bgMode === 'globe') {
         const radius = Math.min(vw, vh) * 0.44;
-        const tiltX = 0.24;
+        const tiltX = 0.24; // Subtle Earth-like axial tilt
         const cosTilt = Math.cos(tiltX);
         const sinTilt = Math.sin(tiltX);
 
@@ -3476,10 +2947,12 @@
         const sinA = Math.sin(bgAngle);
 
         bgNodes.forEach((node) => {
+          // Rotate around Y axis
           const x1 = node.ux * cosA - node.uz * sinA;
           const z1 = node.ux * sinA + node.uz * cosA;
           const y1 = node.uy;
 
+          // Tilt around X axis
           const y2 = y1 * cosTilt - z1 * sinTilt;
           const z2 = y1 * sinTilt + z1 * cosTilt;
 
@@ -3487,6 +2960,8 @@
           const screenX = x1 * radius * perspective;
           const screenY = y2 * radius * perspective * 0.92;
           const scale = 0.62 + ((z2 + 1) * 0.28);
+
+          // Front hemisphere crisper, back hemisphere faded
           const alpha = Math.max(0.08, Math.min(0.76, 0.12 + ((z2 + 1) * 0.34)));
 
           node.el.style.transform = `translate3d(${screenX.toFixed(1)}px, ${screenY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
@@ -3494,15 +2969,18 @@
           node.el.style.zIndex = Math.round((z2 + 1) * 100);
         });
       } else if (themeConfig.bgMode === 'ribbon') {
+        // 3D Perspective Tunnel / Ribbon inspired by Screenshot 3 (Melius)
         bgScrollOffset += 0.008;
         const n = bgNodes.length;
         const halfSpread = Math.min(vw * 0.46, 620);
 
         bgNodes.forEach((node, idx) => {
+          // Normalized position t in [-1, 1] drifting gently left-to-right
           let raw = ((idx / n) + (bgScrollOffset * 0.02)) % 1;
-          const t = raw * 2 - 1;
+          const t = raw * 2 - 1; // -1 (far left) -> 0 (center vanishing) -> +1 (far right)
           const absT = Math.abs(t);
 
+          // Perspective curve: large near outer edges, converging inward toward center
           const sign = t < 0 ? -1 : 1;
           const x = sign * Math.pow(absT, 0.85) * halfSpread;
           const y = Math.sin(t * Math.PI * 1.1) * 18;
@@ -3518,10 +2996,6 @@
 
       bgAnimFrame = requestAnimationFrame(animateBackdrop);
     }
-
-    mobileQuery.addEventListener('change', () => {
-      buildBackdropCards();
-    });
 
     // =========================================================================
     // 8. DECK FILTERING & CARD RENDERING
@@ -3581,6 +3055,7 @@
       flashcardEl.classList.remove('is-flipped');
       document.getElementById('btn-flip-text').textContent = 'Flip for Trick / Derivation';
 
+      // Populate Front
       document.getElementById('front-taxonomy').textContent =
         `${currentCard.subject.toUpperCase()} • ${currentCard.chapter.toUpperCase()}`;
       document.getElementById('front-badge').textContent =
@@ -3615,6 +3090,7 @@
       cardBookmarkBtn.classList.toggle('saved', isSaved);
       cardBookmarkBtn.querySelector('svg').setAttribute('fill', isSaved ? 'currentColor' : 'none');
 
+      // Populate Back
       document.getElementById('back-taxonomy').textContent =
         `${currentCard.subject.toUpperCase()} • ${currentCard.chapter.toUpperCase()}`;
       document.getElementById('back-badge').textContent = `Card #${currentCard.id}`;
@@ -3644,9 +3120,8 @@
       document.getElementById('toggle-bookmarks').classList.toggle('active', showBookmarksOnly);
 
       const daily = Math.min(streakData.dailyCount, DAILY_GOAL);
-      const goalScale = Math.max(0.02, Math.min(1, daily / DAILY_GOAL));
       document.getElementById('daily-goal-text').textContent = `${streakData.dailyCount} / ${DAILY_GOAL} Cards`;
-      document.getElementById('daily-goal-bar').style.transform = `scaleX(${goalScale.toFixed(4)})`;
+      document.getElementById('daily-goal-bar').style.width = `${Math.max(2, (daily / DAILY_GOAL) * 100)}%`;
       document.getElementById('streak-days-text').textContent = `${streakData.streakDays} days`;
 
       document.getElementById('stat-total-deck').textContent = allCards.length;
@@ -3655,10 +3130,10 @@
     }
 
     // =========================================================================
-    // 9. INTERACTIONS: FLIP, SLIDE-NEXT, FILTER, THEME POPOVER & TOUCH GESTURES
+    // 9. INTERACTIONS: FLIP, NEXT, FILTER, THEME STUDIO & KEYBOARD
     // =========================================================================
     function flipCard() {
-      if (!currentCard || isTransitioning) return;
+      if (!currentCard) return;
       isFlipped = !isFlipped;
       document.getElementById('flashcard').classList.toggle('is-flipped', isFlipped);
       document.getElementById('btn-flip-text').textContent = isFlipped
@@ -3667,34 +3142,14 @@
     }
 
     function nextRandomCard() {
-      if (isTransitioning) return;
       const next = pickRandomCard(currentCard ? currentCard.id : null);
-      if (!next) {
-        currentCard = null;
-        renderStage();
-        return;
-      }
+      currentCard = next;
 
-      const scene = document.querySelector('.flashcard-scene');
-      isTransitioning = true;
-      scene.classList.add('slide-leave');
-
-      setTimeout(() => {
-        currentCard = next;
+      if (next) {
         streakData.dailyCount += 1;
         saveJSON(STORAGE_KEYS.STREAK, streakData);
-        renderStage();
-
-        scene.classList.remove('slide-leave');
-        scene.classList.add('slide-enter-start');
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            scene.classList.remove('slide-enter-start');
-            setTimeout(() => { isTransitioning = false; }, 190);
-          });
-        });
-      }, 155);
+      }
+      renderStage();
     }
 
     function setSubjectFilter(subject) {
@@ -3741,54 +3196,13 @@
       buildBackdropCards();
     }
 
-    function selectPresetById(id) {
-      const preset = THEME_PRESETS.find((p) => p.id === id);
-      if (!preset) return;
-      themeConfig = {
-        ...themeConfig,
-        presetId: preset.id,
-        bg: preset.bg,
-        card: preset.card,
-        accent: preset.accent,
-        accent2: preset.accent2 || preset.accent,
-        text: preset.text
-      };
-      saveJSON(STORAGE_KEYS.THEME, themeConfig);
-      applyThemeConfig(themeConfig);
-      syncThemeControlsUI();
-      renderThemePopover();
-    }
-
-    function renderThemePopover() {
-      const list = document.getElementById('theme-popover-list');
-      list.innerHTML = THEME_FAMILIES.map((group) => `
-        <div class="theme-family">
-          <div class="theme-family-name">${group.family}</div>
-          <div class="theme-variants">
-            ${group.variants.map((v) => `
-              <button type="button" class="theme-chip ${themeConfig.presetId === v.id ? 'active' : ''}" data-theme-id="${v.id}">
-                <span class="theme-dots">
-                  <span class="theme-dot" style="background:${v.bg};"></span>
-                  <span class="theme-dot" style="background:${v.accent};"></span>
-                  ${v.accent3 ? `<span class="theme-dot" style="background:${v.accent3};"></span>` : ''}
-                </span>
-                <span>${v.name}</span>
-              </button>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-
-      list.querySelectorAll('.theme-chip').forEach((chip) => {
-        chip.addEventListener('click', () => selectPresetById(chip.dataset.themeId));
-      });
-    }
-
     function syncThemeControlsUI() {
+      // Bottom-right dock buttons
       document.querySelectorAll('.dock-btn[data-bgmode]').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.bgmode === themeConfig.bgMode);
       });
 
+      // Modal inputs
       document.getElementById('pick-bg').value = themeConfig.bg;
       document.getElementById('pick-card').value = themeConfig.card;
       document.getElementById('pick-accent').value = themeConfig.accent;
@@ -3812,18 +3226,30 @@
       `).join('');
 
       grid.querySelectorAll('.preset-chip').forEach((chip) => {
-        chip.addEventListener('click', () => selectPresetById(chip.dataset.preset));
+        chip.addEventListener('click', () => {
+          const preset = THEME_PRESETS.find((p) => p.id === chip.dataset.preset);
+          if (!preset) return;
+          themeConfig = {
+            ...themeConfig,
+            presetId: preset.id,
+            bg: preset.bg,
+            card: preset.card,
+            accent: preset.accent,
+            text: preset.text
+          };
+          saveJSON(STORAGE_KEYS.THEME, themeConfig);
+          applyThemeConfig(themeConfig);
+          syncThemeControlsUI();
+        });
       });
 
       const bindPicker = (id, key) => {
         document.getElementById(id).addEventListener('input', (e) => {
           themeConfig[key] = e.target.value;
-          if (key === 'accent') themeConfig.accent2 = e.target.value;
           themeConfig.presetId = 'custom';
           saveJSON(STORAGE_KEYS.THEME, themeConfig);
           applyThemeConfig(themeConfig);
           syncThemeControlsUI();
-          renderThemePopover();
         });
       };
 
@@ -3848,12 +3274,11 @@
         saveJSON(STORAGE_KEYS.THEME, themeConfig);
         applyThemeConfig(themeConfig);
         syncThemeControlsUI();
-        renderThemePopover();
         buildBackdropCards();
       });
     }
 
-    // Core UI Event Listeners
+    // Event Listeners
     document.querySelectorAll('.subject-tab').forEach((tab) => {
       tab.addEventListener('click', () => setSubjectFilter(tab.dataset.subject));
     });
@@ -3878,99 +3303,11 @@
     });
     document.getElementById('toggle-bookmarks').addEventListener('click', () => toggleBookmarksFilter());
 
-    // Corner Utility Button: Toggle Gruvbox Dark <-> Gruvbox Light & Save
-    document.getElementById('gruvbox-quick-toggle').addEventListener('click', () => {
-      const currentlyDark = luminance(themeConfig.card) < 0.45;
-      selectPresetById(currentlyDark ? 'gruvbox-light' : 'gruvbox-dark');
-    });
-
-    // Theme Switcher Popover Controls
-    const themePopoverEl = document.getElementById('theme-popover');
-    const dockThemeBtn = document.getElementById('dock-open-theme');
-
-    function closeThemePopover() {
-      themePopoverEl.classList.remove('open');
-      dockThemeBtn.classList.remove('active');
-    }
-
-    dockThemeBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      renderThemePopover();
-      const willOpen = !themePopoverEl.classList.contains('open');
-      themePopoverEl.classList.toggle('open', willOpen);
-      dockThemeBtn.classList.toggle('active', willOpen);
-    });
-
-    document.getElementById('popover-open-studio').addEventListener('click', () => {
-      closeThemePopover();
-      syncThemeControlsUI();
-      openModal('theme-modal');
-    });
-
-    document.addEventListener('click', (e) => {
-      if (themePopoverEl.classList.contains('open') &&
-          !themePopoverEl.contains(e.target) &&
-          !dockThemeBtn.contains(e.target)) {
-        closeThemePopover();
-      }
-    });
-
-    // Mobile Touch Gestures: Swipe Left = Next Card, Clean Tap = Flip
-    (() => {
-      const cardEl = document.getElementById('flashcard');
-      let startX = 0, startY = 0, lastX = 0, lastY = 0, startTime = 0;
-      let insideScrollableFormula = false;
-      let suppressClick = false;
-
-      cardEl.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        const t = e.touches[0];
-        startX = lastX = t.clientX;
-        startY = lastY = t.clientY;
-        startTime = Date.now();
-        const formulaBox = e.target.closest('.formula-display');
-        insideScrollableFormula = Boolean(formulaBox && formulaBox.scrollWidth > formulaBox.clientWidth);
-      }, { passive: true });
-
-      cardEl.addEventListener('touchmove', (e) => {
-        if (e.touches.length !== 1) return;
-        lastX = e.touches[0].clientX;
-        lastY = e.touches[0].clientY;
-      }, { passive: true });
-
-      cardEl.addEventListener('touchend', () => {
-        const dx = lastX - startX;
-        const dy = lastY - startY;
-        const dt = Date.now() - startTime;
-
-        if (!insideScrollableFormula && dx < -48 && Math.abs(dx) > Math.abs(dy) * 1.35 && dt < 650) {
-          suppressClick = true;
-          nextRandomCard();
-          setTimeout(() => { suppressClick = false; }, 350);
-        } else if (Math.abs(dx) > 14 || Math.abs(dy) > 14) {
-          suppressClick = true;
-          setTimeout(() => { suppressClick = false; }, 250);
-        }
-      }, { passive: true });
-
-      cardEl.addEventListener('click', (e) => {
-        if (suppressClick) {
-          e.stopImmediatePropagation();
-          e.preventDefault();
-        }
-      }, true);
-    })();
-
-    // Keyboard Shortcuts: [Space] to Flip • [Right Arrow] for Next • [Escape] to close overlays
+    // Keyboard Shortcuts: [Space] to Flip • [Right Arrow] for Next
     document.addEventListener('keydown', (e) => {
       const anyModalOpen = document.querySelector('.modal-backdrop.open');
       if (anyModalOpen) {
         if (e.key === 'Escape') anyModalOpen.classList.remove('open');
-        return;
-      }
-
-      if (themePopoverEl.classList.contains('open') && e.key === 'Escape') {
-        closeThemePopover();
         return;
       }
 
@@ -4007,13 +3344,16 @@
     });
 
     document.getElementById('open-theme-modal').addEventListener('click', () => {
-      closeThemePopover();
+      syncThemeControlsUI();
+      openModal('theme-modal');
+    });
+
+    document.getElementById('dock-open-theme').addEventListener('click', () => {
       syncThemeControlsUI();
       openModal('theme-modal');
     });
 
     document.getElementById('open-ai-modal').addEventListener('click', () => {
-      closeThemePopover();
       const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
       document.getElementById('ai-apikey').value = savedKey;
       document.getElementById('ai-status').className = 'status-msg';
@@ -4021,7 +3361,6 @@
     });
 
     document.getElementById('open-profile-modal').addEventListener('click', () => {
-      closeThemePopover();
       updateCountersUI();
       openModal('profile-modal');
     });
@@ -4142,3 +3481,107 @@
       const subject = document.getElementById('ai-subject').value;
       const chapter = document.getElementById('ai-chapter').value.trim();
       const apiKey = document.getElementById('ai-apikey').value.trim();
+      const statusEl = document.getElementById('ai-status');
+      const genBtn = document.getElementById('ai-generate-btn');
+
+      if (!chapter) {
+        statusEl.textContent = 'Please enter a JEE chapter or topic name.';
+        statusEl.className = 'status-msg error';
+        return;
+      }
+
+      if (!apiKey) {
+        statusEl.textContent = 'Enter a Gemini API key above, or click "Load Instant Sample Pack" to preview.';
+        statusEl.className = 'status-msg error';
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEYS.API_KEY, apiKey);
+      genBtn.disabled = true;
+      genBtn.textContent = 'Synthesizing...';
+      statusEl.className = 'status-msg';
+
+      const prompt = `Generate 3 authentic, high-yield JEE Main & Advanced revision flashcards for Subject: "${subject}", Chapter: "${chapter}".
+Return ONLY a valid JSON array of 3 objects. Each object must have these exact keys:
+- "subject": "${subject}"
+- "chapter": "${chapter}"
+- "yieldLabel": string (e.g. "High Yield (JEE Main & Advanced)")
+- "title": string (concise editorial title)
+- "subtitle": string (conditions/reagent/axis, wrap any math in $...$)
+- "formula": string (pure KaTeX-compatible LaTeX expression without surrounding $ signs)
+- "variables": array of 2-3 short strings explaining variables (wrap inline math in $...$)
+- "diagram": one of ["rolling_incline","sphere_moi","orbit_gravity","charged_sphere","gauss_cavity","capacitor_dielectric","magnetic_loop","rotating_rod","lcr_resonance","optics_lens","ydse_slab","bohr_modern","definite_integral","two_parabolas","parabola_chord","hyperbola_asym","line_reflection","skew_lines","complex_rotation","chem_kinetics","cfse_splitting","organic_mech","phenol_ring","thermo_pv"]
+- "testedYears": string (e.g. "2024, 2022, 2020")
+- "difficulty": "Medium" or "Medium-Hard" or "Hard"
+- "trick": string (10-second JEE shortcut or key exception, inline math wrapped in $...$)
+- "deriv": array of 2 concise strings showing derivation or mechanism steps (inline math in $...$)
+- "trap": string (common JEE exam trap, inline math in $...$)`;
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                temperature: 0.4
+              }
+            })
+          }
+        );
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData?.error?.message || `HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error('Empty response from Gemini.');
+
+        const parsed = JSON.parse(rawText);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          throw new Error('Unexpected JSON structure returned.');
+        }
+
+        addGeneratedCards(parsed);
+        closeModal('ai-modal');
+      } catch (err) {
+        statusEl.textContent = `Generation failed: ${err.message}`;
+        statusEl.className = 'status-msg error';
+      } finally {
+        genBtn.disabled = false;
+        genBtn.textContent = 'Generate 3 Cards';
+      }
+    });
+
+    // =========================================================================
+    // 11. BOOTSTRAP APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Fresh Claude-style study line on every refresh
+      const mantra = STUDY_MANTRAS[Math.floor(Math.random() * STUDY_MANTRAS.length)];
+      document.getElementById('daily-mantra').textContent = `“${mantra}”`;
+
+      applyThemeConfig(themeConfig);
+      initThemeStudio();
+      syncThemeControlsUI();
+
+      const boot = () => {
+        if (typeof katex === 'undefined') {
+          setTimeout(boot, 40);
+          return;
+        }
+        currentCard = pickRandomCard();
+        renderStage();
+        buildBackdropCards();
+      };
+      boot();
+    });
+  </script>
+</body>
+</html>
+```
