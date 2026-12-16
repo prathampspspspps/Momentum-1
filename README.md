@@ -1,4 +1,6 @@
 ⚡ Momentum — JEE Revision Hub
+![Uploading image.png…]()
+
 
 Minimalist, distraction-free flashcards built for rapid JEE Main & Advanced revision.
 🌐 Live App: momentzn.vercel.app
