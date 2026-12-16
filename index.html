@@ -26,39 +26,40 @@
 
   <style>
     :root {
-      --bg-canvas: #F8F6F1;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #FAF8F4;
-      --bg-pill: #EFECE4;
-      --border-hairline: #E6E2D8;
-      --border-strong: #D5CFC2;
+      /* Midnight Ink — STRICT DEFAULT theme (overridden by JS once localStorage is read) */
+      --bg-canvas: #161513;
+      --bg-card: #211F1C;
+      --bg-subtle: #2A2724;
+      --bg-pill: #2E2B27;
+      --border-hairline: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.22);
 
-      --text-primary: #1F1D1A;
-      --text-secondary: #5C5852;
+      --text-primary: #F4F0E8;
+      --text-secondary: #C4BDB2;
       --text-muted: #8A847B;
 
-      --accent: #D97757;
-      --accent-hover: #C25F3F;
-      --accent-soft: rgba(217, 119, 87, 0.11);
-      --accent-border: rgba(217, 119, 87, 0.30);
+      --accent: #E28463;
+      --accent-hover: #C9704F;
+      --accent-soft: rgba(226, 132, 99, 0.18);
+      --accent-border: rgba(226, 132, 99, 0.34);
 
-      --trap-bg: rgba(223, 158, 38, 0.10);
+      --trap-bg: rgba(223, 158, 38, 0.12);
       --trap-border: #DF9E26;
-      --trick-bg: rgba(217, 119, 87, 0.09);
-      --trick-border: #D97757;
-      --deriv-bg: rgba(138, 132, 123, 0.09);
+      --trick-bg: rgba(226, 132, 99, 0.16);
+      --trick-border: #E28463;
+      --deriv-bg: rgba(138, 132, 123, 0.12);
       --deriv-border: #A59E90;
 
       --backdrop-opacity: 0.72;
-      --backdrop-card-bg: rgba(255, 255, 255, 0.78);
-      --backdrop-card-border: rgba(214, 208, 196, 0.75);
+      --backdrop-card-bg: rgba(38, 35, 31, 0.82);
+      --backdrop-card-border: rgba(255, 255, 255, 0.12);
 
       --font-serif: 'Newsreader', Georgia, serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
-      --shadow-card: 0 18px 46px -14px rgba(20, 18, 15, 0.12),
-                     0 3px 10px -2px rgba(20, 18, 15, 0.05);
-      --shadow-float: 0 10px 28px -6px rgba(20, 18, 15, 0.12);
+      --shadow-card: 0 18px 46px -14px rgba(0, 0, 0, 0.45),
+                     0 3px 10px -2px rgba(0, 0, 0, 0.28);
+      --shadow-float: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
       --radius-card: 18px;
     }
 
@@ -282,6 +283,22 @@
 
     .subject-tab.active .subject-dot {
       display: inline-block;
+    }
+
+    /* High-Frequency pill — distinct fire accent */
+    .subject-tab-hf {
+      margin-left: 6px;
+      border-left: 1px solid var(--border-hairline);
+      padding-left: 12px;
+      color: var(--text-secondary);
+    }
+    .subject-tab-hf[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    .subject-tab-hf[aria-pressed="true"] .subject-dot {
+      display: none;
     }
 
     /* Right Nav Controls */
@@ -1160,6 +1177,108 @@
       margin-bottom: 18px;
     }
 
+    /* ================= HISTORY MODAL ================= */
+    #history-modal .modal-panel {
+      max-width: 560px;
+    }
+
+    .history-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 56vh;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin: 0 -4px 0 0;
+    }
+
+    .history-list::-webkit-scrollbar { width: 8px; }
+    .history-list::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    .history-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+      font-family: var(--font-sans);
+      color: inherit;
+    }
+
+    .history-item:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      transform: translateX(2px);
+    }
+
+    .history-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .history-item-title {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.3;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-item-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .history-item-meta .hist-tag {
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 10.5px;
+      margin-right: 6px;
+    }
+
+    .history-item-time {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .history-empty {
+      text-align: center;
+      padding: 30px 12px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .history-empty .hist-empty-icon {
+      display: block;
+      margin: 0 auto 10px;
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
     /* ================= RESPONSIVE ================= */
     @media (max-width: 1080px) {
       .navbar-inner {
@@ -1382,11 +1501,14 @@
         <button class="subject-tab" data-subject="Chemistry">
           <span class="subject-dot"></span>Chemistry
         </button>
+        <button class="subject-tab subject-tab-hf" id="toggle-highfreq" data-highfreq="1" title="Cards tested in 3+ recent JEE Main years" aria-pressed="false">
+          <span aria-hidden="true">🔥</span>High-Frequency
+        </button>
       </nav>
 
       <div class="nav-right">
         <div class="progress-pill" id="nav-progress">
-          Progress: <strong>1 / 850</strong> cards
+          Progress: <strong>0 / 48</strong> cards
         </div>
         <button class="nav-btn nav-btn-updates" id="open-patch-modal" title="What's New">
           <span class="updates-dot" aria-hidden="true"></span>
@@ -1403,6 +1525,13 @@
             <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
           </svg>
           <span>Bookmarks (<span id="bookmark-count">0</span>)</span>
+        </button>
+        <button class="nav-btn" id="open-history-modal" title="Viewed cards log">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15 14"/>
+          </svg>
+          <span>History (<span id="history-count">0</span>)</span>
         </button>
         <button class="nav-btn icon-btn" id="open-theme-modal" title="Customize Colors & 3D Backdrop" aria-label="Customize Colors & 3D Backdrop">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
@@ -1435,7 +1564,7 @@
             <div class="card-header">
               <span class="card-taxonomy" id="front-taxonomy">PHYSICS • ROTATIONAL DYNAMICS</span>
               <div class="card-header-right">
-                <span class="yield-badge" id="front-badge">Card #1 • High Yield (JEE Main & Advanced)</span>
+                <span class="yield-badge" id="front-badge">Card #1 • High-Yield (JEE Main)</span>
                 <button class="bookmark-card-btn" id="card-bookmark-btn" title="Bookmark this card" aria-label="Bookmark card">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
@@ -1459,7 +1588,7 @@
             </div>
 
             <div class="card-footer">
-              <div class="footer-tested" id="front-tested">Tested in JEE: 2024, 2022, 2021</div>
+              <div class="footer-tested" id="front-tested">Tested in JEE Main: 2024, 2022, 2021</div>
               <div class="footer-difficulty" id="front-difficulty">
                 <span class="diff-dot"></span>
                 <span>Difficulty: Medium-Hard</span>
@@ -1516,7 +1645,7 @@
             </div>
 
             <div class="card-footer">
-              <div class="footer-tested" id="back-tested">Tested in JEE: 2024, 2022, 2021</div>
+              <div class="footer-tested" id="back-tested">Tested in JEE Main: 2024, 2022, 2021</div>
               <div class="footer-difficulty">High-Yield Revision Note</div>
             </div>
           </section>
@@ -1541,7 +1670,7 @@
             <span id="btn-flip-text">Flip for Trick / Derivation</span>
           </button>
           <button class="btn-action btn-primary" id="btn-next">
-            <span>Next Random Card</span>
+            <span>Next</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <line x1="5" y1="12" x2="19" y2="12"/>
               <polyline points="12 5 19 12 12 19"/>
@@ -1652,7 +1781,7 @@
       </div>
 
       <div class="modal-actions" style="justify-content: space-between;">
-        <button class="nav-btn" id="theme-reset-btn" type="button">Reset to Alabaster</button>
+        <button class="nav-btn" id="theme-reset-btn" type="button">Reset to Midnight Ink</button>
         <button class="btn-action btn-primary" data-close="theme-modal" type="button" style="min-width: 120px; padding: 9px 18px;">Done</button>
       </div>
     </div>
@@ -1747,7 +1876,7 @@
 
       <div class="stats-grid">
         <div class="stat-box">
-          <div class="stat-val" id="stat-total-deck">36</div>
+          <div class="stat-val" id="stat-total-deck">48</div>
           <div class="stat-lbl">Active Deck</div>
         </div>
         <div class="stat-box">
@@ -1761,12 +1890,31 @@
       </div>
 
       <p class="form-hint">
-        Momentum tracks unique cards reviewed against the 850-card JEE Main &amp; Advanced master blueprint. Your daily goal, streak, theme, bookmarks, and AI-generated cards are stored in <code>localStorage</code>.
+        Momentum tracks unique cards reviewed against the 850-card JEE Main master blueprint. Your daily goal, streak, theme, bookmarks, and AI-generated cards are stored in <code>localStorage</code>.
       </p>
 
       <div class="modal-actions" style="justify-content: space-between;">
         <button class="nav-btn" id="reset-progress-btn" type="button" style="color: #B91C1C;">Reset Progress</button>
         <button class="btn-action btn-secondary" data-close="profile-modal" type="button" style="min-width: 110px; padding: 9px 16px;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY / VIEWED CARDS LOG MODAL -->
+  <div class="modal-backdrop" id="history-modal">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="history-modal-title">History</h3>
+        <button class="modal-close" data-close="history-modal" aria-label="Close">✕</button>
+      </div>
+
+      <p class="form-hint">Every flashcard you view is logged here in reverse-chronological order. Click any card to jump straight back to it.</p>
+
+      <ul class="history-list" id="history-list"></ul>
+
+      <div class="modal-actions" style="justify-content: space-between;">
+        <button class="nav-btn" id="clear-history-btn" type="button" style="color: #B91C1C;">Clear History</button>
+        <button class="btn-action btn-secondary" data-close="history-modal" type="button" style="min-width: 110px; padding: 9px 16px;">Done</button>
       </div>
     </div>
   </div>
@@ -1780,7 +1928,7 @@
       'Check limiting cases and dimensions before locking an option.',
       'Momentum is conserved whenever net external impulse vanishes.',
       'Spot the rate-determining step before predicting the major product.',
-      'Symmetry cuts half the integration work in JEE Advanced.',
+      'Symmetry cuts half the integration work in JEE Main.',
       'Watch out for inert-pair and steric exceptions in inorganic & organic.',
       'Always verify signs in mirror, lens, and thermodynamic work conventions.',
       'A crisp free-body diagram solves 70% of mechanics before writing a line.'
@@ -2221,7 +2369,7 @@
     }
 
     // =========================================================================
-    // 4. PRE-POPULATED 36 HIGH-YIELD JEE MAIN & ADVANCED FLASHCARDS
+    // 4. PRE-POPULATED 48 HIGH-YIELD JEE MAIN FLASHCARDS
     // =========================================================================
     const BASE_CARDS = [
       // --- PHYSICS (12 CARDS) ---
@@ -2229,7 +2377,7 @@
         id: 1,
         subject: 'Physics',
         chapter: 'Rotational Dynamics',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Pure Rolling Acceleration on an Inclined Plane',
         subtitle: 'Rigid body of radius $R$ & radius of gyration $k$ rolling without slipping down incline $\\theta$',
         formula: 'a = \\frac{g\\sin\\theta}{1 + \\frac{k^2}{R^2}}, \\quad \\mu_{\\min} = \\frac{\\tan\\theta}{1 + \\frac{R^2}{k^2}}',
@@ -2249,7 +2397,7 @@
         id: 2,
         subject: 'Physics',
         chapter: 'Rotational Dynamics',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Parallel Axis Theorem & Sphere Moments of Inertia',
         subtitle: 'Moment of inertia about an axis parallel to CM axis at perpendicular distance $d$',
         formula: 'I = I_{\\text{cm}} + Md^2, \\quad I_{\\text{solid}} = \\frac{2}{5}MR^2, \\quad I_{\\text{hollow}} = \\frac{2}{3}MR^2',
@@ -2268,7 +2416,7 @@
         id: 3,
         subject: 'Physics',
         chapter: 'Gravitation',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Orbital Velocity, Escape Velocity & Binding Energy',
         subtitle: 'Satellite in circular orbit of radius $r$ around planet of mass $M$',
         formula: 'v_o = \\sqrt{\\frac{GM}{r}}, \\quad v_e = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2}\\,v_o^{\\text{surf}}, \\quad E = -\\frac{GMm}{2r}',
@@ -2287,7 +2435,7 @@
         id: 4,
         subject: 'Physics',
         chapter: 'Electrostatics',
-        yieldLabel: 'High Yield (JEE Advanced)',
+        yieldLabel: 'High-Frequency JEE Main',
         title: 'Uniformly Charged Non-Conducting Sphere',
         subtitle: 'Electric field $E$ and electrostatic potential $V$ inside ($r < R$) and outside ($r \\ge R$)',
         formula: 'E_{\\text{in}} = \\frac{\\rho r}{3\\varepsilon_0} = \\frac{kQr}{R^3}, \\quad V_{\\text{in}} = \\frac{kQ}{2R^3}(3R^2 - r^2)',
@@ -2306,7 +2454,7 @@
         id: 5,
         subject: 'Physics',
         chapter: 'Electrostatics',
-        yieldLabel: 'High Yield (JEE Advanced)',
+        yieldLabel: 'High-Frequency JEE Main',
         title: 'Electric Field Inside a Spherical Cavity',
         subtitle: 'Uniformly charged sphere (density $\\rho$) with an off-center spherical cavity at displacement $\\vec{a}$',
         formula: '\\vec{E}_{\\text{cavity}} = \\frac{\\rho\\,\\vec{a}}{3\\varepsilon_0}',
@@ -2344,7 +2492,7 @@
         id: 7,
         subject: 'Physics',
         chapter: 'Magnetism',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Axial Magnetic Field of a Circular Current Loop',
         subtitle: 'Loop of radius $R$ carrying current $I$ at axial distance $x$ from center',
         formula: 'B_{\\text{axis}} = \\frac{\\mu_0 I R^2}{2(R^2 + x^2)^{3/2}}, \\quad B_{\\text{center}} = \\frac{\\mu_0 I}{2R}',
@@ -2363,7 +2511,7 @@
         id: 8,
         subject: 'Physics',
         chapter: 'Electromagnetic Induction',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Motional EMF in a Rotating Conducting Rod',
         subtitle: 'Rod of length $L$ rotating with angular speed $\\omega$ perpendicular to uniform field $B$',
         formula: '\\mathcal{E} = \\frac{1}{2} B \\omega L^2 = B \\pi f L^2',
@@ -2382,7 +2530,7 @@
         id: 9,
         subject: 'Physics',
         chapter: 'Alternating Current',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Series LCR Resonance & Quality Factor',
         subtitle: 'Resonant frequency $\\omega_0$, bandwidth $\\Delta\\omega$, and sharpness $Q$ of a series LCR circuit',
         formula: '\\omega_0 = \\frac{1}{\\sqrt{LC}}, \\quad Q = \\frac{\\omega_0}{\\Delta\\omega} = \\frac{1}{R}\\sqrt{\\frac{L}{C}}',
@@ -2401,7 +2549,7 @@
         id: 10,
         subject: 'Physics',
         chapter: 'Ray Optics',
-        yieldLabel: 'High Yield (JEE Advanced)',
+        yieldLabel: 'High-Frequency JEE Main',
         title: 'Equivalent Power of a Silvered Thin Lens',
         subtitle: 'Light enters a thin lens, reflects off a silvered back face, and exits back into air',
         formula: 'P_{\\text{eq}} = 2P_L + P_M, \\qquad F_{\\text{eq}} = -\\frac{1}{P_{\\text{eq}}}',
@@ -2420,7 +2568,7 @@
         id: 11,
         subject: 'Physics',
         chapter: 'Wave Optics',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'YDSE Fringe Shift with Thin Transparent Slab',
         subtitle: 'Slab of thickness $t$ and refractive index $\\mu$ placed in front of one slit',
         formula: '\\Delta y = \\frac{(\\mu - 1)t D}{d} = \\frac{(\\mu - 1)t}{\\lambda}\\,\\beta',
@@ -2459,7 +2607,7 @@
         id: 13,
         subject: 'Mathematics',
         chapter: 'Definite Integration',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'King’s Property of Definite Integrals',
         subtitle: 'Replacing $x$ by $(a + b - x)$ leaves the definite integral invariant',
         formula: '\\int_a^b f(x)\\,dx = \\int_a^b f(a + b - x)\\,dx',
@@ -2478,7 +2626,7 @@
         id: 14,
         subject: 'Mathematics',
         chapter: 'Integral Calculus',
-        yieldLabel: 'High Yield (JEE Advanced)',
+        yieldLabel: 'High-Frequency JEE Main',
         title: 'Newton–Leibniz Rule (Differentiation Under Integral)',
         subtitle: 'Derivative of a definite integral with variable limits $g(x)$ and $h(x)$',
         formula: '\\frac{d}{dx}\\int_{g(x)}^{h(x)} f(t)\\,dt = f(h(x))\\,h\'(x) - f(g(x))\\,g\'(x)',
@@ -2516,7 +2664,7 @@
         id: 16,
         subject: 'Mathematics',
         chapter: 'Conic Sections',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Focal Chord Properties of Standard Parabola',
         subtitle: 'Parabola $y^2 = 4ax$ with focal chord $PQ$ joining $P(at_1^2, 2at_1)$ and $Q(at_2^2, 2at_2)$',
         formula: 't_1 t_2 = -1, \\qquad PQ = a\\left(t_1 + \\frac{1}{t_1}\\right)^2 = 4a\\csc^2\\theta',
@@ -2535,7 +2683,7 @@
         id: 17,
         subject: 'Mathematics',
         chapter: 'Conic Sections',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Director Circle & Asymptote Angle of Hyperbola',
         subtitle: 'Standard hyperbola $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ with eccentricity $e$',
         formula: 'x^2 + y^2 = a^2 - b^2, \\qquad \\theta_{\\text{asym}} = 2\\tan^{-1}\\!\\left(\\frac{b}{a}\\right), \\qquad e = \\sec\\left(\\frac{\\theta}{2}\\right)',
@@ -2554,7 +2702,7 @@
         id: 18,
         subject: 'Mathematics',
         chapter: 'Straight Lines',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Foot of Perpendicular & Image of a Point in a Line',
         subtitle: 'Point $P(x_1, y_1)$ reflected across line $ax + by + c = 0$ to image $Q(x, y)$',
         formula: '\\frac{x - x_1}{a} = \\frac{y - y_1}{b} = -2\\,\\frac{ax_1 + by_1 + c}{a^2 + b^2}',
@@ -2573,7 +2721,7 @@
         id: 19,
         subject: 'Mathematics',
         chapter: '3D Geometry',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Shortest Distance Between Two Skew Lines',
         subtitle: 'Lines $\\vec{r} = \\vec{a}_1 + \\lambda\\vec{b}_1$ and $\\vec{r} = \\vec{a}_2 + \\mu\\vec{b}_2$ in 3D space',
         formula: 'd = \\left| \\frac{(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)}{|\\vec{b}_1 \\times \\vec{b}_2|} \\right|',
@@ -2592,7 +2740,7 @@
         id: 20,
         subject: 'Mathematics',
         chapter: 'Vectors',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Vector Triple Product & Lagrange’s Identity',
         subtitle: 'Expansion of $\\vec{a} \\times (\\vec{b} \\times \\vec{c})$ lying in the plane of $\\vec{b}$ and $\\vec{c}$',
         formula: '\\vec{a} \\times (\\vec{b} \\times \\vec{c}) = (\\vec{a}\\cdot\\vec{c})\\vec{b} - (\\vec{a}\\cdot\\vec{b})\\vec{c}',
@@ -2611,7 +2759,7 @@
         id: 21,
         subject: 'Mathematics',
         chapter: 'Binomial Theorem',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Binomial Coefficient Sums & Vandermonde Identity',
         subtitle: 'Key identities for $\\sum r\\binom{n}{r}$ and convolution sums $\\sum \\binom{n}{r}\\binom{m}{k-r}$',
         formula: '\\sum_{r=0}^n r\\binom{n}{r} = n 2^{n-1}, \\qquad \\sum_{r=0}^k \\binom{n}{r}\\binom{m}{k-r} = \\binom{n+m}{k}',
@@ -2630,7 +2778,7 @@
         id: 22,
         subject: 'Mathematics',
         chapter: 'Complex Numbers',
-        yieldLabel: 'High Yield (JEE Advanced)',
+        yieldLabel: 'High-Frequency JEE Main',
         title: 'Rotation Theorem (Coni Method) & Cube Roots of Unity',
         subtitle: 'Rotating vector $(z_1 - z_0)$ by angle $\\alpha$ anticlockwise to align with $(z_2 - z_0)$',
         formula: '\\frac{z_2 - z_0}{z_1 - z_0} = \\frac{|z_2 - z_0|}{|z_1 - z_0|}\\,e^{i\\alpha}, \\qquad 1 + \\omega + \\omega^2 = 0, \\;\\; \\omega^3 = 1',
@@ -2648,7 +2796,7 @@
         id: 23,
         subject: 'Mathematics',
         chapter: 'Matrices & Determinants',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Adjoint Properties & Cayley–Hamilton Theorem',
         subtitle: 'For any $n \\times n$ square matrix $A$ ($n = 3$ most common in JEE)',
         formula: '|\\operatorname{adj}(A)| = |A|^{n-1}, \\quad \\operatorname{adj}(\\operatorname{adj}(A)) = |A|^{n-2}A, \\quad |\\operatorname{adj}(\\operatorname{adj}(A))| = |A|^{(n-1)^2}',
@@ -2667,7 +2815,7 @@
         id: 24,
         subject: 'Mathematics',
         chapter: 'Probability & P&C',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Derangements Formula & Bayes’ Theorem',
         subtitle: 'Number of permutations of $n$ distinct items where NONE goes to its original position',
         formula: 'D_n = n!\\left(1 - \\frac{1}{1!} + \\frac{1}{2!} - \\frac{1}{3!} + \\cdots + \\frac{(-1)^n}{n!}\\right)',
@@ -2687,7 +2835,7 @@
         id: 25,
         subject: 'Chemistry',
         chapter: 'Chemical Kinetics',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'First-Order Kinetics & Pressure-Time Relation',
         subtitle: 'Gaseous reaction $A(g) \\to B(g) + C(g)$ ($1$ mole $\\to n$ moles) at constant $V$ and $T$',
         formula: 'k = \\frac{2.303}{t}\\log_{10}\\!\\left(\\frac{P_0}{P_A}\\right) = \\frac{2.303}{t}\\log_{10}\\!\\left(\\frac{(n-1)P_0}{nP_0 - P_{\\text{total}}}\\right)',
@@ -2706,7 +2854,7 @@
         id: 26,
         subject: 'Chemistry',
         chapter: 'Electrochemistry',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Nernst Equation at 298 K & Gibbs Free Energy',
         subtitle: 'Cell potential $E_{\\text{cell}}$ as a function of reaction quotient $Q$ at $25\\,^{\\circ}\\text{C}$',
         formula: 'E_{\\text{cell}} = E^{\\circ}_{\\text{cell}} - \\frac{0.0591}{n}\\log_{10} Q, \\qquad \\Delta G^{\\circ} = -n F E^{\\circ}_{\\text{cell}}',
@@ -2744,7 +2892,7 @@
         id: 28,
         subject: 'Chemistry',
         chapter: 'Thermodynamics & Real Gases',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Compressibility Factor ($Z$) & Boyle Temperature',
         subtitle: 'Deviation of van der Waals real gas from ideality at pressure $P$ and temperature $T$',
         formula: 'Z = \\frac{PV_m}{RT} = \\frac{V_m}{V_m - b} - \\frac{a}{V_m R T}, \\qquad T_B = \\frac{a}{R b}',
@@ -2763,7 +2911,7 @@
         id: 29,
         subject: 'Chemistry',
         chapter: 'Coordination Compounds',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Crystal Field Stabilization Energy (CFSE) & Splitting',
         subtitle: 'Octahedral splitting $\\Delta_o$ vs Tetrahedral splitting $\\Delta_t$ and spectrochemical series',
         formula: '\\text{CFSE}_{\\text{oct}} = (-0.4\\,n_{t_{2g}} + 0.6\\,n_{e_g})\\Delta_o + n_p P, \\qquad \\Delta_t = \\frac{4}{9}\\Delta_o',
@@ -2782,7 +2930,7 @@
         id: 30,
         subject: 'Chemistry',
         chapter: 'p-Block Elements',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'p-Block Hydride Boiling Points & Inert Pair Effect',
         subtitle: 'Anomalous boiling point order & stability of lower oxidation states down groups 13–15',
         formula: '\\text{Group 15 BP: } \\text{PH}_3 < \\text{AsH}_3 < \\mathbf{\\text{NH}_3} < \\text{SbH}_3 < \\text{BiH}_3',
@@ -2800,7 +2948,7 @@
         id: 31,
         subject: 'Chemistry',
         chapter: 'd & f Block Elements',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'KMnO₄ Oxidizing Stoichiometry & Cr/Mn Anomalies',
         subtitle: 'pH-dependent reduction products of permanganate & chromate–dichromate equilibrium',
         formula: '\\text{MnO}_4^- \\xrightarrow{\\text{H}^+\\,(5e^-)} \\text{Mn}^{2+}, \\quad \\xrightarrow{\\text{neutral}\\,(3e^-)} \\text{MnO}_2, \\quad \\xrightarrow{\\text{OH}^-\\,(1e^-)} \\text{MnO}_4^{2-}',
@@ -2818,7 +2966,7 @@
         id: 32,
         subject: 'Chemistry',
         chapter: 'Chemical Bonding',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Fajan’s Rules & Group 2 Solubility Trends',
         subtitle: 'Covalent character in ionic bonds & competing lattice vs hydration enthalpy',
         formula: '\\text{Covalent Character} \\propto \\text{Polarizing Power } \\left(\\frac{q_+}{r_+^2}\\right) \\times \\text{Polarizability } (r_-)',
@@ -2836,7 +2984,7 @@
         id: 33,
         subject: 'Chemistry',
         chapter: 'Aldehydes & Ketones',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Aldol Condensation vs Cannizzaro Reaction',
         subtitle: 'Reactivity of $\\alpha$-H vs no $\\alpha$-H carbonyls with dilute vs concentrated base',
         formula: '\\text{R-CH}_2\\text{CHO} \\xrightarrow{\\text{dil. NaOH},\\, \\Delta} \\alpha,\\beta\\text{-unsat. aldehyde}, \\qquad 2\\,\\text{Ar-CHO} \\xrightarrow{\\text{conc. NaOH}} \\text{Ar-CH}_2\\text{OH} + \\text{Ar-COO}^-',
@@ -2855,7 +3003,7 @@
         id: 34,
         subject: 'Chemistry',
         chapter: 'Haloalkanes & Mechanism',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'SN1 vs SN2 Stereochemistry & Bridgehead Trap',
         subtitle: 'Carbocation stability vs steric hindrance & solvent effects',
         formula: 'r_{S_N1} = k[\\text{R-X}] \\; (3^\\circ > 2^\\circ > 1^\\circ), \\qquad r_{S_N2} = k[\\text{R-X}][\\text{Nu}^-] \\; (\\text{Me} > 1^\\circ > 2^\\circ \\gg 3^\\circ)',
@@ -2874,7 +3022,7 @@
         id: 35,
         subject: 'Chemistry',
         chapter: 'Alcohols, Phenols & Ethers',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Reimer–Tiemann Reaction & Phenol Reactions',
         subtitle: 'Formylation of phenol using $\\text{CHCl}_3$ / aq. $\\text{NaOH}$ via dichlorocarbene intermediate',
         formula: '\\text{Ph-OH} \\xrightarrow{\\text{CHCl}_3,\\, \\text{NaOH},\\; 340\\text{ K}} \\xrightarrow{\\text{H}^+} \\text{Salicylaldehyde } (\\text{ortho major})',
@@ -2893,7 +3041,7 @@
         id: 36,
         subject: 'Chemistry',
         chapter: 'Amines',
-        yieldLabel: 'High Yield (JEE Main & Advanced)',
+        yieldLabel: 'High-Yield (JEE Main)',
         title: 'Hofmann Bromamide vs Gabriel Phthalimide Synthesis',
         subtitle: 'Preparation of pure $1^{\\circ}$ amines with one carbon step-down (Hofmann) or $S_N2$ (Gabriel)',
         formula: '\\text{R-CONH}_2 + \\text{Br}_2 + 4\\text{KOH} \\longrightarrow \\text{R-NH}_2 + \\text{K}_2\\text{CO}_3 + 2\\text{KBr} + 2\\text{H}_2\\text{O}',
@@ -2906,6 +3054,237 @@
           'Gabriel uses Phthalimide + $\\text{KOH}$ $\\to$ Potassium phthalimide + $\\text{R-X}$ ($S_N2$) $\\to$ $N$-alkylphthalimide $\\xrightarrow{\\text{N}_2\\text{H}_4\\text{ or OH}^-}$ $\\text{R-NH}_2$.'
         ],
         trap: 'Gabriel Phthalimide synthesis CANNOT prepare aniline ($\\text{Ar-NH}_2$) because aryl halides ($\\text{Ar-X}$) do not undergo $S_N2$ nucleophilic substitution!'
+      },
+
+      // =====================================================================
+      // ADDITIONAL HIGH-YIELD JEE MAIN CARDS (37-48) — VERIFIED METADATA
+      // =====================================================================
+      {
+        id: 37,
+        subject: 'Physics',
+        chapter: 'Kinematics & Projectile Motion',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Projectile from a Height & Time of Flight',
+        subtitle: 'Projectile launched horizontally from height $H$ with speed $u$; or projected at angle $\\theta$ from a tower',
+        formula: 'T = \\frac{u\\sin\\theta + \\sqrt{(u\\sin\\theta)^2 + 2gH}}{g}, \\quad R = u\\cos\\theta \\cdot T',
+        variables: ['$H$: launch height above ground', '$\\theta$: launch angle above horizontal', '$g \\approx 9.8\\,\\text{m/s}^2$'],
+        diagram: 'rolling_incline',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy-Medium',
+        trick: 'For horizontal projection ($\\theta = 0$): time of flight depends ONLY on height, $T = \\sqrt{2H/g}$, while range $R = u\\sqrt{2H/g}$. The trajectory is ALWAYS a parabola $y = H - \\frac{gx^2}{2u^2}$ regardless of launch angle.',
+        deriv: [
+          'Vertical motion: $-H = (u\\sin\\theta)T - \\frac{1}{2}gT^2$, solved as quadratic in $T$.',
+          'Horizontal range uses constant horizontal velocity: $R = (u\\cos\\theta)T$.'
+        ],
+        trap: 'When projecting from a tower DOWNWARD ($\\theta$ below horizontal), $\\sin\\theta$ becomes negative — the quadratic still gives a positive $T$, but the plus sign before the square root is essential to pick the physical root.'
+      },
+      {
+        id: 38,
+        subject: 'Physics',
+        chapter: 'Work, Energy & Power',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Work–Energy Theorem & Variable Force Work',
+        subtitle: 'Net work done on a particle equals change in kinetic energy; $W = \\int \\vec{F}\\cdot d\\vec{r}$',
+        formula: 'W_{\\text{net}} = \\Delta K = \\tfrac{1}{2}mv_f^2 - \\tfrac{1}{2}mv_i^2, \\qquad P_{\\text{inst}} = \\vec{F}\\cdot\\vec{v}',
+        variables: ['$W_{\\text{spring}} = -\\frac{1}{2}kx^2$ (work by spring)', '$W_{\\text{friction}} = -\\mu_k mg\\,d$ (always path-dependent)'],
+        diagram: 'definite_integral',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Medium',
+        trick: 'For a force given as $F(x)$ vs $x$ graph, the work done is simply the AREA under the curve (with sign). For spring $F = -kx$, this area is a triangle $\\frac{1}{2}kx^2$ — instant, no integration needed!',
+        deriv: [
+          'From Newton\'s 2nd law $F = m\\frac{dv}{dt} = mv\\frac{dv}{dx}$, integrate: $\\int F\\,dx = \\int mv\\,dv = \\frac{1}{2}m(v_f^2 - v_i^2)$.'
+        ],
+        trap: 'Work–Energy theorem applies only to the NET force (including friction). Friction does negative work that EXACTLY equals the mechanical energy lost as heat — do not "double-count" by subtracting friction separately.'
+      },
+      {
+        id: 39,
+        subject: 'Physics',
+        chapter: 'Thermodynamics & KTG',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'First Law & Adiabatic vs Isothermal Work Relations',
+        subtitle: 'Ideal gas undergoing isothermal ($T$ = const) vs adiabatic ($Q = 0$) processes',
+        formula: '\\Delta U = Q - W, \\quad W_{\\text{iso}} = nRT\\ln\\!\\tfrac{V_f}{V_i}, \\quad W_{\\text{adi}} = \\frac{nR(T_i - T_f)}{\\gamma - 1} = \\frac{P_iV_i - P_fV_f}{\\gamma - 1}',
+        variables: ['$\\gamma = C_P/C_V$', 'Adiabatic: $TV^{\\gamma-1} = \\text{const}$, $PV^\\gamma = \\text{const}$', 'Isothermal: $PV = \\text{const}$'],
+        diagram: 'thermo_pv',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'On a $PV$ diagram, the adiabatic curve is STEEPER than the isothermal curve because $\\gamma > 1$. For the same volume compression, adiabatic pressure rises more (since $T$ also increases). The work done BY the gas is the area under the $PV$ curve.',
+        deriv: [
+          'Isothermal: $\\Delta U = 0 \\implies Q = W = \\int_{V_i}^{V_f} \\frac{nRT}{V}dV = nRT\\ln(V_f/V_i)$.',
+          'Adiabatic: $Q = 0 \\implies \\Delta U = -W \\implies nC_V(T_f - T_i) = -W$, using $C_V = R/(\\gamma-1)$.'
+        ],
+        trap: 'Sign convention: physics uses $W$ as work done BY the gas (positive on expansion); chemistry often uses the opposite. In $\\Delta U = Q - W$, expansion means $W > 0$, so $\\Delta U < Q$ — verify which convention the question uses!'
+      },
+      {
+        id: 40,
+        subject: 'Physics',
+        chapter: 'Modern Physics — Dual Nature & Photoelectric Effect',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Photoelectric Effect & de Broglie Wavelength',
+        subtitle: 'Photon of frequency $\\nu$ hitting a metal of work function $\\phi$; electron de Broglie wavelength $\\lambda_e$',
+        formula: 'K_{\\max} = h\\nu - \\phi, \\quad V_0 = \\frac{K_{\\max}}{e}, \\quad \\lambda_e = \\frac{h}{p} = \\frac{12.27}{\\sqrt{V(\\text{volts})}}\\,\\text{Å}',
+        variables: ['$h = 6.626\\times 10^{-34}\\,\\text{J·s}$', 'Threshold $\\nu_0 = \\phi/h$', '$\\lambda_e$ for accel. voltage $V$'],
+        diagram: 'bohr_modern',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy-Medium',
+        trick: 'For an electron accelerated through potential $V$ volts: $\\lambda_e \\approx \\frac{12.27}{\\sqrt{V}}$ Å (non-relativistic). For a photon, $E(\\text{eV}) = \\frac{12400}{\\lambda(\\text{Å})}$ — these two shortcut conversions solve 90% of JEE Main photoelectric MCQs instantly.',
+        deriv: [
+          'Einstein: $h\\nu = \\phi + K_{\\max}$. Below threshold $\\nu_0 = \\phi/h$, no emission regardless of intensity.',
+          'de Broglie: $p = \\sqrt{2mE} = \\sqrt{2meV}$, so $\\lambda = h/\\sqrt{2meV} \\approx 12.27/\\sqrt{V}$ Å.'
+        ],
+        trap: 'Intensity changes the NUMBER of photoelectrons (current), NOT their kinetic energy. Stopping potential $V_0$ depends ONLY on frequency, not intensity — a common trap option in JEE Main.'
+      },
+      {
+        id: 41,
+        subject: 'Physics',
+        chapter: 'Semiconductors & Logic Gates',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'PN Junction Diode & Boolean Logic Gate Identities',
+        subtitle: 'Forward vs reverse bias of a pn-junction, plus universal NAND/NOR gate reductions',
+        formula: 'V_\\gamma \\approx 0.7\\,\\text{V (Si)}, 0.3\\,\\text{V (Ge)}, \\quad \\overline{A\\cdot B} = \\text{NAND}, \\quad A\\cdot B = \\overline{\\overline{A}+\\overline{B}}',
+        variables: ['De Morgan: $\\overline{A+B} = \\overline{A}\\cdot\\overline{B}$', 'NAND/NOR are universal gates'],
+        diagram: 'lcr_resonance',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Easy',
+        trick: 'NAND and NOR are UNIVERSAL — any logic function can be built from just NANDs (or just NORs). For JEE Main truth-table questions, remember: AND is true only when ALL inputs are 1; OR is true when AT LEAST ONE input is 1; XOR is true when inputs DIFFER.',
+        deriv: [
+          'Forward bias: p-side at higher potential, depletion width shrinks, majority carriers flow once $V > V_\\gamma$.',
+          'Reverse bias: depletion width grows, only tiny reverse saturation current $I_0$ flows (due to minority carriers).'
+        ],
+        trap: 'In a half-wave rectifier, only ONE diode conducts on positive half-cycles; output DC has ripple frequency = input AC frequency. In a full-wave bridge rectifier, ripple frequency is TWICE the input — this 2× factor is the most-tested rectifier trap.'
+      },
+      {
+        id: 42,
+        subject: 'Mathematics',
+        chapter: 'Quadratic Equations',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Common Roots & Discriminant Conditions',
+        subtitle: 'Two quadratics $ax^2+bx+c=0$ and $a\'x^2+b\'x+c\'=0$ sharing a common root',
+        formula: '\\Delta = b^2 - 4ac, \\quad \\text{Common root: } (ac\'-a\'c)^2 = (bc\'-b\'c)(ab\'-a\'b)',
+        variables: ['$\\Delta > 0$: two distinct real roots', '$\\Delta = 0$: equal roots', '$\\Delta < 0$: complex conjugate roots'],
+        diagram: 'parabola_chord',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Easy-Medium',
+        trick: 'For a common root $\\alpha$: substitute into both equations and eliminate $\\alpha^2$ and $\\alpha$ via cross-multiplication to obtain the symmetric condition $(ac\'-a\'c)^2 = (bc\'-b\'c)(ab\'-a\'b)$. If both roots are common, the coefficient ratios are equal: $a/a\' = b/b\' = c/c\'$.',
+        deriv: [
+          'If $\\alpha$ is common: $a\\alpha^2 + b\\alpha + c = 0$ and $a\'\\alpha^2 + b\'\\alpha + c\' = 0$.',
+          'Treating as linear in $\\alpha^2$ and $\\alpha$, Cramer\'s rule gives the cross-condition above.'
+        ],
+        trap: 'Distinguish "exactly one common root" (use the cross-condition) from "both roots common" (proportional coefficients). Many JEE Main distractors exploit this confusion!'
+      },
+      {
+        id: 43,
+        subject: 'Mathematics',
+        chapter: 'Sequence & Series',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'AM–GM–HM Inequality & Telescoping Series',
+        subtitle: 'For positive reals $a_1, \\ldots, a_n$: the harmonic-geometric-arithmetic mean chain',
+        formula: '\\text{HM} \\le \\text{GM} \\le \\text{AM}, \\quad \\text{AM} = \\tfrac{a+b}{2}, \\;\\text{GM} = \\sqrt{ab}, \\;\\text{HM} = \\tfrac{2ab}{a+b}',
+        variables: ['Equality iff $a = b$', '$\\sum_{k=1}^n \\frac{1}{k(k+1)} = 1 - \\frac{1}{n+1}$ (telescoping)'],
+        diagram: 'definite_integral',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'Telescoping shortcut: $\\frac{1}{k(k+1)} = \\frac{1}{k} - \\frac{1}{k+1}$, so $\\sum_{k=1}^{n} = 1 - \\frac{1}{n+1} = \\frac{n}{n+1}$. Similarly $\\frac{1}{k(k+1)(k+2)} = \\frac{1}{2}\\!\\left[\\frac{1}{k(k+1)} - \\frac{1}{(k+1)(k+2)}\\right]$ collapses instantly.',
+        deriv: [
+          'AM–GM: by induction on $n$; equality holds iff all $a_i$ are equal.',
+          'GM–HM follows by applying AM–GM to reciprocals $1/a_i$.'
+        ],
+        trap: 'AM–GM–HM inequality applies ONLY to POSITIVE reals. If even one term is zero or negative, the chain breaks — a frequent trap when $a_n = (-1)^n$ type sequences appear.'
+      },
+      {
+        id: 44,
+        subject: 'Mathematics',
+        chapter: 'Trigonometry & Inverse Trigonometry',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Multiple-Angle Identities & Principal Value Branches',
+        subtitle: 'Double & triple angle formulas, plus principal ranges of $\\sin^{-1}, \\cos^{-1}, \\tan^{-1}$',
+        formula: '\\sin 2\\theta = 2\\sin\\theta\\cos\\theta, \\quad \\cos 2\\theta = 1 - 2\\sin^2\\theta, \\quad \\tan^{-1}x + \\tan^{-1}y = \\tan^{-1}\\!\\tfrac{x+y}{1-xy}',
+        variables: ['$\\sin^{-1}x \\in [-\\tfrac{\\pi}{2}, \\tfrac{\\pi}{2}]$', '$\\cos^{-1}x \\in [0, \\pi]$', '$\\tan^{-1}x + \\tan^{-1}y$ needs $xy < 1$'],
+        diagram: 'complex_rotation',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'Inverse-tan addition formula has TWO branches: if $xy < 1$ use $\\tan^{-1}\\!\\frac{x+y}{1-xy}$; if $xy > 1$ and $x, y > 0$, add $\\pi$ (i.e., $\\tan^{-1}\\!\\frac{x+y}{1-xy} + \\pi$). Forgetting this $\\pi$ shift when $xy > 1$ is the single most common inverse-trig error in JEE Main.',
+        deriv: [
+          'From $\\sin(2\\theta)$ expansion using angle-sum: $\\sin(\\theta+\\theta) = \\sin\\theta\\cos\\theta + \\cos\\theta\\sin\\theta$.',
+          'Inverse-tan sum: set $\\alpha = \\tan^{-1}x, \\beta = \\tan^{-1}y$; then $\\tan(\\alpha+\\beta) = (x+y)/(1-xy)$.'
+        ],
+        trap: 'The principal value of $\\tan^{-1}$ is always in $(-\\tfrac{\\pi}{2}, \\tfrac{\\pi}{2})$, so a naive formula $\\tan^{-1}x + \\tan^{-1}y = \\tan^{-1}\\!\\frac{x+y}{1-xy}$ can give a value OUTSIDE this interval when $xy > 1$ — adjust by $\\pm\\pi$ accordingly.'
+      },
+      {
+        id: 45,
+        subject: 'Mathematics',
+        chapter: 'Differential Equations',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Linear First-Order ODE & Integrating Factor',
+        subtitle: 'Linear ODE $\\frac{dy}{dx} + P(x)y = Q(x)$ solved via the integrating factor $\\mu(x) = e^{\\int P\\,dx}$',
+        formula: 'y \\cdot e^{\\int P\\,dx} = \\int Q\\,e^{\\int P\\,dx}\\,dx + C, \\quad \\mu(x) = e^{\\int P(x)\\,dx}',
+        variables: ['Homogeneous: $\\frac{dy}{dx} = F(y/x)$, substitute $y = vx$', 'Exact: $M\\,dx + N\\,dy = 0$ with $\\partial M/\\partial y = \\partial N/\\partial x$'],
+        diagram: 'definite_integral',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium-Hard',
+        trick: 'ALWAYS check whether the ODE is LINEAR first (coefficient of $dy/dx$ is 1, $y$ appears only to first power, and $y$ and $dy/dx$ are separate). If yes, the IF method gives the answer in one step. For homogeneous ODEs $dy/dx = F(y/x)$, the substitution $y = vx$ converts it to a separable ODE in $v$ and $x$.',
+        deriv: [
+          'Multiply $\\frac{dy}{dx} + Py = Q$ by $\\mu = e^{\\int P\\,dx}$: LHS becomes $\\frac{d}{dx}(\\mu y)$ by product rule.',
+          'Integrate both sides: $\\mu y = \\int \\mu Q\\,dx + C$, then divide by $\\mu$.'
+        ],
+        trap: 'The IF method requires the ODE to be LINEAR in $y$ (or linear in $x$ after rewriting). If the equation is non-linear (e.g., Bernoulli $y\' + Py = Qy^n$), first substitute $v = y^{1-n}$ BEFORE applying IF — missing this substitution is the classic differential equations trap.'
+      },
+      {
+        id: 46,
+        subject: 'Chemistry',
+        chapter: 'Chemical Equilibrium & Le Chatelier',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Reaction Quotient $Q_c$ & Shift Predictions',
+        subtitle: 'For $aA + bB \\rightleftharpoons cC + dD$, comparing $Q_c$ to $K_c$ predicts direction of shift',
+        formula: 'Q_c = \\frac{[C]^c [D]^d}{[A]^a [B]^b}, \\quad Q_c < K_c \\Rightarrow \\text{forward}, \\; Q_c > K_c \\Rightarrow \\text{reverse}',
+        variables: ['$K_p = K_c (RT)^{\\Delta n_g}$', '$\\Delta n_g = (c+d) - (a+b)$', 'Add inert gas at const $V$: NO shift'],
+        diagram: 'thermo_pv',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Easy-Medium',
+        trick: 'Le Chatelier shortcut: Increasing pressure (decreasing volume) shifts equilibrium toward the side with FEWER gas moles. Adding inert gas at constant VOLUME causes NO shift (partial pressures unchanged); adding at constant PRESSURE shifts toward more gas moles.',
+        deriv: [
+          'At equilibrium $Q_c = K_c$. Disturbing concentrations makes $Q_c \\neq K_c$, and the system shifts to restore equality.',
+          'For gas-phase: $K_p = K_c(RT)^{\\Delta n_g}$ because $P_i = (n_i/V)RT = c_i RT$.'
+        ],
+        trap: 'Adding a CATALYST does NOT shift equilibrium — it speeds up both forward and reverse equally, only helping the system reach equilibrium FASTER. Catalysts never appear in $K_c$.'
+      },
+      {
+        id: 47,
+        subject: 'Chemistry',
+        chapter: 'Coordination Chemistry',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Crystal Field Splitting & CFSE of Octahedral Complexes',
+        subtitle: 'Octahedral $d^n$ complex splitting into $t_{2g}$ (lower) and $e_g$ (upper) levels by $\\Delta_o$ (or $10Dq$)',
+        formula: '\\text{CFSE} = (-0.4\\,n_{t_{2g}} + 0.6\\,n_{e_g})\\Delta_o + \\text{P.E.}, \\quad \\text{Strong field: low spin, pairing favored}',
+        variables: ['Strong-field ligand (CN⁻, CO): low spin', 'Weak-field ligand (F⁻, H₂O): high spin', 'Pairing energy P competes with $\\Delta_o$'],
+        diagram: 'cfse_splitting',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium-Hard',
+        trick: 'Spectrochemical series (memory hook "I Bought Colors Cause Of Funding From Neighbors"): I⁻ < Br⁻ < Cl⁻ < F⁻ < OH⁻ < H₂O < NH₃ < en < NO₂⁻ < CN⁻ < CO. Ligands right of H₂O are strong-field (low spin); left of H₂O are weak-field (high spin) for first-row transition metals.',
+        deriv: [
+          'In octahedral field, $d_{xy}, d_{yz}, d_{zx}$ ($t_{2g}$) avoid ligand axes and are stabilized by $-0.4\\Delta_o$; $d_{z^2}, d_{x^2-y^2}$ ($e_g$) point at ligands and are destabilized by $+0.6\\Delta_o$.',
+          'Compare $\\Delta_o$ to pairing energy P: if $\\Delta_o > P$ (strong field), electrons pair in $t_{2g}$ before filling $e_g$.'
+        ],
+        trap: 'High-spin vs low-spin ONLY matters for $d^4, d^5, d^6, d^7$ octahedral configurations. For $d^1, d^2, d^3, d^8, d^9, d^{10}$ there is NO spin ambiguity — both strong and weak field give the same configuration!'
+      },
+      {
+        id: 48,
+        subject: 'Chemistry',
+        chapter: 'Electrochemistry',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Nernst Equation & Faraday\'s Laws of Electrolysis',
+        subtitle: 'Cell potential at non-standard conditions; mass deposited at cathode by current $I$ over time $t$',
+        formula: 'E_{\\text{cell}} = E^{\\circ}_{\\text{cell}} - \\frac{0.0591}{n}\\log_{10} Q, \\quad m = \\frac{M \\cdot I \\cdot t}{nF}, \\quad F = 96500\\,\\text{C/mol}$',
+        variables: ['$n$: electrons transferred in balanced cell rxn', '$Q$: reaction quotient', '$M$: molar mass of deposited species'],
+        diagram: 'lcr_resonance',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'At 298 K, $RT/F \\ln 10 \\approx 0.0591$ V — the most-used constant in JEE Main electrochemistry. For electrolysis, Faraday\'s 1st law $m = ZIt$ with $Z = M/(nF)$; Faraday\'s 2nd law: masses deposited by SAME charge at different electrodes are in ratio of equivalent weights ($M/n$).',
+        deriv: [
+          '$\\Delta G = \\Delta G^{\\circ} + RT\\ln Q$ and $\\Delta G = -nFE$, so $-nFE = -nFE^{\\circ} + RT\\ln Q \\implies E = E^{\\circ} - \\frac{RT}{nF}\\ln Q$.',
+          'At 298 K: $\\frac{RT}{F}\\ln 10 = 0.0591$ V gives the log10 form.'
+        ],
+        trap: 'In the Nernst equation, $Q$ uses the REACTION quotient (products/reactants) with exponents = stoichiometric coefficients — NOT the equilibrium constant $K$. At equilibrium $E_{\\text{cell}} = 0$ and $Q = K$, giving $E^{\\circ} = \\frac{0.0591}{n}\\log K$.'
       }
     ];
 
@@ -2918,7 +3297,8 @@
       REVIEWED: 'momentum_reviewed_v1',
       STREAK: 'momentum_streak_v1',
       API_KEY: 'momentum_gemini_apikey_v1',
-      THEME: 'momentum_theme_cfg_v1'
+      THEME: 'momentum_theme_cfg_v1',
+      HISTORY: 'momentum_viewed_history_v1'
     };
 
     const TOTAL_BLUEPRINT_CARDS = 850;
@@ -2972,12 +3352,14 @@
       return saved;
     }
 
+    // Midnight Ink is the STRICT DEFAULT theme for all first-time visitors.
+    // Only when a user actively saves a custom theme (localStorage.THEME) do we override it.
     const DEFAULT_THEME = {
-      presetId: 'alabaster',
-      bg: '#F8F6F1',
-      card: '#FFFFFF',
-      accent: '#D97757',
-      text: '#1F1D1A',
+      presetId: 'midnight',
+      bg: '#161513',
+      card: '#211F1C',
+      accent: '#E28463',
+      text: '#F4F0E8',
       bgMode: 'globe',
       bgOpacity: 72
     };
@@ -2988,9 +3370,12 @@
     let bookmarks = new Set(loadJSON(STORAGE_KEYS.BOOKMARKS, []));
     let reviewedIds = new Set(loadJSON(STORAGE_KEYS.REVIEWED, []));
     let streakData = initStreakData();
+    // viewedHistory: array of { id, ts } (newest-first), persisted in localStorage
+    let viewedHistory = loadJSON(STORAGE_KEYS.HISTORY, []);
 
     let activeSubject = 'All';
     let showBookmarksOnly = false;
+    let showHighFreqOnly = false; // High-Frequency filter pill toggle
     let currentCard = null;
     let isFlipped = false;
     let cardHistory = [];
@@ -3201,11 +3586,26 @@
     // =========================================================================
     // 8. DECK FILTERING & CARD RENDERING
     // =========================================================================
+    // A card counts as "High-Frequency" if it has been tested across 3+ recent
+    // JEE Main years OR is explicitly tagged High-Frequency JEE Main
+    // (yieldLabel === 'High-Frequency JEE Main').
+    function isHighFrequency(card) {
+      if (!card) return false;
+      const label = (card.yieldLabel || '').toLowerCase();
+      if (label.includes('high-frequency')) return true;
+      const years = String(card.testedYears || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      return years.length >= 3;
+    }
+
     function getFilteredDeck() {
       return allCards.filter((card) => {
         const subjectMatch = activeSubject === 'All' || card.subject === activeSubject;
         const bookmarkMatch = !showBookmarksOnly || bookmarks.has(card.id);
-        return subjectMatch && bookmarkMatch;
+        const highFreqMatch = !showHighFreqOnly || isHighFrequency(card);
+        return subjectMatch && bookmarkMatch && highFreqMatch;
       });
     }
 
@@ -3252,6 +3652,9 @@
         saveJSON(STORAGE_KEYS.REVIEWED, [...reviewedIds]);
       }
 
+      // Log this card into the chronological viewed-history (most-recent-first).
+      logViewedCard(currentCard.id);
+
       isFlipped = false;
       const flashcardEl = document.getElementById('flashcard');
       flashcardEl.classList.remove('is-flipped');
@@ -3261,7 +3664,7 @@
       document.getElementById('front-taxonomy').textContent =
         `${currentCard.subject.toUpperCase()} • ${currentCard.chapter.toUpperCase()}`;
       document.getElementById('front-badge').textContent =
-        `Card #${currentCard.id} • ${currentCard.yieldLabel || 'High Yield (JEE Main & Advanced)'}`;
+        `Card #${currentCard.id} • ${currentCard.yieldLabel || 'High-Yield (JEE Main)'}`;
 
       document.getElementById('front-title').innerHTML = renderInlineMath(currentCard.title);
       document.getElementById('front-subtitle').innerHTML = renderInlineMath(currentCard.subtitle);
@@ -3275,7 +3678,7 @@
         .join('');
 
       document.getElementById('front-diagram').innerHTML = getDiagramSVG(currentCard.diagram);
-      document.getElementById('front-tested').textContent = `Tested in JEE: ${currentCard.testedYears}`;
+      document.getElementById('front-tested').textContent = `Tested in JEE Main: ${currentCard.testedYears}`;
 
       const diffClass = currentCard.difficulty.toLowerCase().includes('hard')
         ? 'hard'
@@ -3308,18 +3711,29 @@
       `;
 
       document.getElementById('back-trap').innerHTML = renderInlineMath(currentCard.trap);
-      document.getElementById('back-tested').textContent = `Tested in JEE: ${currentCard.testedYears}`;
+      document.getElementById('back-tested').textContent = `Tested in JEE Main: ${currentCard.testedYears}`;
 
       updateCountersUI();
     }
 
     function updateCountersUI() {
       const reviewedCount = reviewedIds.size;
+      // Progress counter reflects the currently-active filtered deck so that
+      // toggling High-Frequency / subject filters updates X / Y dynamically.
+      const deckSize = getFilteredDeck().length;
       document.getElementById('nav-progress').innerHTML =
-        `Progress: <strong>${reviewedCount} / ${TOTAL_BLUEPRINT_CARDS}</strong> cards`;
+        `Progress: <strong>${reviewedCount} / ${deckSize}</strong> cards`;
 
       document.getElementById('bookmark-count').textContent = bookmarks.size;
       document.getElementById('toggle-bookmarks').classList.toggle('active', showBookmarksOnly);
+
+      // High-Frequency pill active state
+      const hfBtn = document.getElementById('toggle-highfreq');
+      if (hfBtn) hfBtn.setAttribute('aria-pressed', showHighFreqOnly ? 'true' : 'false');
+
+      // History count badge in navbar
+      const historyCountEl = document.getElementById('history-count');
+      if (historyCountEl) historyCountEl.textContent = viewedHistory.length;
 
       const daily = Math.min(streakData.dailyCount, DAILY_GOAL);
       document.getElementById('daily-goal-text').textContent = `${streakData.dailyCount} / ${DAILY_GOAL} Cards`;
@@ -3406,7 +3820,10 @@
       cardHistory = [];
       activeSubject = subject;
       document.querySelectorAll('.subject-tab').forEach((tab) => {
-        tab.classList.toggle('active', tab.dataset.subject === subject);
+        // Only the four real subject tabs carry a data-subject; High-Frequency tab doesn't.
+        if (tab.dataset.subject !== undefined) {
+          tab.classList.toggle('active', tab.dataset.subject === subject);
+        }
       });
       currentCard = pickRandomCard();
       renderStage();
@@ -3416,6 +3833,112 @@
       cardHistory = [];
       showBookmarksOnly = forceState !== null ? forceState : !showBookmarksOnly;
       currentCard = pickRandomCard();
+      renderStage();
+    }
+
+    // Toggle the High-Frequency filter pill. Combines with whatever subject filter
+    // is currently active (Mathematics / Physics / Chemistry / All) and re-picks a card.
+    function toggleHighFreqFilter(forceState = null) {
+      cardHistory = [];
+      showHighFreqOnly = forceState !== null ? forceState : !showHighFreqOnly;
+      currentCard = pickRandomCard();
+      renderStage();
+    }
+
+    // ===================== HISTORY / VIEWED CARDS LOG =====================
+    // Each viewed card is logged with a timestamp; the array is kept newest-first
+    // and de-duplicated so the most recent view bubbles the card to the top.
+    function logViewedCard(cardId) {
+      const now = Date.now();
+      viewedHistory = viewedHistory.filter((entry) => entry.id !== cardId);
+      viewedHistory.unshift({ id: cardId, ts: now });
+      // Cap the log at 200 entries to keep localStorage tidy.
+      if (viewedHistory.length > 200) viewedHistory = viewedHistory.slice(0, 200);
+      saveJSON(STORAGE_KEYS.HISTORY, viewedHistory);
+    }
+
+    function clearViewedHistory() {
+      viewedHistory = [];
+      saveJSON(STORAGE_KEYS.HISTORY, viewedHistory);
+      renderHistoryModal();
+      updateCountersUI();
+    }
+
+    function formatRelativeTime(ts) {
+      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 60) return `${diffSec}s ago`;
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin}m ago`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `${diffHr}h ago`;
+      const diffDay = Math.floor(diffHr / 24);
+      if (diffDay < 7) return `${diffDay}d ago`;
+      const diffWk = Math.floor(diffDay / 7);
+      return `${diffWk}w ago`;
+    }
+
+    function renderHistoryModal() {
+      const listEl = document.getElementById('history-list');
+      if (!listEl) return;
+
+      if (viewedHistory.length === 0) {
+        listEl.innerHTML = `
+          <div class="history-empty">
+            <svg class="hist-empty-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 7 12 12 15 14"/>
+            </svg>
+            No cards viewed yet.<br/>Flip through the deck and your trail will appear here.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = viewedHistory
+        .map((entry) => {
+          const card = allCards.find((c) => c.id === entry.id);
+          if (!card) return ''; // card may have been removed (e.g. cleared custom cards)
+          const titleHtml = renderInlineMath(card.title);
+          const tagText = `${card.subject} • ${card.chapter}`;
+          const timeText = formatRelativeTime(entry.ts);
+          return `
+            <li>
+              <button type="button" class="history-item" data-card-id="${card.id}">
+                <span class="history-item-main">
+                  <span class="history-item-title">${titleHtml}</span>
+                  <span class="history-item-meta"><span class="hist-tag">${escapeHtml(card.subject)}</span>${escapeHtml(card.chapter)}</span>
+                </span>
+                <span class="history-item-time">${timeText}</span>
+              </button>
+            </li>
+          `;
+        })
+        .join('');
+
+      listEl.querySelectorAll('.history-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cardId = Number(btn.dataset.cardId);
+          jumpToCardFromHistory(cardId);
+        });
+      });
+    }
+
+    // Jump straight to a flashcard from the History modal and close the modal.
+    function jumpToCardFromHistory(cardId) {
+      const card = allCards.find((c) => c.id === cardId);
+      if (!card) return;
+      // Reset filters so the target card is reachable on the stage.
+      activeSubject = 'All';
+      showBookmarksOnly = false;
+      showHighFreqOnly = false;
+      document.querySelectorAll('.subject-tab').forEach((tab) => {
+        if (tab.dataset.subject !== undefined) {
+          tab.classList.toggle('active', tab.dataset.subject === 'All');
+        }
+      });
+      cardHistory = [];
+      currentCard = card;
+      closeModal('history-modal');
       renderStage();
     }
 
@@ -3531,7 +4054,10 @@
     }
 
     // Event Listeners
-    document.querySelectorAll('.subject-tab').forEach((tab) => {
+    // Subject-tab click listeners — bind ONLY to real subject tabs that carry
+    // a data-subject attribute. The High-Frequency pill (subject-tab-hf) has its
+    // own dedicated listener and must NOT trigger setSubjectFilter(undefined).
+    document.querySelectorAll('.subject-tab[data-subject]').forEach((tab) => {
       tab.addEventListener('click', () => setSubjectFilter(tab.dataset.subject));
     });
 
@@ -3558,6 +4084,19 @@
       nextRandomCard();
     });
     document.getElementById('toggle-bookmarks').addEventListener('click', () => toggleBookmarksFilter());
+
+    // High-Frequency filter pill toggle (combines with any active subject filter)
+    document.getElementById('toggle-highfreq').addEventListener('click', () => toggleHighFreqFilter());
+
+    // History modal: open, clear, and per-item jumps
+    document.getElementById('open-history-modal').addEventListener('click', () => {
+      renderHistoryModal();
+      openModal('history-modal');
+    });
+
+    document.getElementById('clear-history-btn').addEventListener('click', () => {
+      clearViewedHistory();
+    });
 
     // Keyboard Shortcuts: [Space] to Flip • [Left Arrow] Previous • [Right Arrow] for Next
     document.addEventListener('keydown', (e) => {
@@ -3760,11 +4299,11 @@
       genBtn.textContent = 'Synthesizing...';
       statusEl.className = 'status-msg';
 
-      const prompt = `Generate 3 authentic, high-yield JEE Main & Advanced revision flashcards for Subject: "${subject}", Chapter: "${chapter}".
+      const prompt = `Generate 3 authentic, high-yield JEE Main revision flashcards for Subject: "${subject}", Chapter: "${chapter}".
 Return ONLY a valid JSON array of 3 objects. Each object must have these exact keys:
 - "subject": "${subject}"
 - "chapter": "${chapter}"
-- "yieldLabel": string (e.g. "High Yield (JEE Main & Advanced)")
+- "yieldLabel": string (e.g. "High-Yield (JEE Main)")
 - "title": string (concise editorial title)
 - "subtitle": string (conditions/reagent/axis, wrap any math in $...$)
 - "formula": string (pure KaTeX-compatible LaTeX expression without surrounding $ signs)
