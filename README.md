@@ -1,5 +1,5 @@
 ⚡ Momentum — JEE Revision Hub
-![Uploading image.png…]()
+<img width="1920" height="920" alt="Screenshot_20261216_192259" src="https://github.com/user-attachments/assets/43557d5a-2153-443a-9f59-fce050a8a374" />
 
 
 Minimalist, distraction-free flashcards built for rapid JEE Main & Advanced revision.
