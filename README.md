@@ -1,6 +1,5 @@
 ⚡ Momentum — JEE Revision Hub
-<img width="1920" height="920" alt="Screenshot_20261216_192259" src="https://github.com/user-attachments/assets/43557d5a-2153-443a-9f59-fce050a8a374" />
-
+<img width="1920" height="874" alt="Screenshot_20261218_101043" src="https://github.com/user-attachments/assets/000d5e41-2d95-4d21-80c3-fc7db29ede64" />
 
 Minimalist, distraction-free flashcards built for rapid JEE Main & Advanced revision.
 🌐 Live App: https://momentum-1-d5xi.vercel.app
