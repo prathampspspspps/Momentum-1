@@ -2,5 +2,7 @@ node_modules/
 .env
 .env.local
 .vercel
+dist/
+public/
 public/assets/aistudio/
 .DS_Store
