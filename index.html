@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script defer src="/_vercel/insights/script.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Momentum — JEE Revision Hub</title>
@@ -190,14 +189,14 @@
     }
 
     .navbar-inner {
-      max-width: 1280px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 18px;
       min-height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand {
@@ -306,27 +305,8 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
-    }
-
-    .progress-pill {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      padding: 6px 12px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    .progress-pill strong {
-      color: var(--text-primary);
-      font-weight: 600;
     }
 
     .nav-btn {
@@ -337,13 +317,14 @@
       color: var(--text-secondary);
       background: var(--bg-card);
       border: 1px solid var(--border-hairline);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       transition: all 0.16s ease;
+      white-space: nowrap;
     }
 
     .nav-btn:hover {
@@ -825,60 +806,6 @@
     }
 
     /* ================= FLOATING BOTTOM WIDGETS ================= */
-    .streak-widget {
-      position: fixed;
-      left: 20px;
-      bottom: 20px;
-      z-index: 30;
-      background: color-mix(in srgb, var(--bg-card) 94%, transparent);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-hairline);
-      border-radius: 14px;
-      padding: 12px 15px;
-      box-shadow: var(--shadow-float);
-      min-width: 208px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .streak-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
-
-    .streak-row strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .streak-flame {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 500;
-      color: var(--text-primary);
-      font-size: 12.5px;
-    }
-
-    .goal-bar-track {
-      width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--bg-pill);
-      overflow: hidden;
-    }
-
-    .goal-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--accent);
-      transition: width 0.3s ease;
-    }
 
     /* Quick Backdrop & Theme Floating Pill (Bottom-Right) */
     .backdrop-dock {
@@ -895,6 +822,32 @@
       display: flex;
       align-items: center;
       gap: 3px;
+    }
+
+    /* Small GitHub Repository Icon Link (Bottom-Left Corner) */
+    .github-corner-link {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 30;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--bg-card) 94%, transparent);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-float);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      transition: color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .github-corner-link:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
     }
 
     .dock-btn {
@@ -1001,7 +954,7 @@
       letter-spacing: 0.02em;
     }
 
-    .form-input, .form-select {
+    .form-input, .form-select, .form-textarea {
       font-family: var(--font-sans);
       font-size: 13.5px;
       color: var(--text-primary);
@@ -1011,11 +964,147 @@
       padding: 10px 12px;
       outline: none;
       transition: border-color 0.15s ease;
+      width: 100%;
     }
 
-    .form-input:focus, .form-select:focus {
+    .form-textarea {
+      min-height: 104px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
       border-color: var(--accent);
       background: var(--bg-card);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ai-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .ai-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .ai-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .ai-tab.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    }
+
+    .ai-tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ai-tab-panel.active {
+      display: flex;
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      padding: 16px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dropzone-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .dropzone-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .file-pill {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+
+    .file-pill.visible {
+      display: flex;
+    }
+
+    .file-pill-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .file-pill-meta {
+      font-size: 11px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .file-pill-remove {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      padding: 2px 4px;
+    }
+
+    .file-pill-remove:hover {
+      color: var(--accent);
     }
 
     .form-hint {
@@ -1041,9 +1130,144 @@
 
     .status-msg.error {
       display: block;
-      background: #FEF2F2;
-      color: #B91C1C;
-      border: 1px solid #FECACA;
+      background: rgba(220, 38, 38, 0.12);
+      color: #E04F4F;
+      border: 1px solid rgba(220, 38, 38, 0.34);
+    }
+
+    .status-msg.success {
+      display: block;
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-border);
+    }
+
+    /* Live AI Generation Progress Panel */
+    .ai-progress-box {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .ai-progress-box.active {
+      display: flex;
+    }
+
+    .ai-progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ai-progress-status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      min-width: 0;
+    }
+
+    .ai-progress-timer {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .ai-spinner {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      border-top-color: var(--accent);
+      animation: aiSpin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .btn-spinner {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      animation: aiSpin 0.75s linear infinite;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .btn-action.is-loading {
+      opacity: 0.88 !important;
+      cursor: wait !important;
+    }
+
+    .ai-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--text-primary) 12%, transparent);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ai-progress-fill {
+      height: 100%;
+      width: 14%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ai-progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      animation: aiShimmer 1.3s ease-in-out infinite;
+    }
+
+    @keyframes aiSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes aiShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .stage-toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translate(-50%, -10px);
+      z-index: 90;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-border);
+      box-shadow: var(--shadow-float);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .stage-toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
     }
 
     .stats-grid {
@@ -1295,19 +1519,25 @@
     }
 
     @media (max-width: 760px) {
-      .brand-badge, .progress-pill {
+      .brand-badge {
         display: none;
       }
       .card-face {
         padding: 20px 18px;
         min-height: 455px;
       }
-      .streak-widget, .backdrop-dock {
+      .backdrop-dock {
         position: static;
         margin: 0 auto 14px;
         width: calc(100% - 36px);
         max-width: 420px;
         justify-content: center;
+      }
+      .github-corner-link {
+        left: 14px;
+        bottom: 14px;
+        width: 34px;
+        height: 34px;
       }
       .stage-wrapper {
         padding-bottom: 20px;
@@ -1386,6 +1616,10 @@
       background: #D97757;
       display: inline-block;
       flex-shrink: 0;
+    }
+
+    .updates-dot.is-seen {
+      display: none;
     }
 
     #patch-modal .modal-panel {
@@ -1508,18 +1742,18 @@
       </nav>
 
       <div class="nav-right">
-        <div class="progress-pill" id="nav-progress">
-          Progress: <strong>0 / 48</strong> cards
-        </div>
         <button class="nav-btn nav-btn-updates" id="open-patch-modal" title="What's New">
-          <span class="updates-dot" aria-hidden="true"></span>
+          <span class="updates-dot" id="updates-dot" aria-hidden="true"></span>
           <span>Updates</span>
         </button>
-        <button class="nav-btn nav-btn-ai" id="open-ai-modal" title="Generate new cards with Gemini">
+        <button class="nav-btn nav-btn-ai" id="open-notes-modal" title="Turn PDF or Notes into Flashcards">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/>
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
           </svg>
-          <span>Generate</span>
+          <span>PDF / Notes</span>
         </button>
         <button class="nav-btn" id="toggle-bookmarks">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1543,11 +1777,12 @@
             <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.7-.7 1.7-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/>
           </svg>
         </button>
-        <button class="nav-btn icon-btn" id="open-profile-modal" title="Revision Stats & Settings" aria-label="Profile & Stats">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6" stroke-linecap="round"/>
+        <button class="nav-btn" id="open-settings-modal" title="Settings" aria-label="Settings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
+          <span>Settings</span>
         </button>
       </div>
     </div>
@@ -1685,25 +1920,19 @@
     </div>
   </main>
 
-  <!-- FLOATING BOTTOM-LEFT STREAK WIDGET -->
-  <aside class="streak-widget" aria-label="Daily Study Streak">
-    <div class="streak-row">
-      <span>Daily Goal</span>
-      <strong id="daily-goal-text">1 / 50 Cards</strong>
-    </div>
-    <div class="goal-bar-track">
-      <div class="goal-bar-fill" id="daily-goal-bar" style="width: 2%;"></div>
-    </div>
-    <div class="streak-row">
-      <span class="streak-flame">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5">
-          <path d="M12 2c.5 3.5-2 5.5-2 8.5 0 1.8 1.2 3.2 3 3.2 2.2 0 3.5-2 3.5-4.2 2.2 1.8 3.5 4.4 3.5 7 0 4.4-3.6 7.5-8 7.5s-8-3.1-8-7.5C4 11.4 7.8 6.8 12 2z"/>
-        </svg>
-        Current Streak
-      </span>
-      <strong id="streak-days-text">12 days</strong>
-    </div>
-  </aside>
+  <!-- SMALL GITHUB CORNER ICON LINK -->
+  <a
+    class="github-corner-link"
+    href="https://github.com/prathampspspspps/Momentum-1"
+    target="_blank"
+    rel="noopener noreferrer"
+    title="View Momentum on GitHub"
+    aria-label="View Momentum on GitHub"
+  >
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+    </svg>
+  </a>
 
   <!-- FLOATING BOTTOM-RIGHT BACKDROP & THEME QUICK SWITCHER -->
   <aside class="backdrop-dock" aria-label="Background Formula View">
@@ -1788,46 +2017,142 @@
     </div>
   </div>
 
-  <!-- GEMINI AI CARD GENERATOR MODAL -->
+  <!-- GEMINI AI CARD GENERATOR & PDF/NOTES MODAL -->
   <div class="modal-backdrop" id="ai-modal">
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title" style="max-width: 540px;">
       <div class="modal-header">
-        <h3 class="modal-title" id="ai-modal-title">Generate JEE Cards with Gemini</h3>
+        <h3 class="modal-title" id="ai-modal-title">AI Flashcard Studio</h3>
         <button class="modal-close" data-close="ai-modal" aria-label="Close">✕</button>
       </div>
 
-      <div class="form-group">
-        <label class="form-label" for="ai-subject">Subject</label>
-        <select class="form-select" id="ai-subject">
-          <option value="Physics">Physics</option>
-          <option value="Mathematics">Mathematics</option>
-          <option value="Chemistry">Chemistry</option>
-        </select>
+      <div class="ai-tabs" role="tablist">
+        <button type="button" class="ai-tab active" data-aitab="notes" role="tab" aria-selected="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+          </svg>
+          PDF / Notes to Cards
+        </button>
+        <button type="button" class="ai-tab" data-aitab="topic" role="tab" aria-selected="false">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/>
+          </svg>
+          By JEE Topic
+        </button>
       </div>
 
-      <div class="form-group">
-        <label class="form-label" for="ai-chapter">JEE Chapter / Topic</label>
-        <input class="form-input" id="ai-chapter" type="text" placeholder="e.g., Rotational Dynamics, Definite Integration, Aldehydes" value="Thermodynamics & KTG" />
-      </div>
+      <!-- TAB 1: PDF / NOTES TO FLASHCARDS -->
+      <div class="ai-tab-panel active" id="ai-panel-notes">
+        <div class="form-group">
+          <label class="form-label">Upload PDF or Notes File (Optional)</label>
+          <input type="file" id="notes-file-input" accept=".pdf,.txt,.md,image/png,image/jpeg,image/webp" hidden />
+          <div class="dropzone" id="notes-dropzone" tabindex="0" role="button" aria-label="Upload PDF, text, or image notes">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <div class="dropzone-title">Drop a PDF, note image, or .txt/.md file here</div>
+            <div class="dropzone-sub">or click to browse (max 15 MB)</div>
+          </div>
+          <div class="file-pill" id="notes-file-pill">
+            <span class="file-pill-name" id="notes-file-name"></span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="file-pill-meta" id="notes-file-size"></span>
+              <button type="button" class="file-pill-remove" id="notes-file-clear" aria-label="Remove file">✕</button>
+            </div>
+          </div>
+        </div>
 
-      <div class="form-group">
-        <label class="form-label" for="ai-apikey">Gemini API Key (saved locally in browser)</label>
-        <input class="form-input" id="ai-apikey" type="password" placeholder="AIza..." />
+        <div class="form-group">
+          <label class="form-label" for="ai-notes-text">Paste Study Notes or Focus Instructions</label>
+          <textarea class="form-textarea" id="ai-notes-text" placeholder="Paste lecture notes, textbook excerpts, formulas, or tell AI which sections of the PDF to focus on..."></textarea>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="notes-subject">Subject</label>
+            <select class="form-select" id="notes-subject">
+              <option value="Auto">Auto-detect</option>
+              <option value="Physics">Physics</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="General">General / Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="notes-count">Flashcards</label>
+            <select class="form-select" id="notes-count">
+              <option value="3">3 Cards</option>
+              <option value="5" selected>5 Cards</option>
+              <option value="8">8 Cards</option>
+              <option value="12">12 Cards</option>
+            </select>
+          </div>
+        </div>
+
         <p class="form-hint">
-          Uses <code>gemini-2.5-flash</code> directly from your browser to synthesize authentic LaTeX flashcards, shortcuts, and JEE traps. Leave blank to test with an instant built-in sample pack.
+          Gemini extracts key formulas, derivations, memory hooks, and exam traps from your PDF or notes with crisp LaTeX typesetting.
         </p>
+      </div>
+
+      <!-- TAB 2: BY JEE TOPIC -->
+      <div class="ai-tab-panel" id="ai-panel-topic">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="ai-subject">Subject</label>
+            <select class="form-select" id="ai-subject">
+              <option value="Physics">Physics</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Chemistry">Chemistry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="topic-count">Flashcards</label>
+            <select class="form-select" id="topic-count">
+              <option value="3" selected>3 Cards</option>
+              <option value="5">5 Cards</option>
+              <option value="8">8 Cards</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="ai-chapter">JEE Chapter / Topic</label>
+          <input class="form-input" id="ai-chapter" type="text" placeholder="e.g., Rotational Dynamics, Definite Integration, Aldehydes" value="Thermodynamics & KTG" />
+        </div>
+
+        <p class="form-hint">
+          Synthesizes authentic LaTeX flashcards, 10-second shortcuts, derivations, and common JEE traps for any chapter.
+        </p>
+      </div>
+
+      <div class="ai-progress-box" id="ai-progress-box" aria-live="polite">
+        <div class="ai-progress-top">
+          <div class="ai-progress-status">
+            <span class="ai-spinner" aria-hidden="true"></span>
+            <span id="ai-progress-label">Preparing material...</span>
+          </div>
+          <span class="ai-progress-timer" id="ai-progress-timer">0.0s</span>
+        </div>
+        <div class="ai-progress-track">
+          <div class="ai-progress-fill" id="ai-progress-fill"></div>
+        </div>
       </div>
 
       <div class="status-msg" id="ai-status"></div>
 
-      <div class="modal-actions">
-        <button class="nav-btn" id="ai-demo-btn" type="button">Load Instant Sample Pack</button>
-        <button class="btn-action btn-primary" id="ai-generate-btn" type="button" style="min-width: 170px; padding: 10px 18px;">
-          Generate 3 Cards
+      <div class="modal-actions" style="justify-content: space-between;">
+        <button class="nav-btn" id="ai-demo-btn" type="button">Load Sample Card</button>
+        <button class="btn-action btn-primary" id="ai-generate-btn" type="button" style="min-width: 195px; padding: 10px 18px;">
+          Turn Notes into Cards
         </button>
       </div>
     </div>
   </div>
+
+  <!-- COMPLETION TOAST -->
+  <div class="stage-toast" id="stage-toast" role="status" aria-live="polite"></div>
 
   <!-- LEFT-SIDE TAP / CLICK ZONE FOR PREVIOUS CARD -->
   <button
@@ -1842,24 +2167,15 @@
   <div class="modal-backdrop" id="patch-modal">
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="patch-modal-title">
       <div class="modal-header">
-        <h3 class="modal-title" id="patch-modal-title">What’s New in Momentum</h3>
+        <h3 class="modal-title" id="patch-modal-title">What’s New</h3>
         <button class="modal-close" id="patch-close-x" data-close="patch-modal" aria-label="Close">✕</button>
       </div>
 
-      <span class="patch-version-tag">Patch Update • Navigation &amp; Gestures</span>
+      <span class="patch-version-tag" id="patch-version-tag">Patch Update</span>
 
-      <p class="patch-intro">
-        Smooth backward card navigation is now live across both desktop and mobile:
-      </p>
+      <p class="patch-intro" id="patch-intro"></p>
 
-      <ul class="patch-list">
-        <li class="patch-item">
-          <strong>Previous Card Button &amp; Shortcut:</strong> Added a <strong>← Previous</strong> button to the control bar with a card history stack, plus the <strong>Left Arrow</strong> keyboard shortcut.
-        </li>
-        <li class="patch-item">
-          <strong>Left-Side Tap / Click Gesture:</strong> Tap or click along the left edge of the screen on mobile or PC to jump back to your previous card without interrupting card flips or scrolling.
-        </li>
-      </ul>
+      <ul class="patch-list" id="patch-list"></ul>
 
       <div class="modal-actions">
         <button class="btn-action patch-dismiss-btn" id="patch-dismiss-btn" type="button">Got it</button>
@@ -1867,12 +2183,12 @@
     </div>
   </div>
 
-  <!-- PROFILE & STATS MODAL -->
-  <div class="modal-backdrop" id="profile-modal">
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
       <div class="modal-header">
-        <h3 class="modal-title" id="profile-modal-title">Revision Telemetry</h3>
-        <button class="modal-close" data-close="profile-modal" aria-label="Close">✕</button>
+        <h3 class="modal-title" id="settings-modal-title">Settings</h3>
+        <button class="modal-close" data-close="settings-modal" aria-label="Close">✕</button>
       </div>
 
       <div class="stats-grid">
@@ -1890,13 +2206,27 @@
         </div>
       </div>
 
-      <p class="form-hint">
-        Momentum tracks unique cards reviewed against the 850-card JEE Main master blueprint. Your daily goal, streak, theme, bookmarks, and AI-generated cards are stored in <code>localStorage</code>.
-      </p>
+      <div class="form-group">
+        <label class="form-label">Appearance &amp; 3D Backdrop</label>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <button class="nav-btn" id="settings-open-theme" type="button">Customize Theme &amp; Colors</button>
+          <a class="nav-btn" href="https://github.com/prathampspspspps/Momentum-1" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GitHub Repo ↗</a>
+        </div>
+      </div>
 
-      <div class="modal-actions" style="justify-content: space-between;">
-        <button class="nav-btn" id="reset-progress-btn" type="button" style="color: #B91C1C;">Reset Progress</button>
-        <button class="btn-action btn-secondary" data-close="profile-modal" type="button" style="min-width: 110px; padding: 9px 16px;">Done</button>
+      <div class="form-group">
+        <label class="form-label">Data &amp; Reset</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="nav-btn" id="reset-progress-btn" type="button" style="color: #F87171;">Reset Progress</button>
+          <button class="nav-btn" id="settings-clear-custom-btn" type="button" style="color: #F87171;">Clear AI Cards</button>
+        </div>
+        <p class="form-hint">
+          Your theme, bookmarks, history, and AI-generated flashcards are saved locally in your browser.
+        </p>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-action btn-secondary" data-close="settings-modal" type="button" style="min-width: 110px; padding: 9px 16px;">Done</button>
       </div>
     </div>
   </div>
@@ -3296,14 +3626,11 @@
       CARDS: 'momentum_custom_cards_v1',
       BOOKMARKS: 'momentum_bookmarks_v1',
       REVIEWED: 'momentum_reviewed_v1',
-      STREAK: 'momentum_streak_v1',
-      API_KEY: 'momentum_gemini_apikey_v1',
       THEME: 'momentum_theme_cfg_v1',
       HISTORY: 'momentum_viewed_history_v1'
     };
 
     const TOTAL_BLUEPRINT_CARDS = 850;
-    const DAILY_GOAL = 50;
 
     function loadJSON(key, fallback) {
       try {
@@ -3320,37 +3647,6 @@
       } catch (e) {
         console.warn('localStorage write failed:', e);
       }
-    }
-
-    function getTodayDateString() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    function initStreakData() {
-      const today = getTodayDateString();
-      const saved = loadJSON(STORAGE_KEYS.STREAK, null);
-
-      if (!saved) {
-        const initial = { streakDays: 12, lastDate: today, dailyCount: 1 };
-        saveJSON(STORAGE_KEYS.STREAK, initial);
-        return initial;
-      }
-
-      if (saved.lastDate !== today) {
-        const prev = new Date(saved.lastDate + 'T00:00:00');
-        const curr = new Date(today + 'T00:00:00');
-        const diffDays = Math.round((curr - prev) / 86400000);
-        const updated = {
-          streakDays: diffDays === 1 ? saved.streakDays + 1 : (diffDays === 0 ? saved.streakDays : 1),
-          lastDate: today,
-          dailyCount: 1
-        };
-        saveJSON(STORAGE_KEYS.STREAK, updated);
-        return updated;
-      }
-
-      return saved;
     }
 
     // Midnight Ink is the STRICT DEFAULT theme for all first-time visitors.
@@ -3370,7 +3666,6 @@
     let allCards = [...BASE_CARDS, ...customCards];
     let bookmarks = new Set(loadJSON(STORAGE_KEYS.BOOKMARKS, []));
     let reviewedIds = new Set(loadJSON(STORAGE_KEYS.REVIEWED, []));
-    let streakData = initStreakData();
     // viewedHistory: array of { id, ts } (newest-first), persisted in localStorage
     let viewedHistory = loadJSON(STORAGE_KEYS.HISTORY, []);
 
@@ -3719,11 +4014,6 @@
 
     function updateCountersUI() {
       const reviewedCount = reviewedIds.size;
-      // Progress counter reflects the currently-active filtered deck so that
-      // toggling High-Frequency / subject filters updates X / Y dynamically.
-      const deckSize = getFilteredDeck().length;
-      document.getElementById('nav-progress').innerHTML =
-        `Progress: <strong>${reviewedCount} / ${deckSize}</strong> cards`;
 
       document.getElementById('bookmark-count').textContent = bookmarks.size;
       document.getElementById('toggle-bookmarks').classList.toggle('active', showBookmarksOnly);
@@ -3735,11 +4025,6 @@
       // History count badge in navbar
       const historyCountEl = document.getElementById('history-count');
       if (historyCountEl) historyCountEl.textContent = viewedHistory.length;
-
-      const daily = Math.min(streakData.dailyCount, DAILY_GOAL);
-      document.getElementById('daily-goal-text').textContent = `${streakData.dailyCount} / ${DAILY_GOAL} Cards`;
-      document.getElementById('daily-goal-bar').style.width = `${Math.max(2, (daily / DAILY_GOAL) * 100)}%`;
-      document.getElementById('streak-days-text').textContent = `${streakData.streakDays} days`;
 
       document.getElementById('stat-total-deck').textContent = allCards.length;
       document.getElementById('stat-reviewed').textContent = reviewedCount;
@@ -3765,11 +4050,6 @@
         if (cardHistory.length > 50) cardHistory.shift();
       }
       currentCard = next;
-
-      if (next) {
-        streakData.dailyCount += 1;
-        saveJSON(STORAGE_KEYS.STREAK, streakData);
-      }
       renderStage();
     }
 
@@ -4152,26 +4432,166 @@
       openModal('theme-modal');
     });
 
-    document.getElementById('open-ai-modal').addEventListener('click', () => {
-      const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
-      document.getElementById('ai-apikey').value = savedKey;
+    let activeAiTab = 'notes';
+    let uploadedNotesFile = null;
+
+    function switchAiTab(tabName) {
+      activeAiTab = tabName === 'topic' ? 'topic' : 'notes';
+      document.querySelectorAll('.ai-tab').forEach((btn) => {
+        const isActive = btn.dataset.aitab === activeAiTab;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      document.getElementById('ai-panel-notes').classList.toggle('active', activeAiTab === 'notes');
+      document.getElementById('ai-panel-topic').classList.toggle('active', activeAiTab === 'topic');
+      document.getElementById('ai-status').className = 'status-msg';
+
+      const genBtn = document.getElementById('ai-generate-btn');
+      if (!genBtn.disabled) {
+        genBtn.textContent = activeAiTab === 'notes' ? 'Turn Notes into Cards' : 'Generate Cards';
+      }
+    }
+
+    function openAiStudio(defaultTab = 'notes') {
+      switchAiTab(defaultTab);
       document.getElementById('ai-status').className = 'status-msg';
       openModal('ai-modal');
+    }
+
+    document.querySelectorAll('.ai-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchAiTab(btn.dataset.aitab));
     });
 
-    document.getElementById('open-profile-modal').addEventListener('click', () => {
+    document.getElementById('open-notes-modal').addEventListener('click', () => openAiStudio('notes'));
+
+    document.getElementById('open-settings-modal').addEventListener('click', () => {
       updateCountersUI();
-      openModal('profile-modal');
+      openModal('settings-modal');
+    });
+
+    document.getElementById('settings-open-theme').addEventListener('click', () => {
+      closeModal('settings-modal');
+      syncThemeControlsUI();
+      openModal('theme-modal');
     });
 
     document.getElementById('reset-progress-btn').addEventListener('click', () => {
       reviewedIds = new Set(currentCard ? [currentCard.id] : []);
       saveJSON(STORAGE_KEYS.REVIEWED, [...reviewedIds]);
-      streakData.dailyCount = 1;
-      saveJSON(STORAGE_KEYS.STREAK, streakData);
       updateCountersUI();
-      closeModal('profile-modal');
+      closeModal('settings-modal');
     });
+
+    document.getElementById('settings-clear-custom-btn').addEventListener('click', () => {
+      customCards = [];
+      allCards = [...BASE_CARDS];
+      saveJSON(STORAGE_KEYS.CARDS, customCards);
+      if (currentCard && !allCards.some((c) => c.id === currentCard.id)) {
+        currentCard = pickRandomCard();
+      }
+      renderStage();
+      buildBackdropCards();
+      closeModal('settings-modal');
+    });
+
+    // File upload / drag-and-drop for PDF & Notes
+    (() => {
+      const dropzone = document.getElementById('notes-dropzone');
+      const fileInput = document.getElementById('notes-file-input');
+      const filePill = document.getElementById('notes-file-pill');
+      const fileNameEl = document.getElementById('notes-file-name');
+      const fileSizeEl = document.getElementById('notes-file-size');
+      const clearBtn = document.getElementById('notes-file-clear');
+      const statusEl = document.getElementById('ai-status');
+
+      function clearSelectedFile() {
+        uploadedNotesFile = null;
+        fileInput.value = '';
+        filePill.classList.remove('visible');
+        dropzone.style.display = 'flex';
+      }
+
+      function handleSelectedFile(file) {
+        if (!file) return;
+        const maxBytes = 15 * 1024 * 1024;
+        if (file.size > maxBytes) {
+          statusEl.textContent = 'File is too large (max 15 MB). Please upload a smaller PDF or paste excerpts.';
+          statusEl.className = 'status-msg error';
+          return;
+        }
+
+        const ext = file.name.split('.').pop()?.toLowerCase() || '';
+        const mimeType =
+          file.type ||
+          (ext === 'pdf'
+            ? 'application/pdf'
+            : ext === 'md' || ext === 'txt'
+            ? 'text/plain'
+            : '');
+
+        const allowed =
+          mimeType === 'application/pdf' ||
+          mimeType.startsWith('image/') ||
+          mimeType.startsWith('text/') ||
+          ext === 'md' ||
+          ext === 'txt';
+
+        if (!allowed) {
+          statusEl.textContent = 'Unsupported file type. Please upload a PDF, image (PNG/JPG/WebP), or .txt/.md file.';
+          statusEl.className = 'status-msg error';
+          return;
+        }
+
+        statusEl.className = 'status-msg';
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+          uploadedNotesFile = {
+            name: file.name,
+            mimeType: mimeType || 'text/plain',
+            dataBase64: base64,
+          };
+          fileNameEl.textContent = file.name;
+          fileSizeEl.textContent =
+            file.size < 1024 * 1024
+              ? `${Math.max(1, Math.round(file.size / 1024))} KB`
+              : `${(file.size / (1024 * 1024)).toFixed(1)} MB`;
+          dropzone.style.display = 'none';
+          filePill.classList.add('visible');
+        };
+        reader.onerror = () => {
+          statusEl.textContent = 'Could not read the selected file. Please try again.';
+          statusEl.className = 'status-msg error';
+        };
+        reader.readAsDataURL(file);
+      }
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files?.[0]) handleSelectedFile(fileInput.files[0]);
+      });
+
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer?.files?.[0]) handleSelectedFile(e.dataTransfer.files[0]);
+      });
+
+      clearBtn.addEventListener('click', clearSelectedFile);
+    })();
 
     function addGeneratedCards(newCards) {
       let maxId = allCards.reduce((m, c) => Math.max(m, c.id), 0);
@@ -4199,19 +4619,32 @@
       allCards = [...BASE_CARDS, ...customCards];
       saveJSON(STORAGE_KEYS.CARDS, customCards);
 
-      activeSubject = formatted[0].subject;
-      document.querySelectorAll('.subject-tab').forEach((tab) => {
+      // Push any remaining generated cards onto history stack so Next/Previous works through the new pack
+      const standardSubjects = new Set(['Physics', 'Mathematics', 'Chemistry']);
+      const firstSubj = formatted[0].subject;
+      activeSubject = standardSubjects.has(firstSubj) ? firstSubj : 'All';
+
+      document.querySelectorAll('.subject-tab[data-subject]').forEach((tab) => {
         tab.classList.toggle('active', tab.dataset.subject === activeSubject);
       });
       showBookmarksOnly = false;
+      showHighFreqOnly = false;
+      cardHistory = [];
       currentCard = formatted[0];
       renderStage();
       buildBackdropCards();
     }
 
     document.getElementById('ai-demo-btn').addEventListener('click', () => {
-      const subject = document.getElementById('ai-subject').value;
-      const chapter = document.getElementById('ai-chapter').value.trim() || 'High-Yield Supplement';
+      const subjectSelect = activeAiTab === 'notes'
+        ? document.getElementById('notes-subject').value
+        : document.getElementById('ai-subject').value;
+      const subject = ['Physics', 'Mathematics', 'Chemistry'].includes(subjectSelect)
+        ? subjectSelect
+        : 'Physics';
+      const chapter = activeAiTab === 'notes'
+        ? 'Sample Notes Pack'
+        : (document.getElementById('ai-chapter').value.trim() || 'High-Yield Supplement');
 
       const samplePacks = {
         Physics: [
@@ -4276,84 +4709,187 @@
       closeModal('ai-modal');
     });
 
+    let activeGenerationController = null;
+    let stageToastTimer = null;
+
+    function showStageToast(message) {
+      const toast = document.getElementById('stage-toast');
+      if (!toast) return;
+      toast.innerHTML = `<span style="color:var(--accent);font-weight:700;">✓</span><span>${escapeHtml(message)}</span>`;
+      toast.classList.add('visible');
+      clearTimeout(stageToastTimer);
+      stageToastTimer = setTimeout(() => {
+        toast.classList.remove('visible');
+      }, 4200);
+    }
+
+    // Cancel any active AI generation if the user closes the AI modal
+    document.querySelectorAll('[data-close="ai-modal"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (activeGenerationController) activeGenerationController.abort();
+      });
+    });
+    document.getElementById('ai-modal')?.addEventListener('click', (e) => {
+      if (e.target === e.currentTarget && activeGenerationController) {
+        activeGenerationController.abort();
+      }
+    });
+
     document.getElementById('ai-generate-btn').addEventListener('click', async () => {
-      const subject = document.getElementById('ai-subject').value;
-      const chapter = document.getElementById('ai-chapter').value.trim();
-      const apiKey = document.getElementById('ai-apikey').value.trim();
       const statusEl = document.getElementById('ai-status');
       const genBtn = document.getElementById('ai-generate-btn');
+      const demoBtn = document.getElementById('ai-demo-btn');
+      const progressBox = document.getElementById('ai-progress-box');
+      const progressLabel = document.getElementById('ai-progress-label');
+      const progressTimer = document.getElementById('ai-progress-timer');
+      const progressFill = document.getElementById('ai-progress-fill');
 
-      if (!chapter) {
-        statusEl.textContent = 'Please enter a JEE chapter or topic name.';
-        statusEl.className = 'status-msg error';
-        return;
-      }
-
-      if (!apiKey) {
-        statusEl.textContent = 'Enter a Gemini API key above, or click "Load Instant Sample Pack" to preview.';
-        statusEl.className = 'status-msg error';
-        return;
-      }
-
-      localStorage.setItem(STORAGE_KEYS.API_KEY, apiKey);
-      genBtn.disabled = true;
-      genBtn.textContent = 'Synthesizing...';
       statusEl.className = 'status-msg';
 
-      const prompt = `Generate 3 authentic, high-yield JEE Main revision flashcards for Subject: "${subject}", Chapter: "${chapter}".
-Return ONLY a valid JSON array of 3 objects. Each object must have these exact keys:
-- "subject": "${subject}"
-- "chapter": "${chapter}"
-- "yieldLabel": string (e.g. "High-Yield (JEE Main)")
-- "title": string (concise editorial title)
-- "subtitle": string (conditions/reagent/axis, wrap any math in $...$)
-- "formula": string (pure KaTeX-compatible LaTeX expression without surrounding $ signs)
-- "variables": array of 2-3 short strings explaining variables (wrap inline math in $...$)
-- "diagram": one of ["rolling_incline","sphere_moi","orbit_gravity","charged_sphere","gauss_cavity","capacitor_dielectric","magnetic_loop","rotating_rod","lcr_resonance","optics_lens","ydse_slab","bohr_modern","definite_integral","two_parabolas","parabola_chord","hyperbola_asym","line_reflection","skew_lines","complex_rotation","chem_kinetics","cfse_splitting","organic_mech","phenol_ring","thermo_pv"]
-- "testedYears": string (e.g. "2024, 2022, 2020")
-- "difficulty": "Medium" or "Medium-Hard" or "Hard"
-- "trick": string (10-second JEE shortcut or key exception, inline math wrapped in $...$)
-- "deriv": array of 2 concise strings showing derivation or mechanism steps (inline math in $...$)
-- "trap": string (common JEE exam trap, inline math in $...$)`;
+      let endpoint = '';
+      let payload = {};
+      let targetCount = 5;
+
+      if (activeAiTab === 'notes') {
+        const notesText = document.getElementById('ai-notes-text').value.trim();
+        const subject = document.getElementById('notes-subject').value;
+        targetCount = Number(document.getElementById('notes-count').value) || 5;
+
+        if (!uploadedNotesFile && !notesText) {
+          statusEl.textContent = 'Please upload a PDF/notes file or paste your notes above.';
+          statusEl.className = 'status-msg error';
+          return;
+        }
+
+        endpoint = '/api/cards/generate-from-notes';
+        payload = {
+          subject,
+          count: targetCount,
+          notesText,
+          file: uploadedNotesFile,
+          stream: true,
+        };
+      } else {
+        const subject = document.getElementById('ai-subject').value;
+        const chapter = document.getElementById('ai-chapter').value.trim();
+        targetCount = Number(document.getElementById('topic-count').value) || 3;
+
+        if (!chapter) {
+          statusEl.textContent = 'Please enter a JEE chapter or topic name.';
+          statusEl.className = 'status-msg error';
+          return;
+        }
+
+        endpoint = '/api/cards/generate-topic';
+        payload = { subject, chapter, count: targetCount, stream: true };
+      }
+
+      if (activeGenerationController) activeGenerationController.abort();
+      activeGenerationController = new AbortController();
+
+      const startedAt = performance.now();
+      let currentPct = 14;
+      progressLabel.textContent =
+        activeAiTab === 'notes' && uploadedNotesFile
+          ? `Uploading ${uploadedNotesFile.name}...`
+          : 'Sending request to Gemini AI...';
+      progressTimer.textContent = '0.0s';
+      progressFill.style.width = `${currentPct}%`;
+      progressBox.classList.add('active');
+
+      const timerInterval = setInterval(() => {
+        const elapsed = ((performance.now() - startedAt) / 1000).toFixed(1);
+        progressTimer.textContent = `${elapsed}s`;
+      }, 100);
+
+      genBtn.disabled = true;
+      if (demoBtn) demoBtn.disabled = true;
+      genBtn.classList.add('is-loading');
+      genBtn.innerHTML = `<span class="btn-spinner" aria-hidden="true"></span><span>Generating...</span>`;
 
       try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: {
-                responseMimeType: 'application/json',
-                temperature: 0.4
-              }
-            })
-          }
-        );
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'text/event-stream',
+          },
+          body: JSON.stringify(payload),
+          signal: activeGenerationController.signal,
+        });
+
+        const contentType = res.headers.get('content-type') || '';
 
         if (!res.ok) {
-          const errData = await res.json().catch(() => ({}));
-          throw new Error(errData?.error?.message || `HTTP ${res.status}`);
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data?.error || `HTTP ${res.status}`);
         }
 
-        const data = await res.json();
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!rawText) throw new Error('Empty response from Gemini.');
+        let generatedCards = null;
 
-        const parsed = JSON.parse(rawText);
-        if (!Array.isArray(parsed) || parsed.length === 0) {
-          throw new Error('Unexpected JSON structure returned.');
+        if (contentType.includes('text/event-stream') && res.body) {
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = '';
+
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+
+            const events = buffer.split('\n\n');
+            buffer = events.pop() || '';
+
+            for (const block of events) {
+              const line = block
+                .split('\n')
+                .find((l) => l.startsWith('data:'));
+              if (!line) continue;
+
+              const evt = JSON.parse(line.slice(5).trim());
+              if (evt.type === 'stage') {
+                progressLabel.textContent = evt.message || 'Working...';
+                currentPct = Math.max(currentPct, evt.step === 1 ? 22 : evt.step === 2 ? 36 : evt.step === 4 ? 95 : 28);
+                progressFill.style.width = `${currentPct}%`;
+              } else if (evt.type === 'progress') {
+                progressLabel.textContent = evt.message || 'Drafting flashcards...';
+                const ratio = Math.min(1, (evt.cardsFound || 0) / Math.max(1, evt.targetCount || targetCount));
+                currentPct = Math.max(currentPct, Math.round(40 + ratio * 52));
+                progressFill.style.width = `${currentPct}%`;
+              } else if (evt.type === 'done') {
+                progressFill.style.width = '100%';
+                progressLabel.textContent = `Ready! Added ${evt.cards?.length || 0} flashcards.`;
+                generatedCards = evt.cards;
+              } else if (evt.type === 'error') {
+                throw new Error(evt.error || 'Flashcard generation failed.');
+              }
+            }
+          }
+        } else {
+          const data = await res.json().catch(() => ({}));
+          generatedCards = data.cards;
         }
 
-        addGeneratedCards(parsed);
+        if (!Array.isArray(generatedCards) || generatedCards.length === 0) {
+          throw new Error('No flashcards were returned.');
+        }
+
+        addGeneratedCards(generatedCards);
         closeModal('ai-modal');
+        showStageToast(`Added ${generatedCards.length} flashcard${generatedCards.length === 1 ? '' : 's'} to your deck`);
       } catch (err) {
-        statusEl.textContent = `Generation failed: ${err.message}`;
-        statusEl.className = 'status-msg error';
+        if (err.name !== 'AbortError') {
+          statusEl.textContent = `Generation failed: ${err.message}`;
+          statusEl.className = 'status-msg error';
+        }
       } finally {
+        clearInterval(timerInterval);
+        activeGenerationController = null;
+        progressBox.classList.remove('active');
         genBtn.disabled = false;
-        genBtn.textContent = 'Generate 3 Cards';
+        if (demoBtn) demoBtn.disabled = false;
+        genBtn.classList.remove('is-loading');
+        genBtn.textContent = activeAiTab === 'notes' ? 'Turn Notes into Cards' : 'Generate Cards';
       }
     });
 
@@ -4393,17 +4929,57 @@ Return ONLY a valid JSON array of 3 objects. Each object must have these exact k
       });
     })();
 
-    const PATCH_STORAGE_KEY = 'momentum_patch_seen_v2_1';
-    const patchModalEl = document.getElementById('patch-modal');
+    // Bump PATCH_RELEASE.version whenever you deploy a site update so all users
+    // see the short patch popup once and get a clearable dot on Updates.
+    const PATCH_RELEASE = {
+      version: '2.2',
+      tag: 'Update • v2.2',
+      intro: 'Latest improvements now live:',
+      items: [
+        '<strong>PDF &amp; Notes to Cards:</strong> Upload PDFs, note images, or text notes to generate flashcards with AI.',
+        '<strong>Settings &amp; GitHub Link:</strong> Manage settings from the top bar and access the GitHub repo from the bottom corner.'
+      ]
+    };
 
-    function dismissPatchModal() {
-      if (patchModalEl) patchModalEl.classList.remove('open');
+    const PATCH_STORAGE_KEY = 'momentum_patch_seen_version';
+    const patchModalEl = document.getElementById('patch-modal');
+    const updatesDotEl = document.getElementById('updates-dot');
+
+    function renderPatchNotes() {
+      const tagEl = document.getElementById('patch-version-tag');
+      const introEl = document.getElementById('patch-intro');
+      const listEl = document.getElementById('patch-list');
+      if (tagEl) tagEl.textContent = PATCH_RELEASE.tag;
+      if (introEl) introEl.textContent = PATCH_RELEASE.intro;
+      if (listEl) {
+        listEl.innerHTML = PATCH_RELEASE.items
+          .map((item) => `<li class="patch-item">${item}</li>`)
+          .join('');
+      }
+    }
+
+    function hasSeenCurrentPatch() {
       try {
-        localStorage.setItem(PATCH_STORAGE_KEY, '1');
+        return localStorage.getItem(PATCH_STORAGE_KEY) === PATCH_RELEASE.version;
+      } catch {
+        return false;
+      }
+    }
+
+    function markPatchSeen() {
+      if (updatesDotEl) updatesDotEl.classList.add('is-seen');
+      try {
+        localStorage.setItem(PATCH_STORAGE_KEY, PATCH_RELEASE.version);
       } catch (e) {}
     }
 
+    function dismissPatchModal() {
+      if (patchModalEl) patchModalEl.classList.remove('open');
+      markPatchSeen();
+    }
+
     document.getElementById('open-patch-modal')?.addEventListener('click', () => {
+      markPatchSeen();
       patchModalEl?.classList.add('open');
     });
 
@@ -4431,6 +5007,7 @@ Return ONLY a valid JSON array of 3 objects. Each object must have these exact k
       applyThemeConfig(themeConfig);
       initThemeStudio();
       syncThemeControlsUI();
+      renderPatchNotes();
 
       const boot = () => {
         if (typeof katex === 'undefined') {
@@ -4443,9 +5020,9 @@ Return ONLY a valid JSON array of 3 objects. Each object must have these exact k
       };
       boot();
 
-      let patchSeen = false;
-      try { patchSeen = !!localStorage.getItem(PATCH_STORAGE_KEY); } catch (e) {}
-      if (!patchSeen) {
+      if (hasSeenCurrentPatch()) {
+        if (updatesDotEl) updatesDotEl.classList.add('is-seen');
+      } else {
         setTimeout(() => {
           patchModalEl?.classList.add('open');
         }, 350);

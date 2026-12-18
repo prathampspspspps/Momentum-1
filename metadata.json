@@ -1,0 +1,8 @@
+{
+  "name": "Momentum — JEE Revision Hub",
+  "description": "Minimalist, distraction-free flashcards built for rapid JEE Main & Advanced revision, with AI-powered PDF & notes-to-flashcards generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
