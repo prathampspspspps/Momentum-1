@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
     rel="stylesheet"
   />
 
@@ -26,39 +26,40 @@
 
   <style>
     :root {
-      /* Midnight Ink — STRICT DEFAULT theme (overridden by JS once localStorage is read) */
-      --bg-canvas: #161513;
-      --bg-card: #211F1C;
-      --bg-subtle: #2A2724;
-      --bg-pill: #2E2B27;
-      --border-hairline: rgba(255, 255, 255, 0.11);
-      --border-strong: rgba(255, 255, 255, 0.22);
+      /* Gruvbox Dark — STRICT DEFAULT theme (overridden by JS once localStorage is read) */
+      --bg-canvas: #282828;
+      --bg-card: #3c3836;
+      --bg-subtle: #46413e;
+      --bg-pill: #504945;
+      --border-hairline: rgba(235, 219, 178, 0.13);
+      --border-strong: rgba(235, 219, 178, 0.24);
 
-      --text-primary: #F4F0E8;
-      --text-secondary: #C4BDB2;
-      --text-muted: #8A847B;
+      --text-primary: #ebdbb2;
+      --text-secondary: #d5c4a1;
+      --text-muted: #a89984;
 
-      --accent: #E28463;
-      --accent-hover: #C9704F;
-      --accent-soft: rgba(226, 132, 99, 0.18);
-      --accent-border: rgba(226, 132, 99, 0.34);
+      --accent: #fabd2f;
+      --accent-ink: #1d2021;
+      --accent-hover: #d79921;
+      --accent-soft: rgba(250, 189, 47, 0.18);
+      --accent-border: rgba(250, 189, 47, 0.36);
 
-      --trap-bg: rgba(223, 158, 38, 0.12);
-      --trap-border: #DF9E26;
-      --trick-bg: rgba(226, 132, 99, 0.16);
-      --trick-border: #E28463;
-      --deriv-bg: rgba(138, 132, 123, 0.12);
-      --deriv-border: #A59E90;
+      --trap-bg: rgba(251, 73, 52, 0.14);
+      --trap-border: #fb4934;
+      --trick-bg: rgba(250, 189, 47, 0.14);
+      --trick-border: #fabd2f;
+      --deriv-bg: rgba(168, 153, 132, 0.14);
+      --deriv-border: #a89984;
 
       --backdrop-opacity: 0.72;
-      --backdrop-card-bg: rgba(38, 35, 31, 0.82);
-      --backdrop-card-border: rgba(255, 255, 255, 0.12);
+      --backdrop-card-bg: rgba(60, 56, 54, 0.86);
+      --backdrop-card-border: rgba(235, 219, 178, 0.14);
 
       --font-serif: 'Newsreader', Georgia, serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
-      --shadow-card: 0 18px 46px -14px rgba(0, 0, 0, 0.45),
-                     0 3px 10px -2px rgba(0, 0, 0, 0.28);
+      --shadow-card: 0 18px 46px -14px rgba(0, 0, 0, 0.5),
+                     0 3px 10px -2px rgba(0, 0, 0, 0.3);
       --shadow-float: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
       --radius-card: 18px;
     }
@@ -775,7 +776,7 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #FFFFFF;
+      color: var(--accent-ink, #FFFFFF);
       border: 1px solid var(--accent);
       box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--accent) 45%, transparent);
     }
@@ -1195,8 +1196,8 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      border-top-color: #FFFFFF;
+      border: 2px solid color-mix(in srgb, var(--accent-ink, #FFFFFF) 32%, transparent);
+      border-top-color: var(--accent-ink, #FFFFFF);
       animation: aiSpin 0.75s linear infinite;
       display: inline-block;
       flex-shrink: 0;
@@ -1504,6 +1505,257 @@
       opacity: 0.6;
     }
 
+    /* ================= SUBJECT-WISE DECK BROWSER MODAL ================= */
+    #browse-modal .modal-panel {
+      max-width: 720px;
+      gap: 14px;
+    }
+
+    .browse-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .browse-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .browse-tab {
+      appearance: none;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .browse-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .browse-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .browse-search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .browse-search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .browse-search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .browse-search-input {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 8px 12px 8px 34px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .browse-search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .browse-search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .browse-hf-toggle {
+      appearance: none;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 8px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .browse-hf-toggle.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .browse-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 54vh;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-right: -4px;
+    }
+
+    .browse-list::-webkit-scrollbar { width: 8px; }
+    .browse-list::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    .browse-subject-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .browse-subject-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      position: sticky;
+      top: 0;
+      background: var(--bg-card);
+      z-index: 2;
+    }
+
+    .browse-subject-count {
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .browse-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 8px;
+    }
+
+    .browse-card-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+      font-family: var(--font-sans);
+      color: inherit;
+    }
+
+    .browse-card-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .browse-card-btn.is-current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .browse-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .browse-card-chap {
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .browse-card-id {
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .browse-card-title {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.32;
+    }
+
+    .browse-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .browse-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .browse-empty {
+      text-align: center;
+      padding: 32px 12px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
     /* ================= RESPONSIVE ================= */
     @media (max-width: 1080px) {
       .navbar-inner {
@@ -1613,7 +1865,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #D97757;
+      background: var(--accent);
       display: inline-block;
       flex-shrink: 0;
     }
@@ -1623,25 +1875,25 @@
     }
 
     #patch-modal .modal-panel {
-      background: #23211E;
-      border: 1px solid #3A3630;
-      color: #F4F0E8;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
       max-width: 470px;
     }
 
     #patch-modal .modal-title {
-      color: #F4F0E8;
+      color: var(--text-primary);
     }
 
     #patch-modal .modal-close {
-      background: #2E2B27;
-      border-color: #3E3A34;
-      color: #C4BDB2;
+      background: var(--bg-subtle);
+      border-color: var(--border-hairline);
+      color: var(--text-secondary);
     }
 
     #patch-modal .modal-close:hover {
-      color: #F4F0E8;
-      border-color: #D97757;
+      color: var(--text-primary);
+      border-color: var(--accent);
     }
 
     .patch-version-tag {
@@ -1652,9 +1904,9 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #D97757;
-      background: rgba(217, 119, 87, 0.14);
-      border: 1px solid rgba(217, 119, 87, 0.34);
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       padding: 4px 10px;
       border-radius: 999px;
       align-self: flex-start;
@@ -1663,7 +1915,7 @@
     .patch-intro {
       font-size: 13.5px;
       line-height: 1.5;
-      color: #C4BDB2;
+      color: var(--text-secondary);
     }
 
     .patch-list {
@@ -1674,36 +1926,1104 @@
     }
 
     .patch-item {
-      background: #2B2824;
-      border: 1px solid #3A3630;
-      border-left: 3px solid #D97757;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent);
       border-radius: 12px;
       padding: 12px 14px;
       font-size: 13.5px;
       line-height: 1.5;
-      color: #EFEAE0;
+      color: var(--text-primary);
     }
 
     .patch-item strong {
-      color: #F6A285;
+      color: var(--accent);
       font-weight: 600;
     }
 
     .patch-dismiss-btn {
-      background: #D97757;
-      color: #FFFFFF;
-      border: 1px solid #D97757;
+      background: var(--accent);
+      color: var(--accent-ink, #1d2021);
+      border: 1px solid var(--accent);
       min-width: 120px;
       padding: 10px 20px;
+      font-weight: 600;
     }
 
     .patch-dismiss-btn:hover {
-      background: #C25F3F;
-      border-color: #C25F3F;
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    /* ================= GRUVBOX ENTRY GATE & LIVE DEVICE PREVIEW ================= */
+    body.gate-active {
+      overflow: hidden;
+    }
+
+    body.gate-active .navbar,
+    body.gate-active .stage-wrapper,
+    body.gate-active .backdrop-dock,
+    body.gate-active .github-corner-link,
+    body.gate-active .left-tap-zone {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .entry-gate {
+      --gb-bg: #282828;
+      --gb-bg-deep: #1d2021;
+      --gb-raised: #3c3836;
+      --gb-surface: #32302f;
+      --gb-border: #504945;
+      --gb-fg: #ebdbb2;
+      --gb-muted: #a89984;
+      --gb-dim: #928374;
+      --gb-yellow: #fabd2f;
+      --gb-orange: #fe8019;
+      --gb-coral: #E28463;
+      --gb-aqua: #8ec07c;
+      --gb-green: #b8bb26;
+      --gb-red: #fb4934;
+      --gb-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: var(--gb-bg);
+      background-image:
+        radial-gradient(ellipse 68% 54% at 78% 48%, rgba(250, 189, 47, 0.09), transparent 72%),
+        radial-gradient(ellipse 55% 48% at 16% 24%, rgba(226, 132, 99, 0.08), transparent 68%),
+        linear-gradient(180deg, #242424 0%, var(--gb-bg) 42%, var(--gb-bg-deep) 100%);
+      color: var(--gb-fg);
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .entry-gate.is-entering {
+      opacity: 0;
+      transform: scale(1.025);
+      pointer-events: none;
+    }
+
+    .entry-gate.is-dismissed {
+      display: none;
+    }
+
+    .gate-header {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 28px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .gate-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gb-fg);
+      text-decoration: none;
+    }
+
+    .gate-brand-mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      color: var(--gb-yellow);
+    }
+
+    .gate-brand-name {
+      font-weight: 600;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: var(--gb-fg);
+    }
+
+    .gate-header-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--gb-mono);
+      font-size: 12px;
+      color: var(--gb-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .gate-header-meta > span:first-child {
+      font-weight: bold;
+      font-family: system-ui;
+      font-style: normal;
+      text-decoration-line: none;
+      text-align: center;
+      font-size: 14px;
+      background-color: #3a2e2e;
+    }
+
+    .gate-header-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gb-muted);
+      text-decoration: none;
+      transition: color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .gate-header-gh:hover {
+      color: var(--gb-yellow);
+    }
+
+    .gate-main {
+      flex: 1;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 28px 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+      align-items: center;
+      gap: 48px;
+      background-color: #2f2e2e;
+    }
+
+    /* Left Editorial Column */
+    .gate-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      max-width: 540px;
+    }
+
+    .gate-kicker {
+      font-family: var(--gb-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gb-yellow);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gate-kicker::before {
+      content: "";
+      width: 22px;
+      height: 1.5px;
+      background: var(--gb-orange);
+      border-radius: 2px;
+    }
+
+    .gate-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(2.45rem, 4.4vw, 3.85rem);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--gb-fg);
+    }
+
+    .gate-highlight {
+      position: relative;
+      display: inline-block;
+      color: var(--gb-yellow);
+      font-style: italic;
+      padding-bottom: 4px;
+    }
+
+    .gate-underline {
+      position: absolute;
+      left: -2%;
+      right: -2%;
+      bottom: -3px;
+      width: 104%;
+      height: 11px;
+      pointer-events: none;
+    }
+
+    .gate-subtitle {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--gb-muted);
+      max-width: 49ch;
+    }
+
+    .gate-subtitle strong {
+      color: var(--gb-fg);
+      font-weight: 500;
+    }
+
+    .gate-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .gate-enter-btn {
+      appearance: none;
+      border: 1px solid var(--gb-yellow);
+      background: var(--gb-yellow);
+      color: #1d2021;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      box-shadow: 0 12px 28px -8px rgba(250, 189, 47, 0.36);
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .gate-enter-btn:hover {
+      background: var(--gb-orange);
+      border-color: var(--gb-orange);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(254, 128, 25, 0.42);
+    }
+
+    .gate-enter-btn:active {
+      transform: translateY(0);
+    }
+
+    .gate-enter-btn svg {
+      transition: transform 0.18s ease;
+    }
+
+    .gate-enter-btn:hover svg {
+      transform: translateX(3px);
+    }
+
+    .gate-cta-note {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--gb-dim);
+      max-width: 210px;
+    }
+
+    .gate-note-card {
+      margin-top: 6px;
+      width: 100%;
+      max-width: 455px;
+      background: var(--gb-raised);
+      border: 1px solid var(--gb-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: start;
+      box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.52);
+    }
+
+    .gate-note-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(250, 189, 47, 0.12);
+      border: 1px solid rgba(250, 189, 47, 0.28);
+      color: var(--gb-yellow);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .gate-note-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gb-fg);
+      margin-bottom: 3px;
+    }
+
+    .gate-note-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--gb-muted);
+    }
+
+    /* Right Live Device Preview Column */
+    .gate-stage-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .gate-device-bar {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gate-live-caption {
+      font-family: var(--gb-mono);
+      font-size: 11.5px;
+      color: var(--gb-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .gate-live-glyph {
+      color: var(--gb-aqua);
+      font-weight: 600;
+    }
+
+    .gate-device-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--gb-surface);
+      border: 1px solid var(--gb-border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .gate-device-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--gb-muted);
+      font-family: var(--gb-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .gate-device-btn:hover {
+      color: var(--gb-fg);
+    }
+
+    .gate-device-btn.active {
+      background: var(--gb-raised);
+      color: var(--gb-yellow);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Animated 3D Device Shell (Laptop & Phone) */
+    .gate-device-scene {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      perspective: 1400px;
+    }
+
+    .gate-device-rig {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: rotateY(-5deg) rotateX(2deg);
+      transition: max-width 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s ease;
+      animation: gateFloat 7s ease-in-out infinite;
+    }
+
+    .gate-device-rig[data-device="phone"] {
+      max-width: 316px;
+      transform: rotateY(-6deg) rotateX(2deg);
+    }
+
+    @keyframes gateFloat {
+      0%, 100% { translate: 0 0px; }
+      50% { translate: 0 -7px; }
+    }
+
+    .gate-device-bezel {
+      width: 100%;
+      background: #1d2021;
+      border: 1.5px solid #504945;
+      border-radius: 18px 18px 10px 10px;
+      padding: 12px 12px 10px;
+      box-shadow:
+        0 32px 68px -18px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(235, 219, 178, 0.05) inset;
+      position: relative;
+      transition: border-radius 0.35s ease, padding 0.35s ease;
+    }
+
+    .gate-device-rig[data-device="phone"] .gate-device-bezel {
+      border-radius: 34px;
+      padding: 14px 11px 12px;
+      border-width: 2.5px;
+    }
+
+    .gate-device-cam {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3c3836;
+      border: 1px solid #504945;
+      margin: 0 auto 8px;
+      transition: width 0.3s ease, height 0.3s ease, border-radius 0.3s ease;
+    }
+
+    .gate-device-rig[data-device="phone"] .gate-device-cam {
+      width: 64px;
+      height: 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: #141617;
+    }
+
+    .gate-laptop-base {
+      width: 108%;
+      height: 14px;
+      background: linear-gradient(180deg, #504945 0%, #3c3836 55%, #282828 100%);
+      border-radius: 2px 2px 14px 14px;
+      border-top: 1px solid rgba(235, 219, 178, 0.14);
+      box-shadow: 0 14px 26px -10px rgba(0, 0, 0, 0.65);
+      position: relative;
+      transition: opacity 0.25s ease, height 0.25s ease;
+    }
+
+    .gate-laptop-base::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 74px;
+      height: 5px;
+      background: #282828;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .gate-device-rig[data-device="phone"] .gate-laptop-base {
+      opacity: 0;
+      height: 0;
+      overflow: hidden;
+      border: none;
+      box-shadow: none;
+    }
+
+    .gate-phone-home {
+      display: none;
+      width: 96px;
+      height: 4px;
+      border-radius: 999px;
+      background: #504945;
+      margin: 10px auto 0;
+    }
+
+    .gate-device-rig[data-device="phone"] .gate-phone-home {
+      display: block;
+    }
+
+    /* Live Momentum Miniature Screen Inside Device */
+    .gate-screen {
+      background: #1b1917;
+      border: 1px solid rgba(235, 219, 178, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      min-height: 360px;
+    }
+
+    .gate-device-rig[data-device="phone"] .gate-screen {
+      border-radius: 22px;
+      min-height: 455px;
+    }
+
+    .gate-browser-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: #24211f;
+      border-bottom: 1px solid rgba(235, 219, 178, 0.07);
+      font-family: var(--gb-mono);
+      font-size: 10px;
+      color: var(--gb-dim);
+    }
+
+    .gate-traffic-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .gate-traffic-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .gate-mini-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(34, 31, 28, 0.92);
+      border-bottom: 1px solid rgba(235, 219, 178, 0.08);
+    }
+
+    .gate-mini-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gb-fg);
+    }
+
+    .gate-mini-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .gate-device-rig[data-device="phone"] .gate-mini-tabs {
+      display: none;
+    }
+
+    .gate-mini-tab {
+      font-size: 9.5px;
+      color: var(--gb-muted);
+      padding: 3px 7px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .gate-mini-tab.active {
+      background: #3c3836;
+      color: var(--gb-yellow);
+      font-weight: 600;
+    }
+
+    .gate-mini-stage {
+      flex: 1;
+      position: relative;
+      padding: 14px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    /* Ambient floating formula fragments behind preview card */
+    .gate-mini-orbit {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.44;
+    }
+
+    .gate-orbit-chip {
+      position: absolute;
+      background: rgba(60, 56, 54, 0.56);
+      border: 1px solid rgba(235, 219, 178, 0.1);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-family: var(--gb-mono);
+      font-size: 9px;
+      color: var(--gb-muted);
+      white-space: nowrap;
+      animation: orbitDrift 9s ease-in-out infinite alternate;
+    }
+
+    .gate-orbit-chip:nth-child(1) { top: 10%; left: 4%; animation-delay: 0s; }
+    .gate-orbit-chip:nth-child(2) { top: 14%; right: 4%; animation-delay: -2.4s; }
+    .gate-orbit-chip:nth-child(3) { bottom: 16%; left: 5%; animation-delay: -4.1s; }
+    .gate-orbit-chip:nth-child(4) { bottom: 14%; right: 5%; animation-delay: -6.3s; }
+
+    @keyframes orbitDrift {
+      0% { transform: translate3d(0, 0, 0); opacity: 0.45; }
+      100% { transform: translate3d(6px, -8px, 0); opacity: 0.78; }
+    }
+
+    .gate-preview-scene {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 410px;
+      perspective: 1000px;
+    }
+
+    .gate-preview-card {
+      width: 100%;
+      display: grid;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      cursor: pointer;
+    }
+
+    .gate-preview-card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .gate-preview-card.is-switching {
+      opacity: 0.32;
+      transform: translateY(4px) scale(0.985);
+    }
+
+    .gate-pface {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: #24211e;
+      border: 1px solid #504945;
+      border-radius: 13px;
+      padding: 13px 15px;
+      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.68);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      min-height: 235px;
+    }
+
+    .gate-device-rig[data-device="phone"] .gate-pface {
+      min-height: 280px;
+      padding: 13px 13px;
+    }
+
+    .gate-pface-back {
+      transform: rotateY(180deg);
+    }
+
+    .gate-phead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(235, 219, 178, 0.09);
+      font-family: var(--gb-mono);
+      font-size: 9.5px;
+      color: var(--gb-orange);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .gate-phead-num {
+      color: var(--gb-muted);
+    }
+
+    .gate-ptitle {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.24;
+      color: var(--gb-fg);
+      text-align: center;
+    }
+
+    .gate-pformula {
+      background: #2e2a27;
+      border: 1px solid rgba(235, 219, 178, 0.09);
+      border-radius: 9px;
+      padding: 8px 10px;
+      text-align: center;
+      color: var(--gb-fg);
+      overflow-x: auto;
+    }
+
+    .gate-pformula .katex-display {
+      margin: 0;
+    }
+
+    .gate-pformula .katex {
+      font-size: 0.94em;
+    }
+
+    .gate-pdiagram {
+      width: 100%;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      --text-primary: #ebdbb2;
+      --text-muted: #a89984;
+      --accent: #fabd2f;
+      --bg-subtle: #32302f;
+      --bg-card: #24211e;
+      --accent-soft: rgba(250, 189, 47, 0.14);
+    }
+
+    .gate-pdiagram svg {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+    }
+
+    .gate-pcallout {
+      border-radius: 9px;
+      padding: 9px 11px;
+      border: 1px solid #504945;
+      background: rgba(60, 56, 54, 0.65);
+      font-size: 11px;
+      line-height: 1.48;
+      color: var(--gb-fg);
+    }
+
+    .gate-pcallout.is-trick {
+      border-color: rgba(250, 189, 47, 0.36);
+      background: rgba(250, 189, 47, 0.09);
+    }
+
+    .gate-pcallout.is-trap {
+      border-color: rgba(254, 128, 25, 0.36);
+      background: rgba(254, 128, 25, 0.09);
+    }
+
+    .gate-pcallout-label {
+      font-family: var(--gb-mono);
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+      color: var(--gb-yellow);
+    }
+
+    .gate-pcallout.is-trap .gate-pcallout-label {
+      color: var(--gb-orange);
+    }
+
+    .gate-pcontrols {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gate-pctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gate-pbtn {
+      appearance: none;
+      border: 1px solid #504945;
+      background: #2e2a27;
+      color: var(--gb-fg);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .gate-pbtn:hover {
+      border-color: var(--gb-yellow);
+      color: var(--gb-yellow);
+    }
+
+    .gate-pbtn.is-primed {
+      background: rgba(250, 189, 47, 0.18);
+      border-color: var(--gb-yellow);
+      color: var(--gb-yellow);
+      transform: scale(0.97);
+    }
+
+    .gate-pbtn-next {
+      background: var(--gb-orange);
+      border-color: var(--gb-orange);
+      color: #1d2021;
+      font-weight: 600;
+    }
+
+    .gate-pbtn-next:hover {
+      background: var(--gb-yellow);
+      border-color: var(--gb-yellow);
+      color: #1d2021;
+    }
+
+    .gate-pstatus {
+      font-family: var(--gb-mono);
+      font-size: 10px;
+      color: var(--gb-dim);
+    }
+
+    @media (max-width: 980px) {
+      .gate-main {
+        grid-template-columns: 1fr;
+        gap: 34px;
+        padding: 18px 20px 36px;
+      }
+      .gate-copy {
+        max-width: 100%;
+      }
+      .gate-device-rig {
+        transform: none;
+      }
+      .gate-device-rig[data-device="phone"] {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gate-header {
+        padding: 16px 18px 8px;
+      }
+      .gate-header-meta span {
+        display: none;
+      }
+      .gate-cta-row {
+        width: 100%;
+      }
+      .gate-enter-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .gate-mini-stage {
+        padding: 12px 10px 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gate-device-rig,
+      .gate-orbit-chip {
+        animation: none !important;
+      }
+      .entry-gate,
+      .gate-preview-card {
+        transition: none !important;
+      }
     }
   </style>
 </head>
-<body>
+<body class="gate-active">
+  <!-- ENTRY GATE / GRUVBOX WELCOME STAGE WITH LIVE INTERACTIVE DEVICE PREVIEW -->
+  <section class="entry-gate" id="entry-gate" aria-label="Welcome to Momentum">
+    <header class="gate-header">
+      <a href="#" class="gate-brand" onclick="event.preventDefault(); enterMomentumSite();">
+        <span class="gate-brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5V21.5M3.77 7.25L20.23 16.75M20.23 7.25L3.77 16.75" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2.6" fill="#282828" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span class="gate-brand-name">Momentum</span>
+      </a>
+
+      <div class="gate-header-meta">
+        <span>JEE Main &amp; Advanced · Physics, Maths &amp; Chemistry</span>
+        <a
+          class="gate-header-gh"
+          href="https://github.com/prathampspspspps/Momentum-1"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="View Momentum on GitHub"
+          aria-label="View Momentum on GitHub"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="gate-main">
+      <div class="gate-copy">
+        <div class="gate-kicker">High-Yield Revision · PDF to Flashcards</div>
+
+        <h1 class="gate-headline">
+          Master the
+          <span class="gate-highlight">
+            syllabus.
+            <svg class="gate-underline" viewBox="0 0 220 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 8.5C58 2.2 152 2.2 218 7.8" stroke="#fe8019" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <br />Keep your momentum.
+        </h1>
+
+        <p class="gate-subtitle">
+          <strong>Momentum</strong> is a distraction-free JEE revision deck built for active recall.
+          Flip through <strong>120+ curated formula cards</strong>, 10-second shortcuts, and common exam traps — or turn your own PDF notes into flashcards.
+        </p>
+
+        <div class="gate-cta-row">
+          <button type="button" class="gate-enter-btn" id="gate-enter-btn">
+            <span>Enter Momentum</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+
+          <div class="gate-cta-note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#928374" stroke-width="1.6" aria-hidden="true" style="flex-shrink:0;">
+              <path d="M20 7c-5 0-9 2.5-11 7"/>
+              <polyline points="6 11 9 14 13 12"/>
+            </svg>
+            <span>Instant access. No sign-up, progress saves locally.</span>
+          </div>
+        </div>
+
+        <div class="gate-note-card">
+          <div class="gate-note-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="12" y1="18" x2="12" y2="12"/>
+              <line x1="9" y1="15" x2="15" y2="15"/>
+            </svg>
+          </div>
+          <div>
+            <div class="gate-note-title">Built-in AI PDF &amp; Notes Studio</div>
+            <div class="gate-note-desc">
+              Drop lecture PDFs, handwritten note photos, or chapter names to generate crisp LaTeX flashcards in seconds.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gate-stage-col">
+        <div class="gate-device-bar">
+          <div class="gate-live-caption">
+            <span class="gate-live-glyph">●</span>
+            <span>Interactive live preview</span>
+          </div>
+          <div class="gate-device-switch" role="group" aria-label="Preview device">
+            <button type="button" class="gate-device-btn active" data-gate-device="laptop">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="12" rx="2"/>
+                <line x1="2" y1="20" x2="22" y2="20"/>
+              </svg>
+              Laptop
+            </button>
+            <button type="button" class="gate-device-btn" data-gate-device="phone">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="2" width="12" height="20" rx="2"/>
+                <line x1="11" y1="18" x2="13" y2="18"/>
+              </svg>
+              Phone
+            </button>
+          </div>
+        </div>
+
+        <div class="gate-device-scene">
+          <div class="gate-device-rig" id="gate-device-rig" data-device="laptop">
+            <div class="gate-device-bezel">
+              <div class="gate-device-cam" aria-hidden="true"></div>
+
+              <div class="gate-screen">
+                <div class="gate-browser-strip">
+                  <span class="gate-traffic-dots" aria-hidden="true">
+                    <span style="background:#fb4934;"></span>
+                    <span style="background:#fabd2f;"></span>
+                    <span style="background:#b8bb26;"></span>
+                  </span>
+                  <span>momentum.study / hub</span>
+                  <span style="color:#8ec07c;">live</span>
+                </div>
+
+                <div class="gate-mini-nav">
+                  <span class="gate-mini-logo">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fabd2f" stroke-width="2">
+                      <path d="M12 2.5V21.5M3.77 7.25L20.23 16.75M20.23 7.25L3.77 16.75" stroke-linecap="round"/>
+                    </svg>
+                    Momentum
+                  </span>
+                  <div class="gate-mini-tabs">
+                    <span class="gate-mini-tab" data-mini-subj="Physics">Physics</span>
+                    <span class="gate-mini-tab" data-mini-subj="Mathematics">Maths</span>
+                    <span class="gate-mini-tab" data-mini-subj="Chemistry">Chemistry</span>
+                  </div>
+                </div>
+
+                <div class="gate-mini-stage">
+                  <div class="gate-mini-orbit" aria-hidden="true">
+                    <div class="gate-orbit-chip">E = -GMm / 2r</div>
+                    <div class="gate-orbit-chip">∫ f(a+b-x) dx</div>
+                    <div class="gate-orbit-chip">ΔG° = ΔH° - TΔS°</div>
+                    <div class="gate-orbit-chip">a = g sinθ / (1 + k²/R²)</div>
+                  </div>
+
+                  <div class="gate-preview-scene">
+                    <div class="gate-preview-card" id="gate-preview-card" title="Click to flip preview card">
+                      <div class="gate-pface">
+                        <div class="gate-phead">
+                          <span id="gate-p-tax">PHYSICS • ROTATIONAL DYNAMICS</span>
+                          <span class="gate-phead-num" id="gate-p-num">Card #1</span>
+                        </div>
+                        <div class="gate-ptitle" id="gate-p-title">Pure Rolling Acceleration on an Inclined Plane</div>
+                        <div class="gate-pformula" id="gate-p-formula"></div>
+                        <div class="gate-pdiagram" id="gate-p-diagram" aria-hidden="true"></div>
+                      </div>
+
+                      <div class="gate-pface gate-pface-back">
+                        <div class="gate-phead">
+                          <span id="gate-p-back-tax">PHYSICS • TRICK &amp; TRAP</span>
+                          <span class="gate-phead-num" id="gate-p-back-num">Card #1</span>
+                        </div>
+                        <div class="gate-pcallout is-trick">
+                          <div class="gate-pcallout-label">10-Second JEE Trick</div>
+                          <div id="gate-p-trick"></div>
+                        </div>
+                        <div class="gate-pcallout is-trap">
+                          <div class="gate-pcallout-label">Common JEE Trap</div>
+                          <div id="gate-p-trap"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="gate-pcontrols">
+                    <div class="gate-pctrl-group">
+                      <button type="button" class="gate-pbtn" id="gate-pflip-btn">Flip Card</button>
+                      <button type="button" class="gate-pbtn gate-pbtn-next" id="gate-pnext-btn">Next →</button>
+                    </div>
+                    <span class="gate-pstatus" id="gate-pstatus">1 / 4 · Auto</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gate-phone-home" aria-hidden="true"></div>
+            </div>
+            <div class="gate-laptop-base" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   <!-- 3D ROTATING FORMULA BACKDROP (GLOBE OR RIBBON) -->
   <div class="bg-stage" id="bg-stage" aria-hidden="true">
     <div class="bg-scene-layer" id="bg-scene-layer"></div>
@@ -1754,6 +3074,15 @@
             <line x1="9" y1="15" x2="15" y2="15"/>
           </svg>
           <span>PDF / Notes</span>
+        </button>
+        <button class="nav-btn" id="open-browse-modal" title="View all flashcards subject-wise">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span>All Cards (<span id="browse-count">120</span>)</span>
         </button>
         <button class="nav-btn" id="toggle-bookmarks">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2011,7 +3340,7 @@
       </div>
 
       <div class="modal-actions" style="justify-content: space-between;">
-        <button class="nav-btn" id="theme-reset-btn" type="button">Reset to Midnight Ink</button>
+        <button class="nav-btn" id="theme-reset-btn" type="button">Reset to Gruvbox Dark</button>
         <button class="btn-action btn-primary" data-close="theme-modal" type="button" style="min-width: 120px; padding: 9px 18px;">Done</button>
       </div>
     </div>
@@ -2193,7 +3522,7 @@
 
       <div class="stats-grid">
         <div class="stat-box">
-          <div class="stat-val" id="stat-total-deck">48</div>
+          <div class="stat-val" id="stat-total-deck">120</div>
           <div class="stat-lbl">Active Deck</div>
         </div>
         <div class="stat-box">
@@ -2250,6 +3579,47 @@
     </div>
   </div>
 
+  <!-- SUBJECT-WISE FLASHCARD BROWSER MODAL -->
+  <div class="modal-backdrop" id="browse-modal">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="browse-modal-title">
+      <div class="modal-header">
+        <h3 class="modal-title" id="browse-modal-title">Browse All Flashcards</h3>
+        <button class="modal-close" data-close="browse-modal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="browse-toolbar">
+        <div class="browse-tabs" id="browse-subject-tabs" role="tablist" aria-label="Filter browser by subject"></div>
+
+        <div class="browse-search-row">
+          <div class="browse-search-wrap">
+            <svg class="browse-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              type="text"
+              class="browse-search-input"
+              id="browse-search-input"
+              placeholder="Search by topic, chapter, keyword, or card #..."
+              aria-label="Search flashcards"
+            />
+          </div>
+          <button type="button" class="browse-hf-toggle" id="browse-hf-toggle" aria-pressed="false">
+            <span aria-hidden="true">🔥</span>
+            <span>High-Frequency</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="browse-list" id="browse-list"></div>
+
+      <div class="modal-actions" style="justify-content: space-between; align-items: center;">
+        <span style="font-size: 12px; color: var(--text-muted);" id="browse-result-summary">Showing 120 flashcards</span>
+        <button class="btn-action btn-secondary" data-close="browse-modal" type="button" style="min-width: 110px; padding: 9px 16px;">Done</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. ROTATING EDITORIAL STUDY MANTRAS (CHANGES ON EVERY REFRESH)
@@ -2269,6 +3639,22 @@
     // 2. THEME PRESETS & CUSTOM COLOR ENGINE
     // =========================================================================
     const THEME_PRESETS = [
+      {
+        id: 'gruvbox',
+        name: 'Gruvbox Dark',
+        bg: '#282828',
+        card: '#3c3836',
+        accent: '#fabd2f',
+        text: '#ebdbb2'
+      },
+      {
+        id: 'midnight',
+        name: 'Midnight Ink',
+        bg: '#161513',
+        card: '#211F1C',
+        accent: '#E28463',
+        text: '#F4F0E8'
+      },
       {
         id: 'alabaster',
         name: 'Claude Alabaster',
@@ -2300,14 +3686,6 @@
         card: '#FFFFFF',
         accent: '#467A5E',
         text: '#1A241E'
-      },
-      {
-        id: 'midnight',
-        name: 'Midnight Ink',
-        bg: '#161513',
-        card: '#211F1C',
-        accent: '#E28463',
-        text: '#F4F0E8'
       }
     ];
 
@@ -2342,6 +3720,7 @@
 
       // Derived adaptive tokens
       const { r, g, b } = hexToRgb(cfg.accent);
+      root.style.setProperty('--accent-ink', luminance(cfg.accent) > 0.58 ? '#1D2021' : '#FFFFFF');
       root.style.setProperty('--accent-hover', mixHex(cfg.accent, '#000000', 0.14));
       root.style.setProperty('--accent-soft', `rgba(${r}, ${g}, ${b}, ${isDark ? 0.18 : 0.11})`);
       root.style.setProperty('--accent-border', `rgba(${r}, ${g}, ${b}, 0.34)`);
@@ -2350,12 +3729,13 @@
       if (isDark) {
         root.style.setProperty('--bg-subtle', mixHex(cfg.card, '#FFFFFF', 0.05));
         root.style.setProperty('--bg-pill', mixHex(cfg.card, '#FFFFFF', 0.09));
-        root.style.setProperty('--border-hairline', 'rgba(255, 255, 255, 0.11)');
-        root.style.setProperty('--border-strong', 'rgba(255, 255, 255, 0.22)');
-        root.style.setProperty('--text-secondary', mixHex(cfg.text, cfg.card, 0.28));
-        root.style.setProperty('--text-muted', mixHex(cfg.text, cfg.card, 0.48));
-        root.style.setProperty('--backdrop-card-bg', 'rgba(38, 35, 31, 0.82)');
-        root.style.setProperty('--backdrop-card-border', 'rgba(255, 255, 255, 0.12)');
+        root.style.setProperty('--border-hairline', 'rgba(235, 219, 178, 0.13)');
+        root.style.setProperty('--border-strong', 'rgba(235, 219, 178, 0.24)');
+        root.style.setProperty('--text-secondary', mixHex(cfg.text, cfg.card, 0.26));
+        root.style.setProperty('--text-muted', mixHex(cfg.text, cfg.card, 0.46));
+        const cardRgb = hexToRgb(cfg.card);
+        root.style.setProperty('--backdrop-card-bg', `rgba(${cardRgb.r}, ${cardRgb.g}, ${cardRgb.b}, 0.86)`);
+        root.style.setProperty('--backdrop-card-border', 'rgba(235, 219, 178, 0.14)');
       } else {
         root.style.setProperty('--bg-subtle', mixHex(cfg.card, cfg.bg, 0.55));
         root.style.setProperty('--bg-pill', mixHex(cfg.bg, '#000000', 0.05));
@@ -2693,6 +4073,87 @@
             <text x="148" y="90" font-size="10.5" fill="${stroke}">Adiabatic</text>
             <text x="64" y="24" font-size="11" fill="${stroke}" font-family="Newsreader, serif" font-style="italic">P</text>
             <text x="298" y="109" font-size="11" fill="${stroke}" font-family="Newsreader, serif" font-style="italic">V</text>
+          </svg>`,
+
+        wheatstone_bridge: `
+          <svg viewBox="0 0 360 130" fill="none">
+            <line x1="60" y1="65" x2="108" y2="65" stroke="${stroke}" stroke-width="1.5"/>
+            <line x1="252" y1="65" x2="300" y2="65" stroke="${stroke}" stroke-width="1.5"/>
+            <polygon points="108,65 180,22 252,65 180,108" fill="none" stroke="${stroke}" stroke-width="1.7"/>
+            <line x1="180" y1="22" x2="180" y2="108" stroke="${accent}" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <circle cx="180" cy="65" r="11" fill="${fillCard}" stroke="${accent}" stroke-width="1.5"/>
+            <text x="180" y="69" font-size="11" text-anchor="middle" fill="${accent}" font-family="Inter, sans-serif">G</text>
+            <text x="134" y="38" font-size="11" fill="${stroke}" font-family="Newsreader, serif" font-style="italic">P</text>
+            <text x="224" y="38" font-size="11" fill="${stroke}" font-family="Newsreader, serif" font-style="italic">Q</text>
+            <text x="134" y="99" font-size="11" fill="${muted}" font-family="Newsreader, serif" font-style="italic">R</text>
+            <text x="224" y="99" font-size="11" fill="${muted}" font-family="Newsreader, serif" font-style="italic">S</text>
+            <text x="274" y="54" font-size="10" fill="${accent}">I_g = 0</text>
+          </svg>`,
+
+        shm_spring: `
+          <svg viewBox="0 0 360 130" fill="none">
+            <line x1="60" y1="25" x2="60" y2="105" stroke="${stroke}" stroke-width="2.2"/>
+            <polyline points="60,65 82,65 92,48 108,82 124,48 140,82 156,48 172,82 182,65 204,65" stroke="${accent}" stroke-width="1.7" fill="none"/>
+            <rect x="204" y="42" width="46" height="46" rx="6" fill="${fillSubtle}" stroke="${stroke}" stroke-width="1.7"/>
+            <text x="227" y="69" font-size="12" text-anchor="middle" fill="${stroke}" font-family="Newsreader, serif" font-style="italic">m</text>
+            <line x1="250" y1="65" x2="294" y2="65" stroke="${accent}" stroke-width="1.5"/>
+            <polygon points="294,65 286,61 286,69" fill="${accent}"/>
+            <text x="132" y="34" font-size="11" text-anchor="middle" fill="${accent}" font-family="Newsreader, serif" font-style="italic">k</text>
+            <text x="278" y="56" font-size="10.5" fill="${muted}" font-family="Newsreader, serif" font-style="italic">x</text>
+          </svg>`,
+
+        fluid_bernoulli: `
+          <svg viewBox="0 0 360 130" fill="none">
+            <path d="M 55 28 L 145 28 C 175 28 190 46 225 46 L 305 46" stroke="${stroke}" stroke-width="1.7" fill="none"/>
+            <path d="M 55 102 L 145 102 C 175 102 190 84 225 84 L 305 84" stroke="${stroke}" stroke-width="1.7" fill="none"/>
+            <line x1="80" y1="65" x2="145" y2="65" stroke="${accent}" stroke-width="1.5"/>
+            <polygon points="145,65 137,61 137,69" fill="${accent}"/>
+            <line x1="225" y1="65" x2="290" y2="65" stroke="${accent}" stroke-width="1.8"/>
+            <polygon points="290,65 282,61 282,69" fill="${accent}"/>
+            <text x="108" y="55" font-size="10.5" text-anchor="middle" fill="${stroke}">A₁, v₁, P₁</text>
+            <text x="256" y="38" font-size="10.5" text-anchor="middle" fill="${accent}">A₂, v₂ &gt; v₁, P₂ &lt; P₁</text>
+          </svg>`,
+
+        wave_doppler: `
+          <svg viewBox="0 0 360 130" fill="none">
+            <circle cx="195" cy="65" r="14" stroke="${muted}" stroke-width="1.2"/>
+            <circle cx="206" cy="65" r="27" stroke="${muted}" stroke-width="1.2"/>
+            <circle cx="218" cy="65" r="41" stroke="${accent}" stroke-width="1.4"/>
+            <circle cx="230" cy="65" r="56" stroke="${stroke}" stroke-width="1.4"/>
+            <circle cx="185" cy="65" r="4" fill="${accent}"/>
+            <line x1="189" y1="65" x2="225" y2="65" stroke="${accent}" stroke-width="1.6"/>
+            <polygon points="225,65 217,61 217,69" fill="${accent}"/>
+            <text x="210" y="55" font-size="10.5" fill="${accent}" font-family="Newsreader, serif" font-style="italic">v_s</text>
+            <text x="295" y="69" font-size="10.5" fill="${stroke}">f' &gt; f</text>
+            <text x="64" y="69" font-size="10.5" fill="${muted}">f' &lt; f</text>
+          </svg>`,
+
+        ellipse_foci: `
+          <svg viewBox="0 0 360 130" fill="none">
+            <line x1="55" y1="65" x2="305" y2="65" stroke="${muted}" stroke-width="1.1"/>
+            <line x1="180" y1="12" x2="180" y2="118" stroke="${muted}" stroke-width="1.1"/>
+            <ellipse cx="180" cy="65" rx="95" ry="44" fill="var(--accent-soft)" stroke="${stroke}" stroke-width="1.7"/>
+            <circle cx="112" cy="65" r="3" fill="${accent}"/>
+            <circle cx="248" cy="65" r="3" fill="${accent}"/>
+            <circle cx="212" cy="24" r="2.8" fill="${stroke}"/>
+            <line x1="112" y1="65" x2="212" y2="24" stroke="${accent}" stroke-width="1.4"/>
+            <line x1="248" y1="65" x2="212" y2="24" stroke="${accent}" stroke-width="1.4"/>
+            <text x="108" y="80" font-size="10.5" text-anchor="middle" fill="${accent}" font-family="Newsreader, serif" font-style="italic">S'(-ae,0)</text>
+            <text x="252" y="80" font-size="10.5" text-anchor="middle" fill="${accent}" font-family="Newsreader, serif" font-style="italic">S(ae,0)</text>
+            <text x="220" y="18" font-size="10.5" fill="${stroke}" font-family="Newsreader, serif" font-style="italic">P(a cosθ, b sinθ)</text>
+          </svg>`,
+
+        titration_curve: `
+          <svg viewBox="0 0 360 130" fill="none">
+            <line x1="65" y1="108" x2="295" y2="108" stroke="${stroke}" stroke-width="1.4"/>
+            <line x1="80" y1="112" x2="80" y2="16" stroke="${stroke}" stroke-width="1.4"/>
+            <path d="M 85 95 C 125 90 155 86 172 62 C 188 38 215 28 280 24" stroke="${accent}" stroke-width="1.8" fill="none"/>
+            <circle cx="172" cy="62" r="3.2" fill="${accent}"/>
+            <circle cx="128" cy="90" r="2.8" fill="${stroke}"/>
+            <text x="184" y="64" font-size="10.5" fill="${accent}">Equiv. Pt</text>
+            <text x="128" y="80" font-size="10" text-anchor="middle" fill="${stroke}">pH = pKₐ</text>
+            <text x="58" y="24" font-size="10.5" fill="${stroke}">pH</text>
+            <text x="292" y="120" font-size="10.5" fill="${muted}">V_base</text>
           </svg>`
       };
 
@@ -2700,7 +4161,7 @@
     }
 
     // =========================================================================
-    // 4. PRE-POPULATED 48 HIGH-YIELD JEE MAIN FLASHCARDS
+    // 4. PRE-POPULATED 120 HIGH-YIELD & UNIQUE JEE MAIN FLASHCARDS
     // =========================================================================
     const BASE_CARDS = [
       // --- PHYSICS (12 CARDS) ---
@@ -3616,6 +5077,1334 @@
           'At 298 K: $\\frac{RT}{F}\\ln 10 = 0.0591$ V gives the log10 form.'
         ],
         trap: 'In the Nernst equation, $Q$ uses the REACTION quotient (products/reactants) with exponents = stoichiometric coefficients — NOT the equilibrium constant $K$. At equilibrium $E_{\\text{cell}} = 0$ and $Q = K$, giving $E^{\\circ} = \\frac{0.0591}{n}\\log K$.'
+      },
+
+      // =====================================================================
+      // EXPANDED JEE MAIN MASTER DECK (49-120): HIGH-WEIGHTAGE + UNIQUE TOPICS
+      // =====================================================================
+
+      // --- PHYSICS EXPANSION (49-72) ---
+      {
+        id: 49,
+        subject: 'Physics',
+        chapter: 'Current Electricity',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Balanced Wheatstone Bridge & Galvanometer Shunt',
+        subtitle: 'Null condition in a 4-arm bridge and converting galvanometer ($G, I_g$) into ammeter/voltmeter',
+        formula: '\\frac{P}{Q} = \\frac{R}{S}, \\qquad S_{\\text{shunt}} = \\frac{I_g G}{I - I_g}, \\qquad R_{\\text{series}} = \\frac{V}{I_g} - G',
+        variables: ['$S_{\\text{shunt}}$: parallel for ammeter', '$R_{\\text{series}}$: series for voltmeter', 'Meter bridge: $X = R\\frac{100-l}{l}$'],
+        diagram: 'wheatstone_bridge',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy-Medium',
+        trick: 'When balanced ($PS = QR$), completely DELETE the middle galvanometer branch! Also if you interchange the battery and galvanometer in a balanced bridge, the null point stays unchanged. For ammeter scaling by factor $n = I/I_g$: $S = \\frac{G}{n-1}$; for voltmeter scaling $n = V/(I_g G)$: $R = (n-1)G$.',
+        deriv: [
+          'For ammeter: same voltage across $G$ and $S$ gives $I_g G = (I - I_g)S$.',
+          'For voltmeter: total series resistance $G + R = V / I_g$.'
+        ],
+        trap: 'Ideal ammeter has ZERO resistance ($R_A \\to 0$); ideal voltmeter has INFINITE resistance ($R_V \\to \\infty$). In real circuits, ammeter effective resistance is $\\frac{GS}{G+S} < S$.'
+      },
+      {
+        id: 50,
+        subject: 'Physics',
+        chapter: 'Current Electricity',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Maximum Power Transfer & Mixed Cell Grouping',
+        subtitle: 'Power delivered to external load $R$ by a battery $(E, r)$, or $mn$ identical cells',
+        formula: 'P_{\\max} = \\frac{E^2}{4r} \\text{ at } R = r, \\qquad I_{\\max} = \\frac{nE}{nr/m + R} \\text{ when } R = \\frac{nr}{m}',
+        variables: ['$E, r$: EMF and internal resistance', '$n$ cells in series, $m$ rows in parallel', 'Efficiency at $P_{\\max}$: $50\\%$'],
+        diagram: 'wheatstone_bridge',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Medium',
+        trick: 'When two cells $(E_1, r_1)$ and $(E_2, r_2)$ are in parallel, treat them like a weighted average: $E_{\\text{eq}} = \\frac{E_1/r_1 + E_2/r_2}{1/r_1 + 1/r_2}$ and $\\frac{1}{r_{\\text{eq}}} = \\frac{1}{r_1} + \\frac{1}{r_2}$! Flip the sign of $E_2$ if polarity is reversed.',
+        deriv: [
+          'Power $P = I^2 R = \\frac{E^2 R}{(R+r)^2}$. Differentiating $\\frac{dP}{dR} = 0$ gives $R = r$.',
+          'At $R = r$, terminal voltage $V = E/2$ and half the battery power dissipates internally.'
+        ],
+        trap: 'If a cell is BEING CHARGED (current enters $+\\text{ve}$ terminal), terminal potential difference is $V = E + Ir > E$, NOT $E - Ir$!'
+      },
+      {
+        id: 51,
+        subject: 'Physics',
+        chapter: 'Units & Measurements',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Vernier Calipers, Screw Gauge & Error Propagation',
+        subtitle: 'Least count (LC) formulas with zero error correction & percentage error rules',
+        formula: '\\text{LC}_{\\text{VC}} = 1\\text{ MSD} - 1\\text{ VSD}, \\quad \\text{LC}_{\\text{SG}} = \\frac{\\text{Pitch}}{N_{\\text{CSD}}}, \\quad \\frac{\\Delta Z}{Z} = |a|\\frac{\\Delta A}{A} + |b|\\frac{\\Delta B}{B}',
+        variables: ['Reading = MSR + (VSR × LC) − Zero Error', 'For $Z = A^a B^{-b}$: errors ALWAYS ADD'],
+        diagram: 'definite_integral',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy',
+        trick: 'Golden zero-error rule: ALWAYS SUBTRACT Zero Error WITH SIGN! If zero error is $+0.03\\text{ cm}$, subtract $+0.03\\text{ cm}$; if negative zero error $-0.02\\text{ cm}$, subtract $(-0.02) = +0.02\\text{ cm}$. For negative zero error on $N$-division circular scale hitting $k$: $\\text{ZE} = -(N - k)\\times\\text{LC}$.',
+        deriv: [
+          'Take $\\ln Z = a\\ln A - b\\ln B$, differentiate: $\\frac{dZ}{Z} = a\\frac{dA}{A} - b\\frac{dB}{B}$.',
+          'For maximum fractional error, take absolute values of all exponents: $|a|$ and $|b|$.'
+        ],
+        trap: 'Watch non-standard Vernier scales in JEE Main where $n$ VSD = $(n+1)$ MSD or $10$ VSD = $8$ MSD! Always calculate $\\text{LC} = 1\\text{ MSD} - 1\\text{ VSD}$ from scratch instead of assuming $0.01\\text{ cm}$.'
+      },
+      {
+        id: 52,
+        subject: 'Physics',
+        chapter: 'Laws of Motion & Friction',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Two-Block Friction System & Wedge Pseudo-Force',
+        subtitle: 'Maximum force before slipping between stacked blocks ($m_1$ on $m_2$), plus accelerating wedge',
+        formula: 'a_{\\max} = \\mu g, \\quad F_{\\max} = (m_1 + m_2)\\mu g, \\quad a_{\\text{wedge}} = g\\tan\\theta',
+        variables: ['Lower block pushed on smooth floor', 'Upper block driven solely by friction', 'Block stationary on smooth wedge at $a = g\\tan\\theta$'],
+        diagram: 'rolling_incline',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'For any two-block stacked system where force acts on ONE block: (1) Assume both move together with $a_{\\text{sys}} = F/(m_1+m_2)$; (2) Find the friction needed to accelerate the OTHER block ($f = m_{\\text{other}} a_{\\text{sys}}$); (3) Check if $f \\le f_{\\max} = \\mu N$. If yes, they move together!',
+        deriv: [
+          'On a smooth wedge accelerating horizontally at $a$, pseudo force $ma\\cos\\theta$ up the incline balances $mg\\sin\\theta$ down the incline.',
+          'Setting $ma\\cos\\theta = mg\\sin\\theta$ gives $a = g\\tan\\theta$.'
+        ],
+        trap: 'If friction exists BETWEEN the floor and lower block ($\\mu_2$), first check if $F$ even overcomes floor static friction $\\mu_2(m_1+m_2)g$ before checking upper-block slipping!'
+      },
+      {
+        id: 53,
+        subject: 'Physics',
+        chapter: 'Center of Mass & Collisions',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Elastic/Inelastic Collisions & Kinetic Energy Loss',
+        subtitle: '1D collision of masses $m_1, m_2$ with coefficient of restitution $e$',
+        formula: 'e = \\frac{v_2 - v_1}{u_1 - u_2}, \\qquad \\Delta K_{\\text{loss}} = \\frac{1}{2}\\left(\\frac{m_1 m_2}{m_1 + m_2}\\right)(u_1 - u_2)^2(1 - e^2)',
+        variables: ['Elastic ($e=1$): $\\Delta K = 0$', 'Perfectly inelastic ($e=0$): max loss', 'Bounce height after $n$ impacts: $h_n = e^{2n}h_0$'],
+        diagram: 'shm_spring',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Medium',
+        trick: 'Reduced mass shortcut! Memorize $\\Delta K_{\\text{loss}} = \\frac{1}{2}\\mu v_{\\text{rel}}^2 (1 - e^2)$ where $\\mu = \\frac{m_1 m_2}{m_1 + m_2}$—saves 2 minutes of algebra! For an elastic collision ($e=1$) between equal masses ($m_1 = m_2$), velocities simply SWAP; in 2D with target at rest, angle between them is $90^\\circ$!',
+        deriv: [
+          'Combine momentum conservation $m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2$ with relative velocity $v_2 - v_1 = e(u_1 - u_2)$.',
+          'For bouncing ball total distance: $H = h_0\\left(\\frac{1 + e^2}{1 - e^2}\\right)$, total time $T = \\sqrt{\\frac{2h_0}{g}}\\left(\\frac{1+e}{1-e}\\right)$.'
+        ],
+        trap: 'In an oblique collision against a smooth wall/plane, apply $e$ ONLY along the COMMON NORMAL (line of impact), while velocity parallel to the tangent stays unchanged!'
+      },
+      {
+        id: 54,
+        subject: 'Physics',
+        chapter: 'Simple Harmonic Motion',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Spring-Block SHM, Cut Springs & Reduced Mass',
+        subtitle: 'Time period $T$ of single, series/parallel springs, and two-mass spring oscillator',
+        formula: 'T = 2\\pi\\sqrt{\\frac{m}{k_{\\text{eff}}}}, \\quad T_{\\text{2-mass}} = 2\\pi\\sqrt{\\frac{\\mu}{k}}, \\quad k_{\\text{cut}} \\cdot l_{\\text{cut}} = k \\cdot l',
+        variables: ['Parallel: $k_{\\text{eff}} = k_1 + k_2$', 'Series: $\\frac{1}{k_{\\text{eff}}} = \\frac{1}{k_1} + \\frac{1}{k_2}$', '$\\mu = \\frac{m_1 m_2}{m_1 + m_2}$'],
+        diagram: 'shm_spring',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy-Medium',
+        trick: 'Spring constant $k$ is inversely proportional to length: cutting a spring of constant $k$ into $n$ equal pieces makes EACH piece have stiffness $nk$! Joining all $n$ pieces in parallel gives $k_{\\text{eq}} = n^2 k$ (period drops by factor $n$).',
+        deriv: [
+          'Two masses attached to a spring oscillate around their fixed CM with individual amplitudes $A_1/A_2 = m_2/m_1$.',
+          'Relative equation $\\mu \\ddot{x}_{\\text{rel}} = -k x_{\\text{rel}}$ gives $T = 2\\pi\\sqrt{\\mu/k}$.'
+        ],
+        trap: 'If a block is attached BETWEEN two walls by springs on opposite sides, those two springs are in PARALLEL ($k_{\\text{eq}} = k_1 + k_2$), NOT series, because both stretch/compress by the exact same displacement $x$!'
+      },
+      {
+        id: 55,
+        subject: 'Physics',
+        chapter: 'Fluid Mechanics',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Bernoulli’s Equation, Torricelli Efflux & Stokes’ Law',
+        subtitle: 'Streamline energy conservation, tank orifice exit speed, and viscous terminal velocity',
+        formula: 'P + \\tfrac{1}{2}\\rho v^2 + \\rho g h = \\text{const}, \\quad v_{\\text{efflux}} = \\sqrt{2gh}, \\quad v_T = \\frac{2 r^2 (\\rho - \\sigma) g}{9\\eta}',
+        variables: ['Range from hole at depth $h$ in tank $H$: $R = 2\\sqrt{h(H-h)}$', '$R_{\\max} = H$ at $h = H/2$', 'Stokes drag: $F_v = 6\\pi\\eta r v$'],
+        diagram: 'fluid_bernoulli',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'Terminal velocity $v_T \\propto r^2$! If $8$ identical spherical raindrops coalesce into $1$ big drop ($R = 8^{1/3}r = 2r$), the new terminal velocity becomes $2^2 = 4$ times larger!',
+        deriv: [
+          'Apply Bernoulli between free surface ($P_0, v\\approx 0, H$) and orifice ($P_0, v, H-h$): $v = \\sqrt{2gh}$.',
+          'Equate weight $-$ buoyancy $= 6\\pi\\eta r v_T$ to obtain $v_T = \\frac{2r^2(\\rho - \\sigma)g}{9\\eta}$.'
+        ],
+        trap: 'If orifice area $a$ is NOT negligible compared to tank area $A$, Torricelli’s speed increases to $v = \\sqrt{\\frac{2gh}{1 - (a/A)^2}}$ via continuity $A v_{\\text{top}} = a v$!'
+      },
+      {
+        id: 56,
+        subject: 'Physics',
+        chapter: 'Surface Tension & Elasticity',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Excess Pressure, Capillary Rise & Elastic Energy',
+        subtitle: 'Pressure inside soap bubbles/drops, Jurin’s capillary height, and stretched wire energy',
+        formula: '\\Delta P_{\\text{drop}} = \\frac{2T}{R}, \\quad \\Delta P_{\\text{soap}} = \\frac{4T}{R}, \\quad h = \\frac{2T\\cos\\theta}{\\rho g r}, \\quad u = \\frac{1}{2}Y\\varepsilon^2 = \\frac{\\sigma^2}{2Y}',
+        variables: ['Two soap bubbles coalescing isothermally: $R^2 = R_1^2 + R_2^2$ (vacuum)', 'Contact angle $\\theta < 90^\\circ$: rises', 'Thermal stress: $\\sigma = Y\\alpha\\Delta T$'],
+        diagram: 'fluid_bernoulli',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Medium',
+        trick: 'When two soap bubbles of radii $r_1 < r_2$ are connected by a tube, air ALWAYS flows from the SMALLER bubble ($r_1$, higher pressure $4T/r_1$) into the LARGER bubble ($r_2$, lower pressure)! For insufficient capillary length $L < h$, water does NOT overflow—the meniscus flattens so $R_{\\text{meniscus}} L = \\text{const}$!',
+        deriv: [
+          'Soap bubble has TWO liquid-air interfaces (inner + outer), doubling $\\Delta P$ from $\\frac{2T}{R}$ to $\\frac{4T}{R}$.',
+          'Surface energy released on coalescence of $n$ identical drops into $1$ big drop: $\\Delta U = 4\\pi R^2 T (n^{1/3} - 1)$.'
+        ],
+        trap: 'Isothermal coalescence in AIR (pressure $P_0$) obeys $P_0(R^3 - r_1^3 - r_2^3) + \\frac{4T}{3}\\dots$? Wait: actually $P_1 V_1 + P_2 V_2 = P V$, which gives $P_0(R^3 - r_1^3 - r_2^3) + 4T(R^2 - r_1^2 - r_2^2) = 0$; ONLY in vacuum ($P_0=0$) does it simplify to $R^2 = r_1^2 + r_2^2$!'
+      },
+      {
+        id: 57,
+        subject: 'Physics',
+        chapter: 'Heat Transfer & Radiation',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Thermal Conduction, Newton’s Cooling & Wien’s Law',
+        subtitle: 'Steady-state thermal resistance, average cooling rate approximation, and blackbody radiation',
+        formula: 'H = \\frac{\\Delta T}{R_{\\text{th}}}, \\quad R_{\\text{th}} = \\frac{L}{kA}, \\quad \\frac{T_1 - T_2}{t} = K\\left(\\frac{T_1 + T_2}{2} - T_0\\right), \\quad \\lambda_m T = b',
+        variables: ['Stefan-Boltzmann: $P = e\\sigma A T^4$', 'Wien’s constant $b \\approx 2.898\\times 10^{-3}\\text{ m·K}$', 'Cooling rate: $\\frac{dT}{dt} \\propto \\frac{eA}{mc}(T^4 - T_0^4)$'],
+        diagram: 'thermo_pv',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy-Medium',
+        trick: 'Series rods of equal length & area: $k_{\\text{eq}} = \\frac{2k_1 k_2}{k_1 + k_2}$ (Harmonic Mean)! Parallel rods of equal area: $k_{\\text{eq}} = \\frac{k_1 + k_2}{2}$ (Arithmetic Mean)! For Newton’s Law of Cooling MCQs, ALWAYS use the average-temperature form $\\frac{T_1 - T_2}{t} = K(\\bar{T} - T_0)$—it takes 15 seconds without logs!',
+        deriv: [
+          'Thermal resistance $R_{\\text{th}} = \\frac{L}{kA}$ is exact electrical analog of $R = \\frac{L}{\\sigma A}$, with heat current $H = dQ/dt$ analogous to $I$.'
+        ],
+        trap: 'Remember the ratio trick for cooling spheres of the SAME material: solid vs hollow sphere of same outer radius $R$ have the SAME initial heat-loss rate $dQ/dt$, but the hollow sphere (smaller mass $m$) cools FASTER ($dT/dt \\propto 1/m$)!'
+      },
+      {
+        id: 58,
+        subject: 'Physics',
+        chapter: 'KTG & Second Law',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'RMS / Average / Most Probable Speeds & Carnot Engine',
+        subtitle: 'Maxwell speed distribution benchmarks for ideal gas ($M$ molar mass) & reversible heat engine',
+        formula: 'v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}, \\quad v_{\\text{avg}} = \\sqrt{\\frac{8RT}{\\pi M}}, \\quad v_{\\text{mp}} = \\sqrt{\\frac{2RT}{M}}, \\quad \\eta = 1 - \\frac{T_C}{T_H} = \\frac{W}{Q_H}',
+        variables: ['Ratio $v_{\\text{mp}} : v_{\\text{avg}} : v_{\\text{rms}} = 1 : 1.128 : 1.224$', 'Refrigerator $\\beta = \\frac{T_C}{T_H - T_C} = \\frac{1 - \\eta}{\\eta}$', '$P = \\frac{1}{3}\\rho v_{\\text{rms}}^2$'],
+        diagram: 'thermo_pv',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Easy-Medium',
+        trick: 'Instant memory ranking: $v_{\\text{rms}} > v_{\\text{avg}} > v_{\\text{mp}}$ (alphabetical backward? No: RMS has $3$, Avg has $8/\\pi \\approx 2.55$, MP has $2$). Also, two Carnot engines in series with equal efficiency satisfy $T_2 = \\sqrt{T_1 T_3}$; with equal work output, $T_2 = \\frac{T_1 + T_3}{2}$!',
+        deriv: [
+          'Carnot cycle: $\\frac{Q_C}{Q_H} = \\frac{T_C}{T_H}$ holds strictly for reversible engines.',
+          'Refrigerator COP $\\beta = \\frac{Q_C}{W} = \\frac{Q_C}{Q_H - Q_C} = \\frac{T_C}{T_H - T_C}$.'
+        ],
+        trap: 'ALWAYS convert temperatures $T_H, T_C$ into KELVIN before plugging into $\\eta = 1 - T_C/T_H$! Celsius temperatures will ruin every Carnot calculation.'
+      },
+      {
+        id: 59,
+        subject: 'Physics',
+        chapter: 'Waves & Sound',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Organ Pipes, Resonance Tube & Beat Frequency',
+        subtitle: 'Fundamental frequencies of open vs closed pipes with end correction $e \\approx 0.6r$',
+        formula: 'f_{\\text{open}} = \\frac{nv}{2(L + 2e)}, \\qquad f_{\\text{closed}} = \\frac{(2n-1)v}{4(L + e)}, \\qquad f_{\\text{beat}} = |f_1 - f_2|',
+        variables: ['Open pipe: ALL harmonics ($1:2:3$)', 'Closed pipe: ODD harmonics ONLY ($1:3:5$)', 'End correction: $e = \\frac{l_2 - 3l_1}{2}$'],
+        diagram: 'wave_doppler',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Medium',
+        trick: 'Resonance tube trick without knowing $e$: first resonance at $l_1 = \\lambda/4 - e$, second at $l_2 = 3\\lambda/4 - e$. Subtracting cancels $e$ completely: $\\lambda = 2(l_2 - l_1)$, so $v = 2f(l_2 - l_1)$! For beats when a tuning fork is FILED (mass drops $\\implies f \\uparrow$) or WAXED (mass rises $\\implies f \\downarrow$), check if beat frequency increases or decreases!',
+        deriv: [
+          'Open ends are displacement antinodes; closed end is a displacement node.',
+          'Antinode sits slightly outside the open end at distance $e \\approx 0.6r$.'
+        ],
+        trap: 'If a tuning fork and a wire/pipe give $4\\text{ beats/s}$ and loading wax REDUCES beats to $2\\text{ beats/s}$, the fork started HIGHER ($f_{\\text{fork}} = f_{\\text{ref}} + 4$); if beats DROP to $0$ then rise again, remember $f_{\\text{fork}}$ could cross below $f_{\\text{ref}}$!'
+      },
+      {
+        id: 60,
+        subject: 'Physics',
+        chapter: 'Waves & Sound',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Doppler Effect in Sound & Moving Reflector',
+        subtitle: 'Apparent frequency $f\'$ when observer ($v_O$), source ($v_S$), and wind ($v_w$) move along line of sight',
+        formula: 'f\' = f\\left(\\frac{v \\pm v_w \\pm v_O}{v \\pm v_w \\mp v_S}\\right), \\qquad f_{\\text{echo}} = f\\left(\\frac{v + v_{\\text{wall}}}{v - v_{\\text{wall}}}\\right)',
+        variables: ['$v$: speed of sound in still air', '$v_w$: wind speed along $S \\to O$', 'Top: Observer; Bottom: Source'],
+        diagram: 'wave_doppler',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'Sign rule that NEVER fails: First draw the vector from Source $\\to$ Observer ($S \\to O$). Velocity of sound $v$ ALWAYS points along $S \\to O$. Any velocity ($v_O$ or $v_S$) trying to CLOSE the gap increases $f\'$ (put $+$ on top for $v_O$ toward $S$, $-$ on bottom for $v_S$ toward $O$)! For a moving wall/reflector, solve in 2 steps: wall receives $f_1$, then re-emits $f_1$ as a moving source!',
+        deriv: [
+          'Apparent wavelength emitted forward is $\\lambda\' = \\frac{v - v_S}{f}$.',
+          'Observer meets wavefronts at relative speed $v + v_O$, so $f\' = \\frac{v + v_O}{\\lambda\'}$.'
+        ],
+        trap: 'If source or observer moves at an angle $\\theta$ to the line joining them, use ONLY the component along the line of sight ($v_S \\cos\\theta$ or $v_O \\cos\\theta$)—perpendicular velocity causes ZERO classical Doppler shift!'
+      },
+      {
+        id: 61,
+        subject: 'Physics',
+        chapter: 'Magnetism',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Helical Motion in Magnetic Field & Parallel Wires',
+        subtitle: 'Charge $q, m$ entering uniform $\\vec{B}$ at angle $\\theta$, plus force per unit length between currents',
+        formula: 'r = \\frac{mv\\sin\\theta}{qB}, \\quad T = \\frac{2\\pi m}{qB}, \\quad \\text{Pitch} = (v\\cos\\theta)T, \\quad \\frac{F}{L} = \\frac{\\mu_0 I_1 I_2}{2\\pi d}',
+        variables: ['Same-direction currents: ATTRACT', 'Opposite-direction currents: REPEL', 'Kinetic energy in pure $\\vec{B}$: CONSTANT'],
+        diagram: 'magnetic_loop',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'Time period $T = \\frac{2\\pi m}{qB}$ and angular frequency $\\omega = \\frac{qB}{m}$ are COMPLETELY INDEPENDENT of particle speed $v$ and radius $r$ (for non-relativistic speeds)! For a proton, deuteron ($2m, q$), and $\\alpha$-particle ($4m, 2q$) accelerated through the SAME potential $V$: $r = \\frac{\\sqrt{2mV/q}}{B}$, so $r_p : r_d : r_\\alpha = 1 : \\sqrt{2} : \\sqrt{2}$!',
+        deriv: [
+          '$v_\\perp = v\\sin\\theta$ drives circular motion: $qv_\\perp B = mv_\\perp^2 / r$.',
+          '$v_\\parallel = v\\cos\\theta$ remains unaccelerated along $\\vec{B}$, producing helical pitch $v_\\parallel T$.'
+        ],
+        trap: 'Remember beams of SAME-DIRECTION charged particles (like two electron beams) experience BOTH electrostatic repulsion AND magnetic attraction — at non-relativistic speeds $v \\ll c$, electric repulsion wins and they diverge!'
+      },
+      {
+        id: 62,
+        subject: 'Physics',
+        chapter: 'Electromagnetic Waves',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'EM Wave Energy Density, Poynting Intensity & Radiation Pressure',
+        subtitle: 'Relations between $E_0, B_0$, intensity $I$, displacement current $I_d$, and photon momentum transfer',
+        formula: '\\frac{E_0}{B_0} = c, \\quad u_{\\text{avg}} = \\frac{1}{2}\\varepsilon_0 E_0^2 = \\frac{B_0^2}{2\\mu_0}, \\quad I = u_{\\text{avg}} c, \\quad P_{\\text{rad}} = \\frac{I}{c}(1 + r)',
+        variables: ['$I_d = \\varepsilon_0 \\frac{d\\Phi_E}{dt} = C\\frac{dV}{dt}$', '$\\hat{E} \\times \\hat{B} = \\hat{c}$ (propagation direction)', 'Reflectance $r=0$ (absorber), $r=1$ (mirror)'],
+        diagram: 'ydse_slab',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy-Medium',
+        trick: 'Electric energy density and magnetic energy density in an EM wave are ALWAYS EXACTLY EQUAL ($u_E = u_B = \\frac{1}{2}u_{\\text{total}}$)! Also, radiation pressure on a perfectly reflecting mirror is $\\frac{2I}{c}$ (twice that of a black absorber $\\frac{I}{c}$).',
+        deriv: [
+          'Maxwell relation $c = \\frac{1}{\\sqrt{\\mu_0 \\varepsilon_0}}$ and $E = cB$ give $\\frac{1}{2}\\varepsilon_0 E^2 = \\frac{1}{2}\\frac{B^2}{\\mu_0}$.',
+          'Force per unit area = momentum flux change $= \\frac{I}{c}$ (absorbed) or $\\frac{2I}{c}$ (reflected).'
+        ],
+        trap: 'When given $E = E_0 \\sin(kx - \\omega t)\\hat{j}$, check propagation direction carefully: $(kx - \\omega t)$ moves along $+\\hat{i}$, while $(kx + \\omega t)$ moves along $-\\hat{i}$! Then verify $\\hat{E} \\times \\hat{B} = \\hat{c}$ for $\\vec{B}$’s sign!'
+      },
+      {
+        id: 63,
+        subject: 'Physics',
+        chapter: 'Ray Optics',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Prism Minimum Deviation, TIR Grazing & Dispersion',
+        subtitle: 'Refractive index formula at $\\delta_{\\min}$, condition for no emergence, and achromatic prisms',
+        formula: '\\mu = \\frac{\\sin\\!\\left(\\frac{A + \\delta_m}{2}\\right)}{\\sin\\!\\left(\\frac{A}{2}\\right)}, \\qquad \\delta_{\\text{thin}} = (\\mu - 1)A, \\qquad \\sin i_c = \\frac{1}{\\mu}',
+        variables: ['At $\\delta_m$: $i = e$, $r_1 = r_2 = A/2$', 'No emergence for any $i$: $A > 2i_c$', 'Dispersive power: $\\omega = \\frac{\\mu_v - \\mu_r}{\\mu_y - 1}$'],
+        diagram: 'optics_lens',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'Three instant prism checks: (1) At minimum deviation, the ray inside runs PARALLEL to the base (symmetric prism); (2) If $A > 2i_c$, NO ray can exit the second face regardless of incidence angle; (3) Condition for dispersion WITHOUT deviation: $(\\mu_y - 1)A + (\\mu\'_y - 1)A\' = 0$.',
+        deriv: [
+          'General prism laws: $r_1 + r_2 = A$ and $\\delta = i + e - A$.',
+          'Setting $i = e \\implies r_1 = r_2 = A/2$ minimizes $\\delta$, giving $\\mu = \\frac{\\sin((A+\\delta_m)/2)}{\\sin(A/2)}$.'
+        ],
+        trap: 'Never use $\\delta = (\\mu - 1)A$ for a $60^\\circ$ equilateral prism! The thin-prism approximation works ONLY for small prism angles ($A \\le 10^\\circ$).'
+      },
+      {
+        id: 64,
+        subject: 'Physics',
+        chapter: 'Wave Optics',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Single-Slit Diffraction, Resolving Power & Malus’s Law',
+        subtitle: 'Minima positions for slit width $a$, Rayleigh criterion, Brewster angle, and polarizer chain',
+        formula: 'a\\sin\\theta_n = n\\lambda \\;(\\text{minima}), \\quad \\text{Width}_{\\text{central}} = \\frac{2\\lambda D}{a}, \\quad I = I_0 \\cos^2\\theta, \\quad \\tan i_B = \\mu',
+        variables: ['Telescope RP: $\\frac{D}{1.22\\lambda}$', 'Microscope RP: $\\frac{2\\mu\\sin\\theta}{1.22\\lambda}$', 'Unpolarized light through 1st polarizer: $I = I_0 / 2$'],
+        diagram: 'ydse_slab',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'Do NOT mix up YDSE and Single-Slit! In YDSE, $d\\sin\\theta = n\\lambda$ gives MAXIMA and all bright fringes have equal width $\\beta$. In Single-Slit Diffraction, $a\\sin\\theta = n\\lambda$ gives MINIMA and the central maximum is TWICE as wide ($2\\lambda D/a$) as secondary maxima!',
+        deriv: [
+          'Divide slit $a$ into $2n$ equal zones; pairwise destructive interference ($\\Delta x = \\lambda/2$) cancels completely when $a\\sin\\theta = n\\lambda$.',
+          'At Brewster’s angle $i_B$, reflected and refracted rays are perpendicular ($i_B + r = 90^\\circ$), making reflected light 100% polarized.'
+        ],
+        trap: 'If unpolarized light of intensity $I_0$ enters TWO crossed polarizers ($90^\\circ$) with a 3rd polarizer inserted at $45^\\circ$ between them, final intensity is NOT zero—it is $\\frac{I_0}{2} \\cos^2 45^\\circ \\cos^2 45^\\circ = \\frac{I_0}{8}$!'
+      },
+      {
+        id: 65,
+        subject: 'Physics',
+        chapter: 'Nuclear Physics',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Radioactive Decay, Effective Half-Life & Q-Value',
+        subtitle: 'Activity $A = \\lambda N$, parallel decay modes, and binding energy reaction $Q$-value',
+        formula: 'N = N_0 e^{-\\lambda t} = \\frac{N_0}{2^{t/T_{1/2}}}, \\quad T_{1/2} = \\frac{\\ln 2}{\\lambda}, \\quad \\lambda_{\\text{eff}} = \\lambda_1 + \\lambda_2, \\quad Q = \\text{BE}_{\\text{products}} - \\text{BE}_{\\text{reactants}}',
+        variables: ['Mean life $\\tau = 1/\\lambda = 1.44\\,T_{1/2}$', 'Parallel decay: $\\frac{1}{T_{\\text{eff}}} = \\frac{1}{T_1} + \\frac{1}{T_2}$', '$1\\text{ amu} \\approx 931.5\\text{ MeV}/c^2$'],
+        diagram: 'bohr_modern',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy-Medium',
+        trick: 'Two-sign shortcut for $Q$-value: using MASSES, $Q = (m_{\\text{react}} - m_{\\text{prod}})c^2$; using BINDING ENERGIES, it flips to $Q = \\text{BE}_{\\text{prod}} - \\text{BE}_{\\text{react}}$! If $Q > 0$, reaction is exothermic and releases energy.',
+        deriv: [
+          'Rate $-dN/dt = (\\lambda_1 + \\lambda_2)N = \\lambda_{\\text{eff}}N$, so parallel decay constants add directly.',
+          'Activity $A = \\lambda N$ also follows $A(t) = A_0 e^{-\\lambda t}$; $1\\text{ Ci} = 3.7\\times 10^{10}\\text{ Bq}$.'
+        ],
+        trap: 'When calculating $Q$-value using atomic masses, check $\\beta^+$ decay carefully: you MUST subtract $2 m_e c^2 = 1.022\\text{ MeV}$ from $(M_{\\text{parent}} - M_{\\text{daughter}})c^2$ because atomic mass includes orbital electrons!'
+      },
+      {
+        id: 66,
+        subject: 'Physics',
+        chapter: 'Semiconductors',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Zener Diode Voltage Regulator & BJT Current Gains',
+        subtitle: 'Breakdown regulation circuit with series $R_s$ and load $R_L$; transistor $\\alpha, \\beta$ gains',
+        formula: 'I_s = \\frac{V_{\\text{in}} - V_Z}{R_s} = I_Z + I_L, \\qquad I_L = \\frac{V_Z}{R_L}, \\qquad \\beta = \\frac{\\alpha}{1 - \\alpha}, \\qquad I_E = I_B + I_C',
+        variables: ['Zener operates in REVERSE breakdown', '$P_{Z,\\max} = V_Z I_{Z,\\max}$', 'Voltage gain $A_v = \\beta \\frac{R_C}{R_{\\text{in}}}$'],
+        diagram: 'lcr_resonance',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'Four-step Zener recipe that gets 100% accuracy: (1) Remove the Zener and compute open-circuit $V_{RL} = V_{\\text{in}}\\frac{R_L}{R_s + R_L}$; (2) If $V_{RL} < V_Z$, Zener is OFF ($I_Z = 0$); (3) If $V_{RL} \\ge V_Z$, Zener turns ON and locks $V_L = V_Z$; (4) Compute $I_Z = I_s - I_L$!',
+        deriv: [
+          'From $I_E = I_B + I_C$, dividing by $I_C$ gives $\\frac{1}{\\alpha} = \\frac{1}{\\beta} + 1 \\implies \\beta = \\frac{\\alpha}{1-\\alpha}$.'
+        ],
+        trap: 'Minimum input voltage needed to keep Zener ON is $V_{\\text{in, min}} = V_Z\\left(1 + \\frac{R_s}{R_L}\\right)$, and maximum allowed $V_{\\text{in}}$ is bounded by $I_s - I_L \\le I_{Z,\\max}$!'
+      },
+      {
+        id: 67,
+        subject: 'Physics',
+        chapter: 'Rotational Dynamics (Unique)',
+        yieldLabel: 'Unique Rank-Booster',
+        title: 'Angular Momentum Conservation & IAOR Rolling Collision',
+        subtitle: 'Conserving $\\vec{L}$ about contact point / hinge during impulsive hits without external torque',
+        formula: '\\vec{L}_O = \\vec{r}_{\\text{cm}} \\times M\\vec{v}_{\\text{cm}} + I_{\\text{cm}}\\vec{\\omega}, \\qquad v_{\\text{top}} = 2v_{\\text{cm}}, \\quad v_{\\text{bottom}} = 0',
+        variables: ['Instantaneous Axis of Rotation (IAOR): contact point $P$', '$v_Q = \\omega \\cdot PQ$ for any point $Q$ on wheel'],
+        diagram: 'rolling_incline',
+        testedYears: '2024, 2022, 2019',
+        difficulty: 'Hard',
+        trick: 'IAOR Magic: At any instant during pure rolling, the wheel behaves as if hinged at the bottom contact point $P$! So $K_{\\text{total}} = \\frac{1}{2}I_P \\omega^2$ directly, and the speed of ANY point on the rim at angle $\\theta$ from bottom is $2v_{\\text{cm}}\\sin(\\theta/2)$! When a sphere hits a rough floor or rod hits a peg, conserve $\\vec{L}$ about the impact point so impulsive friction has ZERO torque!',
+        deriv: [
+          'By parallel axis theorem $I_P = I_{\\text{cm}} + MR^2$. Then $\\frac{1}{2}I_P \\omega^2 = \\frac{1}{2}I_{\\text{cm}}\\omega^2 + \\frac{1}{2}M(\\omega R)^2$.'
+        ],
+        trap: 'Do NOT assume $\\vec{L} = I_{\\text{cm}}\\vec{\\omega}$ for a moving/translating rigid body! You MUST include the orbital term $\\vec{r}_{\\text{cm}} \\times M\\vec{v}_{\\text{cm}}$ unless the reference point $O$ is the CM itself or instantaneous rest point!'
+      },
+      {
+        id: 68,
+        subject: 'Physics',
+        chapter: 'Gravitation (Unique)',
+        yieldLabel: 'Unique Rank-Booster',
+        title: 'Kepler’s Laws & Elliptical Orbit Vis-Viva Formula',
+        subtitle: 'Areal velocity, period scaling, and satellite speed $v$ at distance $r$ on ellipse of semi-major axis $a$',
+        formula: '\\frac{dA}{dt} = \\frac{L}{2m} = \\text{const}, \\quad T^2 = \\frac{4\\pi^2}{GM}a^3, \\quad v^2 = GM\\left(\\frac{2}{r} - \\frac{1}{a}\\right), \\quad E = -\\frac{GMm}{2a}',
+        variables: ['$r_{\\min} = a(1-e)$, $r_{\\max} = a(1+e)$', '$2a = r_{\\min} + r_{\\max}$', 'At perihelion/aphelion: $r_1 v_1 = r_2 v_2$'],
+        diagram: 'orbit_gravity',
+        testedYears: '2024, 2023, 2020',
+        difficulty: 'Medium-Hard',
+        trick: 'Vis-Viva shortcut: To jump from a circular orbit ($r_1$) to an elliptical transfer orbit reaching $r_2$, just compute $a = \\frac{r_1 + r_2}{2}$ and plug into $v^2 = GM(\\frac{2}{r_1} - \\frac{1}{a})$! Also at perihelion vs aphelion, $v_{\\max}/v_{\\min} = \\frac{1+e}{1-e}$.',
+        deriv: [
+          'Total energy $E = \\frac{1}{2}mv^2 - \\frac{GMm}{r} = -\\frac{GMm}{2a}$ rearranges directly to the Vis-Viva speed equation.',
+          'Since gravitational force is central, torque $\\tau = 0 \\implies L = mrv\\sin\\phi$ is conserved everywhere.'
+        ],
+        trap: '$r_1 v_1 = r_2 v_2$ ONLY holds at aphelion and perihelion (where $\\vec{v} \\perp \\vec{r}$); at general points you MUST write $r_1 v_1 \\sin\\phi_1 = r_2 v_2 \\sin\\phi_2$!'
+      },
+      {
+        id: 69,
+        subject: 'Physics',
+        chapter: 'Electrostatics (Unique)',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Electric Dipole Field at General Angle $\\theta$ & Equilibrium',
+        subtitle: 'Short dipole $\\vec{p} = q\\vec{d}$ at $(r, \\theta)$, torque, work, and small-oscillation period',
+        formula: 'E_{\\text{net}} = \\frac{kp}{r^3}\\sqrt{1 + 3\\cos^2\\theta}, \\quad V = \\frac{kp\\cos\\theta}{r^2}, \\quad \\tau = pE\\sin\\theta, \\quad U = -\\vec{p}\\cdot\\vec{E}',
+        variables: ['Axial ($\\theta=0$): $E = \\frac{2kp}{r^3}$', 'Equatorial ($\\theta=90^\\circ$): $E = \\frac{kp}{r^3}$', 'Small oscillation: $T = 2\\pi\\sqrt{\\frac{I}{pE}}$'],
+        diagram: 'gauss_cavity',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'Angle of net electric field $\\vec{E}$ with radial vector $\\vec{r}$ satisfies $\\tan\\alpha = \\frac{1}{2}\\tan\\theta$! So if $\\vec{E}$ is perpendicular to $\\vec{p}$ ($\\theta + \\alpha = 90^\\circ$), then $\\tan\\theta \\tan\\alpha = 1 \\implies \\tan\\theta = \\sqrt{2}$ ($\\theta \\approx 54.7^\\circ$)!',
+        deriv: [
+          'Take radial component $E_r = -\\frac{\\partial V}{\\partial r} = \\frac{2kp\\cos\\theta}{r^3}$ and transverse $E_\\theta = -\\frac{1}{r}\\frac{\\partial V}{\\partial \\theta} = \\frac{kp\\sin\\theta}{r^3}$.',
+          'Combine $E_{\\text{net}} = \\sqrt{E_r^2 + E_\\theta^2} = \\frac{kp}{r^3}\\sqrt{1+3\\cos^2\\theta}$.'
+        ],
+        trap: 'Dipole in a NON-UNIFORM field experiences BOTH torque AND a net translational force $\\vec{F} = (\\vec{p}\\cdot\\nabla)\\vec{E} = p\\frac{dE}{dx}$ toward stronger field!'
+      },
+      {
+        id: 70,
+        subject: 'Physics',
+        chapter: 'EMI & Inductance (Unique)',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Self/Mutual Inductance, Coupling $K$ & LR Circuit Transients',
+        subtitle: 'Coaxial solenoids mutual inductance, series/parallel coupled inductors, and current growth/decay',
+        formula: 'M = K\\sqrt{L_1 L_2}, \\quad L_{\\text{series}} = L_1 + L_2 \\pm 2M, \\quad I(t) = I_0\\left(1 - e^{-t/\\tau}\\right), \\quad \\tau = \\frac{L}{R}',
+        variables: ['Solenoid $L = \\mu_0 n^2 A l$', 'Energy density $u_B = \\frac{B^2}{2\\mu_0}$', 'At $t = 0$: inductor acts as OPEN circuit'],
+        diagram: 'lcr_resonance',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Medium-Hard',
+        trick: 'Instant transient rule for LR and RC circuits: Just after switching ($t = 0^+$), an unenergized Inductor acts like an OPEN switch ($I=0$) and an uncharged Capacitor acts like a SHORT wire ($V=0$). At steady state ($t \\to \\infty$), they swap roles: Inductor = SHORT wire, Capacitor = OPEN switch!',
+        deriv: [
+          'By Kirchhoff loop: $E - IR - L\\frac{dI}{dt} = 0$, integrating gives $I(t) = \\frac{E}{R}(1 - e^{-Rt/L})$.',
+          'Time constant $\\tau = L/R$ is time to reach $63.2\\%$ of steady current.'
+        ],
+        trap: 'For two coaxial solenoids of DIFFERENT cross-sections ($r_1 < r_2$), mutual inductance $M = \\mu_0 n_1 n_2 (\\pi r_1^2) l$ uses ONLY the SMALLER inner cross-section $\\pi r_1^2$, because magnetic flux is confined inside the inner solenoid!'
+      },
+      {
+        id: 71,
+        subject: 'Physics',
+        chapter: 'Fluid Mechanics (Unique)',
+        yieldLabel: 'Unique Rank-Booster',
+        title: 'Rotating Liquid Paraboloid & Accelerated Container Tilt',
+        subtitle: 'Free-surface shape of incompressible fluid under constant horizontal acceleration $a$ or spin $\\omega$',
+        formula: '\\tan\\theta = \\frac{a}{g}, \\qquad z(r) = \\frac{\\omega^2 r^2}{2g}, \\qquad \\Delta P = \\rho a \\Delta x',
+        variables: ['Max height difference between center & wall ($r=R$): $h = \\frac{\\omega^2 R^2}{2g}$', 'Air bubble in accelerated tank moves FORWARD (same as $\\vec{a}$)'],
+        diagram: 'fluid_bernoulli',
+        testedYears: '2023, 2021, 2019',
+        difficulty: 'Medium-Hard',
+        trick: 'Use effective gravity $\\vec{g}_{\\text{eff}} = \\vec{g} - \\vec{a}$! The liquid surface ALWAYS aligns perpendicular to $\\vec{g}_{\\text{eff}}$. For a rotating cylinder, the surface is a paraboloid whose volume below the apex is HALF the enclosing cylinder ($\\frac{1}{2}\\pi R^2 h$), so fluid rises by $h/2$ at the wall and drops by $h/2$ at the center!',
+        deriv: [
+          'In rotating frame, centrifugal potential $-\\frac{1}{2}m\\omega^2 r^2$ balances gravitational potential $mgz$, making $z = \\frac{\\omega^2 r^2}{2g}$ an equipotential surface.'
+        ],
+        trap: 'Inside an elevator falling freely ($a = g$ downward), $g_{\\text{eff}} = 0$, so buoyancy vanishes completely—an immersed cork or air bubble does NOT rise!'
+      },
+      {
+        id: 72,
+        subject: 'Physics',
+        chapter: 'Modern Physics (Unique)',
+        yieldLabel: 'Unique Rank-Booster',
+        title: 'X-Ray Cutoff Wavelength & Moseley’s Law',
+        subtitle: 'Continuous Bremsstrahlung cutoff ($\\lambda_{\\min}$) and characteristic $K_\\alpha$ line scaling with $Z$',
+        formula: '\\lambda_{\\min} = \\frac{hc}{eV} \\approx \\frac{12400}{V(\\text{volts})}\\,\\text{Å}, \\qquad \\sqrt{\\nu} = a(Z - b), \\qquad \\frac{1}{\\lambda_{K_\\alpha}} = \\frac{3}{4}R(Z - 1)^2',
+        variables: ['For $K_\\alpha$ line: screening $b = 1$', '$K_\\alpha$ transition: $n=2 \\to n=1$', '$\\lambda_{\\min}$ depends ONLY on tube voltage $V$'],
+        diagram: 'bohr_modern',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Medium',
+        trick: 'Separating the two X-ray spectra in 5 seconds: Changing tube filament current changes INTENSITY only; changing accelerating voltage $V$ shifts $\\lambda_{\\min} \\propto 1/V$; changing the TARGET METAL ($Z$) shifts the sharp characteristic spikes ($K_\\alpha, K_\\beta$) via $(Z-1)^2$ while leaving $\\lambda_{\\min}$ fixed!',
+        deriv: [
+          'Moseley explained $K_\\alpha$ as an $n=2 \\to n=1$ jump where the remaining $1s$ electron screens nuclear charge from $Z$ down to $(Z-1)$.'
+        ],
+        trap: 'Characteristic $K$-series X-rays CANNOT appear at all unless $eV$ exceeds the $K$-shell ionization energy ($13.6(Z-1)^2\\text{ eV}$)—check $hc/\\lambda_{\\min}$ against the $K_\\alpha$ photon energy!'
+      },
+
+      // --- MATHEMATICS EXPANSION (73-96) ---
+      {
+        id: 73,
+        subject: 'Mathematics',
+        chapter: 'Limits & Continuity',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Indeterminate $1^{\\infty}$ Forms & Taylor Series Expansions',
+        subtitle: 'Fast evaluation of $\\lim [f(x)]^{g(x)}$ when $f \\to 1, g \\to \\infty$, plus standard Maclaurin expansions',
+        formula: '\\lim_{x\\to a} [f(x)]^{g(x)} = e^{\\lim_{x\\to a} g(x)[f(x) - 1]}, \\qquad \\sin x = x - \\frac{x^3}{6} + \\cdots, \\quad \\ln(1+x) = x - \\frac{x^2}{2} + \\frac{x^3}{3}',
+        variables: ['$e^x = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!}$', '$\\tan x = x + \\frac{x^3}{3} + \\cdots$', '$\\frac{\\tan x - \\sin x}{x^3} \\to \\frac{1}{2}$'],
+        diagram: 'definite_integral',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy-Medium',
+        trick: 'Series expansions beat L’Hôpital’s rule 10-to-1 on messy fractions with $\\sin x, \\tan x, e^x, \\ln(1+x)$! Memorize $\\tan x - \\sin x \\approx \\frac{x^3}{2}$ and $\\sin x - x\\cos x \\approx \\frac{x^3}{3}$ so cubic-order limits finish in 5 seconds!',
+        deriv: [
+          'Write $L = \\lim e^{g(x)\\ln(1 + [f(x)-1])}$ and use $\\lim_{u\\to 0}\\frac{\\ln(1+u)}{u} = 1$ to reduce exponent to $g(x)[f(x)-1]$.'
+        ],
+        trap: 'Never apply $e^{\\lim g(f-1)}$ unless the base $f(x) \\to 1$ AND $g(x) \\to \\pm\\infty$! For $0^0$ or $\\infty^0$, you MUST take $\\ln y = g(x)\\ln f(x)$ instead.'
+      },
+      {
+        id: 74,
+        subject: 'Mathematics',
+        chapter: 'Continuity & Differentiability',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Non-Differentiability of $|f(x)|$ & Functional Equations',
+        subtitle: 'Checking sharp corners at roots of $|f(x)|$ and recognizing Cauchy functional templates',
+        formula: 'f(x+y) = f(x) + f(y) \\Rightarrow f(x) = kx, \\qquad f(x+y) = f(x)f(y) \\Rightarrow f(x) = a^x',
+        variables: ['$f(xy) = f(x) + f(y) \\Rightarrow k\\ln x$', '$f(xy) = f(x)f(y) \\Rightarrow x^k$', '$|f(x)|$ diff. at $f(a)=0$ iff $f\'(a)=0$'],
+        diagram: 'line_reflection',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'Quick non-differentiability count for $|g(x)|$ or $\\max/\\min$ functions: (1) $|f(x)|$ fails differentiability at SIMPLE roots of $f(x)=0$ (where $f\'(a) \\neq 0$), NOT at repeated roots $(x-a)^2$! (2) Notice $\\text{Product} = \\text{continuous} \\times |x-a|$ IS differentiable at $a$ iff the continuous factor vanishes at $a$!',
+        deriv: [
+          'For $|x-a|g(x)$: RHD $= g(a)$, LHD $= -g(a)$, so RHD $=$ LHD iff $g(a) = 0$.'
+        ],
+        trap: 'Do NOT equate $\\lim_{x\\to a^+} f\'(x) = \\lim_{x\\to a^-} f\'(x)$ without FIRST verifying $f(x)$ is CONTINUOUS at $a$! A jump discontinuity can have matching derivatives on both sides yet still be non-differentiable!'
+      },
+      {
+        id: 75,
+        subject: 'Mathematics',
+        chapter: 'Applications of Derivatives',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Rolle’s / Lagrange MVT & Shortest Distance Between Curves',
+        subtitle: 'Mean Value guarantees and finding closest points between two non-intersecting smooth curves',
+        formula: 'f\'(c) = \\frac{f(b) - f(a)}{b - a}, \\qquad \\text{Shortest distance } PQ \\perp \\text{both curves (Common Normal)}',
+        variables: ['Rolle’s: $f(a)=f(b) \\implies f\'(c)=0$', 'Cauchy MVT: $\\frac{f\'(c)}{g\'(c)} = \\frac{f(b)-f(a)}{g(b)-g(a)}$', 'Shortest dist to line $ax+by+c=0$: match tangent slope $-a/b$'],
+        diagram: 'parabola_chord',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'For "shortest distance between a curve and a line" or "between two curves": NEVER minimize the distance formula blindly—simply find the point where the tangent slope equals the line’s slope (or solve for the COMMON NORMAL)! For a circle & another curve, the common normal ALWAYS passes through the circle’s center!',
+        deriv: [
+          'Minimizing $D^2 = (x_1-x_2)^2 + (y_1-y_2)^2$ forces $\\overrightarrow{PQ}$ to be orthogonal to the tangent vectors at both $P$ and $Q$.'
+        ],
+        trap: 'In Rolle’s theorem on a fractional or piecewise function, verify ALL THREE hypotheses: continuous on $[a,b]$, differentiable on $(a,b)$, and $f(a)=f(b)$. Missing a single cusp in $(a,b)$ invalidates Rolle’s root guarantee!'
+      },
+      {
+        id: 76,
+        subject: 'Mathematics',
+        chapter: 'Maxima & Minima',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Nature of Cubic Polynomial Roots & Higher-Derivative Test',
+        subtitle: 'Counting real roots of $f(x) = ax^3 + bx^2 + cx + d$ via its local extrema $\\alpha, \\beta$',
+        formula: 'f(\\alpha)\\cdot f(\\beta) < 0 \\Rightarrow 3\\text{ distinct real roots}, \\quad f(\\alpha)\\cdot f(\\beta) > 0 \\Rightarrow 1\\text{ real root}',
+        variables: ['$x^3 + px + q = 0$: 3 real roots iff $4p^3 + 27q^2 < 0$', 'Zero-derivative test: first nonzero $f^{(n)}(c)$ odd $\\implies$ inflection'],
+        diagram: 'definite_integral',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Medium',
+        trick: 'To count real roots of ANY cubic $f(x) = 0$ in 15 seconds: Differentiate $f\'(x) = 0$ to find local max/min points $\\alpha, \\beta$. If $f\'(x) = 0$ has no real roots, $f$ is strictly monotonic $\\implies$ exactly $1$ real root! Otherwise check the sign of $f(\\alpha)\\cdot f(\\beta)$!',
+        deriv: [
+          'A cubic swings from $-\\infty$ to $+\\infty$; it crosses the x-axis three times iff its local maximum is positive and local minimum is negative ($f(\\alpha)f(\\beta) < 0$).'
+        ],
+        trap: 'For global extrema on a CLOSED interval $[a, b]$, ALWAYS compare values at BOTH endpoints $f(a), f(b)$ AND interior critical points (including where $f\'(x)$ does not exist)!'
+      },
+      {
+        id: 77,
+        subject: 'Mathematics',
+        chapter: 'Indefinite Integration',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Cancellation Form $e^x[f(x)+f\'(x)]$ & Algebraic Twins',
+        subtitle: 'Standard exponential integral identity and degree-4 rational denominator decomposition',
+        formula: '\\int e^x[f(x) + f\'(x)]\\,dx = e^x f(x) + C, \\qquad \\int \\frac{x^2 \\pm 1}{x^4 + kx^2 + 1}\\,dx',
+        variables: ['Also: $\\int [xf\'(x) + f(x)]\\,dx = xf(x) + C$', 'Algebraic twins: divide numerator & denominator by $x^2$'],
+        diagram: 'definite_integral',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'Algebraic twin trick: For $\\int \\frac{x^2+1}{x^4+kx^2+1}dx$, divide by $x^2$ and substitute $t = x - \\frac{1}{x}$ ($dt = (1 + \\frac{1}{x^2})dx$)! For $\\int \\frac{x^2-1}{x^4+kx^2+1}dx$, substitute $t = x + \\frac{1}{x}$! What if numerator is just $1$ or $x^2$? Write $2x^2 = (x^2+1) + (x^2-1)$!',
+        deriv: [
+          'Derivative of $e^x f(x)$ via product rule is directly $e^x f(x) + e^x f\'(x)$.'
+        ],
+        trap: 'Watch hidden $e^x$ forms like $\\int e^{ax}[a f(x) + f\'(x)]dx = e^{ax}f(x) + C$, or $x = e^t$ substitutions inside $\\int [f(\\ln x) + f\'(\\ln x)]dx$!'
+      },
+      {
+        id: 78,
+        subject: 'Mathematics',
+        chapter: 'Definite Integration (Unique)',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Wallis’s Reduction & Periodic Function Integrals',
+        subtitle: 'Rapid evaluation of trig-power integrals over $[0, \\pi/2]$ and periodic shifts over $[0, nT]$',
+        formula: '\\int_0^{\\pi/2} \\sin^m x \\cos^n x\\,dx = \\frac{[(m-1)(m-3)\\cdots][(n-1)(n-3)\\cdots]}{(m+n)(m+n-2)\\cdots}\\cdot K, \\qquad \\int_a^{a+nT} f(x)\\,dx = n\\int_0^T f(x)\\,dx',
+        variables: ['$K = \\frac{\\pi}{2}$ ONLY if BOTH $m, n$ are even', '$K = 1$ otherwise', '$T$: fundamental period of $f(x)$'],
+        diagram: 'definite_integral',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Easy-Medium',
+        trick: 'Periodic shortcut: For integrals like $\\int_0^{100\\pi} |\\sin x|\\,dx$, since $|\\sin x|$ has period $T = \\pi$, it collapses instantly to $100 \\int_0^{\\pi} \\sin x\\,dx = 200$! Similarly $\\int_0^n \\{x\\}\\,dx = n/2$ because fractional part $\{x\}$ has period $1$ and area $1/2$ per cycle!',
+        deriv: [
+          'Wallis follows from Beta function $\\frac{1}{2}B(\\frac{m+1}{2}, \\frac{n+1}{2}) = \\frac{\\Gamma(\\frac{m+1}{2})\\Gamma(\\frac{n+1}{2})}{2\\Gamma(\\frac{m+n+2}{2})}$.'
+        ],
+        trap: 'Wallis’s factor $\\pi/2$ appears ONLY when BOTH $m$ and $n$ are even non-negative integers ($0$ counts as even)! If limits are $0$ to $\\pi$ or $2\\pi$, first fold using $f(2a-x)$ symmetry.'
+      },
+      {
+        id: 79,
+        subject: 'Mathematics',
+        chapter: 'Differential Equations',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Exact Differentials & Orthogonal Trajectories',
+        subtitle: 'Spot-integrating combinations like $x\\,dy + y\\,dx$ and finding perpendicular curve families',
+        formula: 'd(xy) = x\\,dy + y\\,dx, \\quad d\\!\\left(\\frac{y}{x}\\right) = \\frac{x\\,dy - y\\,dx}{x^2}, \\quad d\\!\\left(\\tan^{-1}\\frac{y}{x}\\right) = \\frac{x\\,dy - y\\,dx}{x^2 + y^2}',
+        variables: ['Orthogonal trajectory: replace $\\frac{dy}{dx}$ with $-\\frac{dx}{dy}$', '$d(\\ln(xy)) = \\frac{dx}{x} + \\frac{dy}{y}$'],
+        diagram: 'hyperbola_asym',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Medium-Hard',
+        trick: 'Inspection checklist: Whenever you see $x\\,dy - y\\,dx$ in an ODE, immediately divide by $x^2$, $y^2$, $xy$, or $(x^2+y^2)$ to turn it into an exact differential $d(y/x)$, $d(x/y)$, $d(\\ln(y/x))$, or $d(\\tan^{-1}(y/x))$—saves 4 minutes of substitution!',
+        deriv: [
+          'For orthogonal trajectories: eliminate the parameter $c$ from $F(x,y,c)=0$ first to get $f(x,y,y\')=0$, then substitute $y\' \\to -1/y\'$ and integrate.'
+        ],
+        trap: 'Never substitute $y\' \\to -1/y\'$ BEFORE eliminating the arbitrary family constant $c$!'
+      },
+      {
+        id: 80,
+        subject: 'Mathematics',
+        chapter: 'Circles',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Orthogonal Circles, Radical Axis & Common Tangents',
+        subtitle: 'Angle of intersection, orthogonal condition $2g_1 g_2 + 2f_1 f_2 = c_1 + c_2$, and tangent counts',
+        formula: '2g_1 g_2 + 2f_1 f_2 = c_1 + c_2, \\quad \\text{Radical axis: } S_1 - S_2 = 0, \\quad L_{\\text{DCT}} = \\sqrt{d^2 - (r_1 - r_2)^2}',
+        variables: ['$L_{\\text{TCT}} = \\sqrt{d^2 - (r_1 + r_2)^2}$', 'Chord of contact from $(x_1,y_1)$: $T = 0$', 'Length of tangent: $\\sqrt{S_1}$'],
+        diagram: 'parabola_chord',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'Common tangent count via $d = C_1 C_2$: $d > r_1+r_2 \\to 4$; $d = r_1+r_2 \\to 3$; $|r_1-r_2| < d < r_1+r_2 \\to 2$; $d = |r_1-r_2| \\to 1$; $d < |r_1-r_2| \\to 0$! And for ANY family of circles passing through $S = 0$ and line $L = 0$: just write $S + \\lambda L = 0$.',
+        deriv: [
+          'Two circles cut at $90^\\circ$ iff radii at intersection form a right triangle: $d^2 = r_1^2 + r_2^2 \\implies 2g_1 g_2 + 2f_1 f_2 = c_1 + c_2$.'
+        ],
+        trap: 'Before writing $S_1 - S_2 = 0$ for the radical axis or common chord, make sure coefficients of $x^2$ and $y^2$ in BOTH circles are normalized to $+1$!'
+      },
+      {
+        id: 81,
+        subject: 'Mathematics',
+        chapter: 'Conic Sections — Ellipse',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Ellipse Parametric Form, Focal Distances & Reflection',
+        subtitle: 'Standard ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$ ($a > b$) with eccentricity $e = \\sqrt{1 - b^2/a^2}$',
+        formula: 'PS = a - ex_1, \\quad PS\' = a + ex_1, \\quad PS + PS\' = 2a, \\quad \\frac{x\\cos\\theta}{a} + \\frac{y\\sin\\theta}{b} = 1',
+        variables: ['Tangent condition: $c^2 = a^2 m^2 + b^2$', 'Director circle: $x^2 + y^2 = a^2 + b^2$', 'Feet of $\\perp$ from foci lie on auxiliary circle $x^2+y^2=a^2$'],
+        diagram: 'ellipse_foci',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'Four super-fast ellipse facts: (1) Product of perpendiculars from both foci onto ANY tangent is ALWAYS $b^2$! (2) Tangent + Normal bisect the angle between focal radii $PS$ and $PS\'$ (reflection property); (3) Maximum area of inscribed triangle is $\\frac{3\\sqrt{3}}{4}ab$; (4) Latus rectum $= \\frac{2b^2}{a}$.',
+        deriv: [
+          'From focus-directrix definition $PS = e \\cdot PM = e(\\frac{a}{e} - x_1) = a - ex_1$.'
+        ],
+        trap: 'If $b > a$ (vertical ellipse), $e = \\sqrt{1 - a^2/b^2}$, foci are $(0, \\pm be)$, and latus rectum becomes $\\frac{2a^2}{b}$—never assume $a > b$ blindly!'
+      },
+      {
+        id: 82,
+        subject: 'Mathematics',
+        chapter: '3D Geometry',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Line-Plane Angle, Plane Intercepts & Point-to-Line Distance',
+        subtitle: 'Angle $\\theta$ between line $(\\vec{b})$ and plane $(\\vec{n})$, plus perpendicular distance to a 3D line',
+        formula: '\\sin\\theta = \\left|\\frac{\\vec{b}\\cdot\\vec{n}}{|\\vec{b}||\\vec{n}|}\\right|, \\qquad d(P, \\text{line}) = \\frac{|(\\vec{p} - \\vec{a}) \\times \\vec{b}|}{|\\vec{b}|}, \\qquad d_{\\text{plane}} = \\frac{|ax_1+by_1+cz_1+d|}{\\sqrt{a^2+b^2+c^2}}',
+        variables: ['Line-plane uses $\\sin\\theta$, NOT $\\cos\\theta$', 'Plane through intersection: $P_1 + \\lambda P_2 = 0$', 'Image of $P$ in line: find foot $M(\\lambda)$ via $\\overrightarrow{PM}\\cdot\\vec{b}=0$'],
+        diagram: 'skew_lines',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'Quick 3D plane-intercept trick: A variable plane at fixed distance $p$ from origin cuts axes at $A, B, C$; the centroid of $\\triangle ABC$ satisfies $\\frac{1}{x^2} + \\frac{1}{y^2} + \\frac{1}{z^2} = \\frac{9}{p^2}$, and the tetrahedron centroid satisfies $\\frac{1}{x^2} + \\frac{1}{y^2} + \\frac{1}{z^2} = \\frac{16}{p^2}$!',
+        deriv: [
+          'Normal $\\vec{n}$ is perpendicular to the plane, so angle between $\\vec{b}$ and $\\vec{n}$ is $(90^\\circ - \\theta)$, turning $\\cos(90^\\circ - \\theta)$ into $\\sin\\theta$.'
+        ],
+        trap: 'Never use $\\cos\\theta$ for the angle between a line and a plane! $\\cos\\theta$ gives the angle between TWO lines or TWO planes; line-to-plane ALWAYS uses $\\sin\\theta$.'
+      },
+      {
+        id: 83,
+        subject: 'Mathematics',
+        chapter: 'Vectors',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Scalar Triple Product, Tetrahedron Volume & Projections',
+        subtitle: 'Box product $[\\vec{a}\\;\\vec{b}\\;\\vec{c}]$ properties, linear dependence, and orthogonal decomposition',
+        formula: '[\\vec{a}\\;\\vec{b}\\;\\vec{c}] = \\vec{a}\\cdot(\\vec{b}\\times\\vec{c}), \\quad V_{\\text{tetra}} = \\frac{1}{6}|[\\vec{a}\\;\\vec{b}\\;\\vec{c}]|, \\quad \\vec{a}_{\\parallel\\vec{b}} = \\left(\\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}\\right)\\vec{b}',
+        variables: ['$[\\vec{a}+\\vec{b}\\;\\;\\vec{b}+\\vec{c}\\;\\;\\vec{c}+\\vec{a}] = 2[\\vec{a}\\;\\vec{b}\\;\\vec{c}]$', '$[\\vec{a}\\times\\vec{b}\\;\\;\\vec{b}\\times\\vec{c}\\;\\;\\vec{c}\\times\\vec{a}] = [\\vec{a}\\;\\vec{b}\\;\\vec{c}]^2$', 'Coplanar iff $[\\vec{a}\\;\\vec{b}\\;\\vec{c}] = 0$'],
+        diagram: 'skew_lines',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'Three mega-shortcuts: (1) $[\\vec{a}\\times\\vec{b}\\;\\;\\vec{b}\\times\\vec{c}\\;\\;\\vec{c}\\times\\vec{a}] = [\\vec{a}\\;\\vec{b}\\;\\vec{c}]^2$; (2) $[\\vec{a}-\\vec{b}\\;\\;\\vec{b}-\\vec{c}\\;\\;\\vec{c}-\\vec{a}] = 0$ ALWAYS (difference vectors sum to $0$, hence coplanar!); (3) $|\\hat{a} \\pm \\hat{b}|^2 = 2(1 \\pm \\cos\\theta)$!',
+        deriv: [
+          'Parallelopiped volume $= |\\vec{a}\\cdot(\\vec{b}\\times\\vec{c})|$, and tetrahedron is $\\frac{1}{6}$ of that parallelepiped.'
+        ],
+        trap: 'Don’t confuse vector projection $\\left(\\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|^2}\\right)\\vec{b}$ with scalar projection $\\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|}$!'
+      },
+      {
+        id: 84,
+        subject: 'Mathematics',
+        chapter: 'Matrices & Determinants',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Cramer’s Rule & Consistency of $3\\times 3$ Linear Systems',
+        subtitle: 'Classifying unique, infinite, and inconsistent solutions of $AX = B$ via $\\Delta, \\Delta_1, \\Delta_2, \\Delta_3$',
+        formula: 'x = \\frac{\\Delta_1}{\\Delta}, \\;\\; y = \\frac{\\Delta_2}{\\Delta}, \\;\\; z = \\frac{\\Delta_3}{\\Delta}, \\qquad \\Delta = 0 \\text{ & } \\Delta_1=\\Delta_2=\\Delta_3=0 \\text{ (check parallel planes!)}',
+        variables: ['$\\Delta \\neq 0$: unique solution', '$\\Delta = 0$ & any $\\Delta_i \\neq 0$: NO solution', 'Homogeneous $AX=0$ has non-trivial soln iff $\\Delta = 0$'],
+        diagram: 'line_reflection',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy-Medium',
+        trick: 'For non-homogeneous $3\\times 3$ JEE Main parameter questions: Start with $\\Delta = 0$ to shortlist parameter values ($k$), then test $\\Delta_1, \\Delta_2, \\Delta_3$ or directly eliminate variables across the 3 equations!',
+        deriv: [
+          'Multiplying $AX = B$ by $\\operatorname{adj}(A)$ yields $\\Delta \\cdot X = \\operatorname{adj}(A)B = [\\Delta_1, \\Delta_2, \\Delta_3]^T$.'
+        ],
+        trap: 'CRITICAL TRAP: $\\Delta = \\Delta_1 = \\Delta_2 = \\Delta_3 = 0$ does NOT guarantee infinite solutions! Three parallel distinct planes (like $x+y+z=1, 2, 3$) give $\\Delta = \\Delta_1 = \\Delta_2 = \\Delta_3 = 0$ yet have NO solution—always check the actual planes when $\\Delta_i = 0$!'
+      },
+      {
+        id: 85,
+        subject: 'Mathematics',
+        chapter: 'Binomial Theorem',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Binomial Remainder Tricks & Numerically Greatest Term',
+        subtitle: 'Finding remainders of $a^n \\bmod d$ and index $r$ of the largest term in $(x+y)^n$',
+        formula: 'T_{r+1} = \\binom{n}{r} x^{n-r} y^r, \\qquad m = \\frac{(n+1)\\left|\\frac{y}{x}\\right|}{1 + \\left|\\frac{y}{x}\\right|}',
+        variables: ['If $m$ is integer: BOTH $T_m$ and $T_{m+1}$ are greatest', 'If $m$ not integer: $T_{\\lfloor m\\rfloor + 1}$ is unique greatest', 'Middle term for even $n$: $T_{n/2 + 1}$'],
+        diagram: 'definite_integral',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'Remainder speed-hack: Rewrite the base as $(k\\cdot d \\pm 1)$ or $(k\\cdot d \\pm 2)$! E.g. $5^{99} \\bmod 13$: notice $5^2 = 25 = 2(13) - 1 \\equiv -1 \\pmod{13}$, so $5^{99} = 5\\cdot(5^2)^{49} \\equiv 5(-1)^{49} = -5 \\equiv 8 \\pmod{13}$ in 10 seconds!',
+        deriv: [
+          'Require $\\left|\\frac{T_{r+1}}{T_r}\\right| \\ge 1 \\implies \\frac{n - r + 1}{r}\\left|\\frac{y}{x}\\right| \\ge 1$, giving $r \\le m$.'
+        ],
+        trap: 'Remainders MUST always be non-negative ($0 \\le r < d$). If binomial expansion leaves $-5 \\pmod{13}$, add $13$ to get $+8$!'
+      },
+      {
+        id: 86,
+        subject: 'Mathematics',
+        chapter: 'Permutations & Combinations',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Multinomial Distribution, Stars & Bars and Divisors',
+        subtitle: 'Non-negative / positive integer solutions to $x_1 + \\dots + x_r = n$ and divisor counting',
+        formula: '\\text{Non-neg: } \\binom{n+r-1}{r-1}, \\quad \\text{Positive } (x_i\\ge 1): \\binom{n-1}{r-1}, \\quad \\tau(N) = \\prod (\\alpha_i + 1)',
+        variables: ['Sum of divisors: $\\prod \\frac{p_i^{\\alpha_i + 1} - 1}{p_i - 1}$', 'Circular perms of $n$ distinct objects: $(n-1)!$', 'Necklace (flipped): $\\frac{(n-1)!}{2}$'],
+        diagram: 'definite_integral',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'Exponent of prime $p$ in $n!$ (Legendre’s Formula): $E_p(n!) = \\lfloor n/p \\rfloor + \\lfloor n/p^2 \\rfloor + \\lfloor n/p^3 \\rfloor + \\cdots$! For trailing zeros in $100!$, count $E_5(100!) = 20 + 4 = 24$! For $x_1 + x_2 + x_3 \\le n$, introduce a dummy variable $x_4 \\ge 0$ so $x_1+x_2+x_3+x_4 = n \\implies \\binom{n+3}{3}$!',
+        deriv: [
+          'Stars and bars: arranging $n$ identical items and $r-1$ identical dividers gives $\\frac{(n+r-1)!}{n!(r-1)!} = \\binom{n+r-1}{r-1}$.'
+        ],
+        trap: 'When partitioning $2n$ distinct items into TWO equal unmarked groups of $n$, divide $\\frac{(2n)!}{(n!)^2}$ by $2!$! Only omit $2!$ if the two groups have distinct labels (e.g., Group A vs Group B).'
+      },
+      {
+        id: 87,
+        subject: 'Mathematics',
+        chapter: 'Probability',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Binomial Distribution, Variance & Total Probability',
+        subtitle: '$n$ independent Bernoulli trials with success probability $p$ ($q = 1-p$)',
+        formula: 'P(X = r) = \\binom{n}{r} p^r q^{n-r}, \\qquad \\text{Mean } (\\mu) = np, \\qquad \\text{Variance } (\\sigma^2) = npq',
+        variables: ['$\\sigma^2 < \\mu$ ALWAYS in Binomial', 'Expectation $E(X) = \\sum x_i p_i$', '$\\text{Var}(X) = E(X^2) - [E(X)]^2$'],
+        diagram: 'definite_integral',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy-Medium',
+        trick: 'Instant validity check for Binomial Distribution questions: Since $q = 1 - p < 1$, you MUST ALWAYS have $\\text{Mean} > \\text{Variance}$! Also, $q = \\frac{\\text{Variance}}{\\text{Mean}}$, so given $\\mu = 4$ and $\\sigma^2 = 3$, immediately get $q = 3/4, p = 1/4, n = 16$!',
+        deriv: [
+          '$E(X) = \\sum r\\binom{n}{r}p^r q^{n-r} = np(p+q)^{n-1} = np$.',
+          'Using $r^2 = r(r-1) + r$ gives $E(X^2) = n(n-1)p^2 + np$, so $\\text{Var}(X) = npq$.'
+        ],
+        trap: 'For independent events $A, B$: $P(A \\cap B) = P(A)P(B)$, which ALSO implies $\\bar{A}$ and $\\bar{B}$ are independent—do NOT confuse independent events ($P(A\\cap B)=P(A)P(B)$) with mutually exclusive events ($P(A\\cap B)=0$)!'
+      },
+      {
+        id: 88,
+        subject: 'Mathematics',
+        chapter: 'Statistics',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Variance Shortcuts, Combined Variance & Linear Shifts',
+        subtitle: 'Effect of scaling/shifting $y_i = ax_i + b$ and pooling two datasets $(n_1, \\bar{x}_1, \\sigma_1)$ & $(n_2, \\bar{x}_2, \\sigma_2)$',
+        formula: '\\sigma^2 = \\frac{\\sum x_i^2}{n} - \\bar{x}^2, \\qquad \\sigma_y = |a|\\sigma_x, \\qquad \\sigma_{\\text{comb}}^2 = \\frac{n_1(\\sigma_1^2 + d_1^2) + n_2(\\sigma_2^2 + d_2^2)}{n_1 + n_2}',
+        variables: ['$d_1 = \\bar{x}_1 - \\bar{x}_{\\text{comb}}$, $d_2 = \\bar{x}_2 - \\bar{x}_{\\text{comb}}$', 'Variance of first $n$ naturals: $\\frac{n^2 - 1}{12}$', 'Mean deviation is minimum about MEDIAN'],
+        diagram: 'lcr_resonance',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy',
+        trick: 'Three guaranteed JEE Main stats time-savers: (1) Adding a constant $b$ to every observation changes the Mean by $+b$ but leaves Variance & Standard Deviation ZERO-CHANGED! (2) Multiplying by $a$ multiplies SD by $|a|$ and Variance by $a^2$; (3) Variance of any AP $a, a+d, \\dots$ of $n$ terms is simply $\\frac{n^2 - 1}{12}\\,d^2$!',
+        deriv: [
+          'Expand $\\frac{1}{n}\\sum(x_i - \\bar{x})^2 = \\frac{1}{n}\\sum x_i^2 - 2\\bar{x}\\frac{\\sum x_i}{n} + \\bar{x}^2 = \\frac{\\sum x_i^2}{n} - \\bar{x}^2$.'
+        ],
+        trap: 'When an erroneous reading $x_{\\text{wrong}}$ is replaced by $x_{\\text{right}}$, update BOTH $\\sum x_i$ AND $\\sum x_i^2$ before recomputing $\\sigma^2$—forgetting to fix $\\sum x_i^2$ is the classic error!'
+      },
+      {
+        id: 89,
+        subject: 'Mathematics',
+        chapter: 'Relations & Functions',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Counting Onto Functions, Equivalence Relations & Inverse',
+        subtitle: 'Mappings from set $A$ ($|A|=m$) to set $B$ ($|B|=n$) and relation counting on $n$ elements',
+        formula: '\\text{Onto } (m \\ge n): \\sum_{r=0}^{n} (-1)^r \\binom{n}{r}(n-r)^m, \\qquad \\text{Symmetric: } 2^{\\frac{n(n+1)}{2}}, \\qquad \\text{Reflexive: } 2^{n^2 - n}',
+        variables: ['Total functions: $n^m$', 'One-one ($n \\ge m$): $^nP_m$', 'Equivalence relations (Bell numbers): $B_1=1, B_2=2, B_3=5, B_4=15$'],
+        diagram: 'complex_rotation',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'Quick function-count checks: (1) If $m < n$, number of ONTO functions is $0$; (2) If $m > n$, number of ONE-ONE functions is $0$; (3) For $m = n$, bijections $= n!$; (4) Memorize Bell numbers for Equivalence relations on $n$ elements: $n=1\\to 1,\\; 2\\to 2,\\; 3\\to 5,\\; 4\\to 15,\\; 5\\to 52$!',
+        deriv: [
+          'Onto formula uses Inclusion-Exclusion: subtract subsets of $B$ missed by the mapping.'
+        ],
+        trap: 'Reflexive relation ONLY forces the $n$ diagonal pairs $(a,a)$ to be present, leaving $n^2-n$ off-diagonal pairs free! Symmetric pairs $(a,b)$ and $(b,a)$ must match together.'
+      },
+      {
+        id: 90,
+        subject: 'Mathematics',
+        chapter: 'Quadratic Equations',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Location of Roots & Maximum/Minimum of Rational Quadratics',
+        subtitle: 'Conditions on $f(x) = ax^2 + bx + c$ ($a > 0$) for roots relative to $k, k_1, k_2$',
+        formula: '\\text{Both roots } > k: \\; D \\ge 0,\\; -\\frac{b}{2a} > k,\\; af(k) > 0, \\qquad \\text{One in } (k_1, k_2): \\; f(k_1)f(k_2) < 0',
+        variables: ['Roots bracket $k$ ($\\alpha < k < \\beta$): $af(k) < 0$ ONLY!', 'No need to check $D \\ge 0$ when $af(k) < 0$', 'Vertex at $x = -b/(2a)$'],
+        diagram: 'parabola_chord',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'To force $k$ strictly BETWEEN the two roots ($\\alpha < k < \\beta$), you ONLY need ONE inequality: $a \\cdot f(k) < 0$! Because a continuous upward parabola dipping negative at $k$ MUST cross the x-axis on both sides of $k$, automatically guaranteeing $D > 0$!',
+        deriv: [
+          'For both roots inside $(k_1, k_2)$: require (1) $D \\ge 0$, (2) $af(k_1) > 0$ & $af(k_2) > 0$, AND (3) vertex $k_1 < -b/(2a) < k_2$.'
+        ],
+        trap: 'Forgetting the vertex condition $k_1 < -b/(2a) < k_2$ allows BOTH roots to sit outside the interval on the same side!'
+      },
+      {
+        id: 91,
+        subject: 'Mathematics',
+        chapter: 'Sequence & Series',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'AGP Infinite Sum & Difference Method ($V_n$) Series',
+        subtitle: 'Sum of Arithmetico-Geometric series and telescoping $k$-factor denominators',
+        formula: 'S_\\infty = \\frac{a}{1 - r} + \\frac{dr}{(1 - r)^2} \\;\\;(|r| < 1), \\qquad \\sum_{k=1}^n T_k \\text{ via } T_k = V_k - V_{k-1}',
+        variables: ['Arithmetic step $d$, geometric ratio $r$', '$\\sum k^2 = \\frac{n(n+1)(2n+1)}{6}$', '$\\sum k^3 = \\left[\\frac{n(n+1)}{2}\\right]^2$'],
+        diagram: 'definite_integral',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'Instead of doing $S - rS$ every single time for an infinite AGP $a + (a+d)r + (a+2d)r^2 + \\cdots$, plug straight into $\\frac{a}{1-r} + \\frac{dr}{(1-r)^2}$! And for $V_n$ consecutive-product sums like $\\sum_{k=1}^n k(k+1)(k+2)$, the answer is always "tack on the next factor and divide by the total number of factors": $\\frac{n(n+1)(n+2)(n+3)}{4}$!',
+        deriv: [
+          'Multiply $S_\\infty$ by $r$ and subtract to collapse into $a + dr + dr^2 + \\dots$, a pure GP after the first term.'
+        ],
+        trap: 'Check $|r| < 1$ before applying the infinite AGP formula; also verify whether the series starts at $a$ or $ar$!'
+      },
+      {
+        id: 92,
+        subject: 'Mathematics',
+        chapter: 'Trigonometry',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Trig Equation General Solutions & $a\\cos\\theta + b\\sin\\theta$ Bounds',
+        subtitle: 'Principal/general solutions in $[0, 2\\pi]$ and extreme values of linear trig forms',
+        formula: '-\\sqrt{a^2+b^2} \\le a\\cos\\theta + b\\sin\\theta \\le \\sqrt{a^2+b^2}, \\quad \\sin x = \\sin\\alpha \\Rightarrow x = n\\pi + (-1)^n\\alpha',
+        variables: ['$\\cos x = \\cos\\alpha \\implies x = 2n\\pi \\pm \\alpha$', '$\\tan x = \\tan\\alpha \\implies x = n\\pi + \\alpha$', '$a\\sec^2\\theta + b\\csc^2\\theta \\ge (\\sqrt{a}+\\sqrt{b})^2$'],
+        diagram: 'complex_rotation',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Easy-Medium',
+        trick: 'Golden Trig-Inequality: Minimum value of $a\\sec^2\\theta + b\\csc^2\\theta$ (for $a,b>0$) is ALWAYS $(\\sqrt{a} + \\sqrt{b})^2$, achieved by writing $\\sec^2\\theta = 1+\\tan^2\\theta$, $\\csc^2\\theta = 1+\\cot^2\\theta$ and applying AM-GM! Also $\\sin\\theta\\sin(60^\\circ-\\theta)\\sin(60^\\circ+\\theta) = \\frac{1}{4}\\sin 3\\theta$!',
+        deriv: [
+          'Write $a\\cos\\theta + b\\sin\\theta = \\sqrt{a^2+b^2}\\sin(\\theta + \\phi)$, bounded strictly between $\\pm\\sqrt{a^2+b^2}$.'
+        ],
+        trap: 'When squaring both sides or multiplying by $\\sin x / \\cos x$ to solve a trig equation, ALWAYS substitute roots back into the ORIGINAL equation to reject extraneous roots and check for undefined $\\tan/\\sec$ denominators!'
+      },
+      {
+        id: 93,
+        subject: 'Mathematics',
+        chapter: 'Complex Numbers (Unique)',
+        yieldLabel: 'Unique Rank-Booster',
+        title: 'Argand Plane Loci: Apollonius Circle, Bisector & Ray',
+        subtitle: 'Instant geometric identification of $|z-z_1| = k|z-z_2|$, $\\arg(\\frac{z-z_1}{z-z_2})$, and triangle inequality',
+        formula: '|z - z_1| = k|z - z_2| \\; (k \\neq 1) \\Rightarrow \\text{Circle}, \\qquad |z - z_1| + |z - z_2| = 2a \\Rightarrow \\text{Ellipse}',
+        variables: ['$k=1$: perpendicular bisector of $z_1 z_2$', '$||z_1|-|z_2|| \\le |z_1+z_2| \\le |z_1|+|z_2|$', '$\\arg\\!\\left(\\frac{z-z_1}{z-z_2}\\right) = \\frac{\\pi}{2}$: semicircle on $z_1 z_2$'],
+        diagram: 'complex_rotation',
+        testedYears: '2024, 2023, 2020',
+        difficulty: 'Medium-Hard',
+        trick: 'Geometric Argand cheat-sheet: (1) $|z - z_1| + |z - z_2| = |z_1 - z_2|$ is a LINE SEGMENT joining $z_1$ and $z_2$; (2) $|z - z_1| - |z - z_2| = \\pm|z_1 - z_2|$ are TWO OPPOSITE RAYS extending outward from $z_1, z_2$; (3) $\\min |z - z_0|$ on circle $|z - c| = R$ is simply $||z_0 - c| - R|$!',
+        deriv: [
+          'Squaring $|z - z_1|^2 = k^2 |z - z_2|^2$ keeps $z\\bar{z}$ coefficient $(1 - k^2) \\neq 0$, yielding a circle equation.'
+        ],
+        trap: 'Note $\\arg(\\frac{z-z_1}{z-z_2}) = \\frac{\\pi}{2}$ is ONLY ONE semicircle (excluding endpoints $z_1, z_2$), NOT the whole circle—for the full circle minus endpoints, you need $\\pm\\frac{\\pi}{2}$ or $\\operatorname{Re}(\\frac{z-z_1}{z-z_2}) = 0$!'
+      },
+      {
+        id: 94,
+        subject: 'Mathematics',
+        chapter: 'Integral Calculus (Unique)',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Limit of a Sum as Definite Integral & Squeeze Rule',
+        subtitle: 'Converting $\\lim_{n\\to\\infty} \\frac{1}{n}\\sum f(r/n)$ into $\\int f(x)\\,dx$ and sandwich bounds',
+        formula: '\\lim_{n\\to\\infty} \\frac{1}{n} \\sum_{r = an}^{bn} f\\!\\left(\\frac{r}{n}\\right) = \\int_a^b f(x)\\,dx, \\qquad \\left(\\prod_{r=1}^n \\dots\\right)^{1/n} \\Rightarrow \\exp\\!\\left(\\int \\ln f(x)\\,dx\\right)',
+        variables: ['Replace $\\frac{r}{n} \\to x$, $\\frac{1}{n} \\to dx$', 'Lower limit $= \\lim \\frac{r_{\\min}}{n}$, upper $= \\lim \\frac{r_{\\max}}{n}$', 'Constant shift in limits ($r=1$ to $n+5$) does NOT alter integral'],
+        diagram: 'definite_integral',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'Three-step Limit-of-Sum converter: (1) Factor out $\\frac{1}{n}$ (if the problem is a PRODUCT raised to $1/n$, take $\\ln$ first!); (2) Rewrite every remaining term strictly as a function of $(r/n)$; (3) Swap $r/n \\to x$, $1/n \\to dx$, and compute lower/upper limits from $\\lim_{n\\to\\infty} r/n$!',
+        deriv: [
+          'Riemann sum partition of $[a,b]$ into $(b-a)n$ subintervals of width $\\Delta x = 1/n$ converges to $\\int_a^b f(x)\\,dx$ for integrable $f$.'
+        ],
+        trap: 'If the sum has $\\frac{1}{n^2}$ or $n$ OUTSIDE without matching $r/n$, check if the terms inside are ALL roughly the same order—use Sandwich Theorem ($\\min \\cdot k \\le \\sum \\le \\max \\cdot k$) instead of Riemann sum!'
+      },
+      {
+        id: 95,
+        subject: 'Mathematics',
+        chapter: 'Sets & Relations (Unique)',
+        yieldLabel: 'Unique Rank-Booster',
+        title: 'Symmetric Difference, Set Algebra & Relation Properties',
+        subtitle: 'Inclusion-Exclusion for 3 sets, symmetric difference $A \\triangle B$, and transitive counting',
+        formula: 'A \\triangle B = (A - B) \\cup (B - A) = (A \\cup B) - (A \\cap B), \\qquad n(A\\triangle B) = n(A) + n(B) - 2n(A\\cap B)',
+        variables: ['De Morgan: $(A\\cup B)\' = A\'\\cap B\'$', '$A\\cap(B\\triangle C) = (A\\cap B)\\triangle(A\\cap C)$', 'Smallest equivalence relation containing $R$'],
+        diagram: 'two_parabolas',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Easy-Medium',
+        trick: 'Minimum elements to add to turn a relation $R$ on $S$ into an Equivalence Relation: (1) Add all missing $(a,a)$ for Reflexivity; (2) Add reverse $(b,a)$ for every $(a,b)$ for Symmetry; (3) Close triangles: if $(a,b),(b,c)$ exist, add $(a,c)$ AND $(c,a)$ until connected components become complete!',
+        deriv: [
+          'Symmetric difference is associative and commutative: $(A \\triangle B) \\triangle C = A \\triangle (B \\triangle C)$, with identity $\\emptyset$ and $A \\triangle A = \\emptyset$.'
+        ],
+        trap: 'Watch "vacuously transitive" relations! If a relation has NO pair $(a,b)$ followed by $(b,c)$ (for instance, just $\\{(1,2)\\}$), it is AUTOMATICALLY transitive—don’t mark it non-transitive!'
+      },
+      {
+        id: 96,
+        subject: 'Mathematics',
+        chapter: 'Matrices (Unique)',
+        yieldLabel: 'Unique Rank-Booster',
+        title: 'Special Matrices: Orthogonal, Idempotent, Nilpotent & Trace',
+        subtitle: 'Rapid determinant, trace, and inverse shortcuts for named matrix classes in JEE Main',
+        formula: 'A^T A = I \\Rightarrow |A| = \\pm 1, \\quad A^2 = A \\Rightarrow |A| \\in \\{0, 1\\}, \\quad A^2 = I \\Rightarrow A^{-1} = A, \\quad \\operatorname{tr}(AB) = \\operatorname{tr}(BA)',
+        variables: ['Skew-symmetric odd order: $|A| = 0$', 'Skew-symmetric diagonal: ALL $0$', 'Rank-1 matrix $A = u v^T$: $A^2 = (\\operatorname{tr} A) A$!'],
+        diagram: 'line_reflection',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Medium-Hard',
+        trick: 'Rank-1 Matrix Super-Trick: Whenever a $3\\times 3$ matrix has identical/proportional rows like $A = u v^T$ (or all entries equal), $A^k = (\\operatorname{tr} A)^{k-1} A$! You can compute $A^{50}$ in 3 seconds! Also if $A$ is skew-symmetric and $n$ is ODD, $\\det(A) = 0$ immediately.',
+        deriv: [
+          'For orthogonal $A^T A = I$, taking determinants gives $|A|^2 = 1 \\implies |A| = \\pm 1$.',
+          'For skew-symmetric $A^T = -A$, $|A| = |A^T| = (-1)^n |A|$, forcing $|A| = 0$ when $n$ is odd.'
+        ],
+        trap: 'Notice $(AB)^T = B^T A^T$ and $(AB)^{-1} = B^{-1} A^{-1}$ REVERSE order, whereas $(A^T)^{-1} = (A^{-1})^T$ and $\\operatorname{tr}(AB) = \\operatorname{tr}(BA)$ preserve trace!'
+      },
+
+      // --- CHEMISTRY EXPANSION (97-120) ---
+      {
+        id: 97,
+        subject: 'Chemistry',
+        chapter: 'Atomic Structure',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Quantum Numbers, Radial/Angular Nodes & Heisenberg',
+        subtitle: 'Allowed $(n, l, m, s)$ rules, nodal surfaces, and uncertainty bounds',
+        formula: '\\text{Total Nodes} = n - 1, \\quad \\text{Radial Nodes} = n - l - 1, \\quad \\text{Angular Nodes} = l, \\quad \\Delta x \\cdot \\Delta p \\ge \\frac{h}{4\\pi}',
+        variables: ['$l \\in \\{0, \\dots, n-1\\}$', '$m \\in \\{-l, \\dots, +l\\}$', 'Orbital angular momentum: $\\sqrt{l(l+1)}\\frac{h}{2\\pi}$'],
+        diagram: 'bohr_modern',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy',
+        trick: 'Instant orbital shapes & nodes: $s$-orbital ($l=0$) has $0$ angular nodes and $(n-1)$ spherical radial shells; $d_{z^2}$ has TWO nodal CONES instead of planar nodes! Also, $(n+l)$ rule decides orbital energy in multi-electron atoms—for a single-electron H atom, energy depends ONLY on $n$ ($3s = 3p = 3d$)!',
+        deriv: [
+          'Radial wavefunction $R_{nl}(r)$ has $(n-l-1)$ positive roots; spherical harmonics $Y_{lm}$ have $l$ nodal planes/cones.'
+        ],
+        trap: 'Orbital angular momentum $\\sqrt{l(l+1)}\\hbar$ is ZERO for any $s$-orbital ($1s, 2s, 3s$), whereas Bohr’s $n\\hbar$ incorrectly predicted $1\\hbar$ for $n=1$!'
+      },
+      {
+        id: 98,
+        subject: 'Chemistry',
+        chapter: 'Chemical Bonding — MOT',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Molecular Orbital Theory (MOT), Bond Order & Mixing',
+        subtitle: 'Bond order, bond length, and paramagnetism across $14\\,e^-$ ($\\text{N}_2$) vs $16\\,e^-$ ($\\text{O}_2$) systems',
+        formula: '\\text{BO} = \\frac{N_b - N_a}{2}, \\qquad \\text{14 } e^- \\text{ (N}_2\\text{, CO, CN}^-\\text{): BO} = 3, \\qquad \\text{16 } e^- \\text{ (O}_2\\text{): BO} = 2',
+        variables: ['$\\le 14\\,e^-$ ($\\text{B}_2\\text{–N}_2$): $\\pi_{2p}$ BELOW $\\sigma_{2p_z}$ ($s$-$p$ mixing)', '$> 14\\,e^-$ ($\\text{O}_2\\text{–Ne}_2$): $\\sigma_{2p_z}$ BELOW $\\pi_{2p}$', 'Paramagnetic: $\\text{B}_2, \\text{O}_2, \\text{O}_2^+, \\text{O}_2^-, \\text{NO}$'],
+        diagram: 'cfse_splitting',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy-Medium',
+        trick: '10-Second Bond Order Ladder centered on $14\\,e^-$ ($\\text{BO}=3.0$): Step away by $1\\,e^-$ in EITHER direction and subtract $0.5$ per electron! ($14\\to 3.0$; $13,15\\to 2.5$; $12,16\\to 2.0$; $11,17\\to 1.5$; $10,18\\to 1.0$). Wait: $\\text{CO}^+$ ($13\\,e^-$) has $\\text{BO} = 3.5$ because its removed electron came from a slightly antibonding $s$-$p$ mixed orbital!',
+        deriv: [
+          'Due to $2s$-$2p$ mixing in $\\text{B}_2, \\text{C}_2, \\text{N}_2$, $\\sigma_{2p_z}$ is pushed higher than $\\pi_{2p_x}=\\pi_{2p_y}$—making $\\text{B}_2$ ($10\\,e^-$) paramagnetic and $\\text{C}_2$ ($12\\,e^-$) contain TWO $\\pi$-bonds ONLY (no $\\sigma$ bond)!'
+        ],
+        trap: 'Remember $\\text{C}_2$ ($12\\,e^-$) is DIAMAGNETIC with 2 $\\pi$-bonds and ZERO $\\sigma$-bonds, while $\\text{B}_2$ ($10\\,e^-$) is PARAMAGNETIC with 2 unpaired $\\pi$ electrons!'
+      },
+      {
+        id: 99,
+        subject: 'Chemistry',
+        chapter: 'Chemical Bonding — VSEPR',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'VSEPR Shapes, Bent’s Rule & Dipole Moment Anomalies',
+        subtitle: 'Steric number hybridization, lone-pair repulsion hierarchy, and dipole cancellation',
+        formula: '\\text{Steric No. } = \\frac{1}{2}(V + M - C + A), \\qquad \\text{Repulsion: } \\text{lp–lp} > \\text{lp–bp} > \\text{bp–bp}',
+        variables: ['$\\text{SF}_4$: See-saw ($sp^3d$)', '$\\text{ClF}_3$: T-shape ($sp^3d$)', '$\\text{XeF}_4$: Square planar ($sp^3d^2$)', 'Dipole: $\\text{NH}_3 > \\text{NF}_3$, $\\text{CH}_3\\text{Cl} > \\text{CH}_3\\text{F}$'],
+        diagram: 'organic_mech',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'Bent’s Rule solves every weird $sp^3d$ / bond-angle MCQ: More electronegative atoms PREFER orbitals with LESS $s$-character (axial positions in $sp^3d$ TBP), while lone pairs and $\\pi$-bonds prefer MORE $s$-character (equatorial positions)! E.g., in $\\text{PCl}_3\\text{F}_2$, BOTH $\\text{F}$ atoms occupy axial sites giving ZERO net dipole moment!',
+        deriv: [
+          'In $\\text{NH}_3$, lone-pair dipole reinforces the three $\\text{N–H}$ bond dipoles ($1.47\\text{ D}$); in $\\text{NF}_3$, $\\text{N–F}$ dipoles oppose the lone pair ($0.24\\text{ D}$).'
+        ],
+        trap: 'Remember $\\text{CO}_2$ and $\\text{BF}_3$ have $\\mu = 0$, AND in haloalkanes $\\mu(\\text{CH}_3\\text{Cl}) > \\mu(\\text{CH}_3\\text{F})$ because the longer $\\text{C–Cl}$ bond length ($d$) beats $\\text{F}$’s slightly larger charge ($q$) in $\\mu = q\\cdot d$!'
+      },
+      {
+        id: 100,
+        subject: 'Chemistry',
+        chapter: 'Thermodynamics & Thermochemistry',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Enthalpy $\\Delta H$ vs $\\Delta U$, Kirchhoff & Entropy Rules',
+        subtitle: 'Thermochemical relation, bond-enthalpy $\\Delta H$, and spontaneity criteria via $\\Delta G$',
+        formula: '\\Delta H = \\Delta U + \\Delta n_g RT, \\qquad \\Delta H_{\\text{rxn}} = \\sum \\text{BE}_{\\text{reactants}} - \\sum \\text{BE}_{\\text{products}}, \\qquad \\Delta G = \\Delta H - T\\Delta S',
+        variables: ['$\\Delta n_g = n_{\\text{gas, prod}} - n_{\\text{gas, react}}$', 'Kirchhoff: $\\Delta H_{T_2} - \\Delta H_{T_1} = \\Delta C_P (T_2 - T_1)$', 'Combustion $\\Delta H_c < 0$ always'],
+        diagram: 'thermo_pv',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'Two opposite subtraction directions to NEVER mix up: For Enthalpies of FORMATION ($\\Delta H_f^\\circ$), do Products $-$ Reactants; for BOND ENTHALPIES (BE) and Enthalpies of COMBUSTION ($\\Delta H_c^\\circ$), flip it to Reactants $-$ Products!',
+        deriv: [
+          'From $H = U + PV$, at constant $T$ for ideal gases $PV = n_g RT \\implies \\Delta H = \\Delta U + \\Delta n_g RT$.'
+        ],
+        trap: 'When calculating $\\Delta H$ of resonance-stabilized molecules (like benzene) from bond energies, you MUST include resonance energy; also never include liquids/solids in $\\Delta n_g$!'
+      },
+      {
+        id: 101,
+        subject: 'Chemistry',
+        chapter: 'Ionic Equilibrium',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Buffer pH, Salt Hydrolysis & Common-Ion $K_{sp}$',
+        subtitle: 'Henderson–Hasselbalch buffer equation, weak-acid/weak-base salt pH, and $K_{sp}$ limits',
+        formula: '\\text{pH} = \\text{p}K_a + \\log_{10}\\!\\frac{[\\text{Salt}]}{[\\text{Acid}]}, \\qquad \\text{pH}_{\\text{WA-WB}} = 7 + \\frac{1}{2}(\\text{p}K_a - \\text{p}K_b), \\qquad K_{sp}(A_x B_y) = x^x y^y s^{x+y}',
+        variables: ['Max buffer capacity: $[\\text{Salt}] = [\\text{Acid}]$ ($\\text{pH}=\\text{p}K_a$)', 'Common ion suppresses solubility $s$', 'Diluting buffer keeps pH UNCHANGED'],
+        diagram: 'titration_curve',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium-Hard',
+        trick: 'Quick $K_{sp}$ pattern: $1:1$ salt ($\\text{AgCl}$) $\\to s^2$; $1:2$ ($\\text{CaF}_2$) $\\to 4s^3$; $1:3$ ($\\text{Al(OH)}_3$) $\\to 27s^4$; $2:3$ ($\\text{Ca}_3(\\text{PO}_4)_2$) $\\to 108s^5$! Also, pH of a weak-acid/weak-base salt like $\\text{CH}_3\\text{COONH}_4$ is COMPLETELY INDEPENDENT of concentration!',
+        deriv: [
+          'Take $-\\log_{10}$ of $K_a = \\frac{[\\text{H}^+][\\text{A}^-]}{[\\text{HA}]}$ to obtain Henderson–Hasselbalch.'
+        ],
+        trap: 'Adding a tiny $10^{-8}\\text{ M HCl}$ solution does NOT give $\\text{pH} = 8$! You MUST include water’s auto-ionization ($10^{-7}\\text{ M H}^+$), giving $\\text{pH} \\approx 6.98$!'
+      },
+      {
+        id: 102,
+        subject: 'Chemistry',
+        chapter: 'Electrochemistry',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Kohlrausch’s Law, $\\Lambda_m$ Dilution & Conductometry',
+        subtitle: 'Limiting molar conductivity $\\Lambda_m^\\circ$, Debye-Hückel-Onsager slope, and weak acid $\\alpha$',
+        formula: '\\Lambda_m = \\frac{\\kappa \\times 1000}{M}, \\qquad \\Lambda_m = \\Lambda_m^\\circ - A\\sqrt{c}, \\qquad \\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ}, \\qquad K_a = \\frac{c\\alpha^2}{1 - \\alpha}',
+        variables: ['$\\kappa$ (specific conductance) DECREASES on dilution', '$\\Lambda_m$ INCREASES on dilution (steeply for weak electrolytes)', '$\\Lambda_m^\\circ(\\text{CH}_3\\text{COOH}) = \\Lambda_m^\\circ(\\text{CH}_3\\text{COONa}) + \\Lambda_m^\\circ(\\text{HCl}) - \\Lambda_m^\\circ(\\text{NaCl})$'],
+        diagram: 'titration_curve',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Easy-Medium',
+        trick: 'Dilution opposite-trends trap solved: $\\kappa$ = ions per $\\text{cm}^3$, which drops when you add water! $\\Lambda_m$ = conducting power of $1$ mole total, which RISES on dilution (slightly for strong electrolytes via reduced inter-ionic drag; explosively for weak electrolytes via Ostwald $\\alpha \\uparrow$)!',
+        deriv: [
+          'Kohlrausch independent migration: $\\Lambda_m^\\circ(A_x B_y) = x\\lambda_+^\\circ + y\\lambda_-^\\circ$.',
+          'Note molarity $M$ uses $1000\\,\\kappa / M$ when $\\kappa$ is in $\\text{S cm}^{-1}$ and $\\Lambda_m$ is in $\\text{S cm}^2\\text{ mol}^{-1}$.'
+        ],
+        trap: 'Check SI units! If $\\kappa$ is given in $\\text{S m}^{-1}$ and $M$ in $\\text{mol m}^{-3}$, do NOT multiply by $1000$—simply divide $\\Lambda_m = \\kappa / C$!'
+      },
+      {
+        id: 103,
+        subject: 'Chemistry',
+        chapter: 'Chemical Kinetics',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Arrhenius Equation, Catalysis & Parallel Reactions',
+        subtitle: 'Temperature dependence of rate constant $k$, activation energy $E_a$, and branched first-order decay',
+        formula: '\\ln\\!\\left(\\frac{k_2}{k_1}\\right) = \\frac{E_a}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right), \\qquad k_{\\text{eff}} = k_1 + k_2, \\qquad E_{a,\\text{eff}} = \\frac{k_1 E_{a1} + k_2 E_{a2}}{k_1 + k_2}',
+        variables: ['$k = A e^{-E_a / RT}$', '$\\Delta H = E_{a,\\text{f}} - E_{a,\\text{b}}$', 'Catalyst lowers $E_a$ equally for fwd & rev; $\\Delta H, K_{\\text{eq}}$ unchanged'],
+        diagram: 'chem_kinetics',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'Quick parallel-reaction shortcut: $A \\xrightarrow{k_1} B$ and $A \\xrightarrow{k_2} C$ gives $[B]/[C] = k_1/k_2$ at ALL times, overall half-life $\\frac{1}{t_{1/2}} = \\frac{1}{t_1} + \\frac{1}{t_2}$, and percentage yield of $B = \\frac{k_1}{k_1 + k_2} \\times 100\\%$!',
+        deriv: [
+          'Differentiating $\\ln k_{\\text{eff}} = \\ln(k_1 + k_2)$ with respect to $T$ yields the weighted-average activation energy $E_{a,\\text{eff}}$.'
+        ],
+        trap: 'Zero-order half-life $t_{1/2} = \\frac{[A]_0}{2k}$ is DIRECTLY proportional to initial concentration, whereas 2nd-order $t_{1/2} = \\frac{1}{k[A]_0}$ is INVERSELY proportional!'
+      },
+      {
+        id: 104,
+        subject: 'Chemistry',
+        chapter: 'Solutions',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Raoult’s Law, Azeotropes & Henry’s Law',
+        subtitle: 'Vapor pressure of binary volatile solutions, non-ideal deviations, and gas solubility',
+        formula: 'P_{\\text{total}} = P_A^\\circ x_A + P_B^\\circ x_B, \\qquad \\frac{1}{P_{\\text{total}}} = \\frac{y_A}{P_A^\\circ} + \\frac{y_B}{P_B^\\circ}, \\qquad p = K_H x',
+        variables: ['$y_A = \\frac{P_A^\\circ x_A}{P_{\\text{total}}}$ (vapor mole fraction)', 'Higher $K_H \\implies$ LOWER gas solubility', 'Higher $T \\implies K_H \\uparrow$'],
+        diagram: 'thermo_pv',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Easy-Medium',
+        trick: 'Azeotrope polarity flip that trips students: POSITIVE deviation ($\\Delta H_{\\text{mix}} > 0$, $\\Delta V_{\\text{mix}} > 0$, e.g. Ethanol + Acetone/Water) has HIGHER vapor pressure, so it boils at a LOWER temperature $\\implies$ MINIMUM-BOILING azeotrope! NEGATIVE deviation ($\\text{CHCl}_3 + \\text{Acetone}$, $\\text{HNO}_3 + \\text{H}_2\\text{O}$) gives MAXIMUM-BOILING azeotrope!',
+        deriv: [
+          'Combine $y_A P_{\\text{total}} = P_A^\\circ x_A$ and $y_B P_{\\text{total}} = P_B^\\circ x_B$ with $x_A + x_B = 1$ to obtain the vapor-phase reciprocal formula.'
+        ],
+        trap: 'Remember the vapor phase ($y_A$) is ALWAYS richer in the MORE volatile component (higher $P^\\circ$), NOT necessarily the one with larger liquid mole fraction $x_A$!'
+      },
+      {
+        id: 105,
+        subject: 'Chemistry',
+        chapter: 'Periodic Table & Periodicity',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Ionization Energy, Electron Affinity & Oxide Nature',
+        subtitle: 'Periodic anomalies in $\\text{IE}_1, \\Delta_{\\text{eg}}H$, and acidic/basic/amphoteric oxides',
+        formula: '\\text{IE}_1(\\text{P2}): \\text{Li} < \\mathbf{\\text{B} < \\text{Be}} < \\text{C} < \\mathbf{\\text{O} < \\text{N}} < \\text{F} < \\text{Ne}, \\qquad \\Delta_{\\text{eg}}H\\text{ (mag.)}: \\text{Cl} > \\text{F} > \\text{Br} > \\text{I}',
+        variables: ['Neutral oxides: $\\text{CO}, \\text{NO}, \\text{N}_2\\text{O}$', 'Amphoteric: $\\text{BeO}, \\text{Al}_2\\text{O}_3, \\text{ZnO}, \\text{SnO}_2, \\text{PbO}_2, \\text{Cr}_2\\text{O}_3$', 'Negative $\\Delta_{\\text{eg}}H$ max in Group 16: $\\text{S} > \\text{Se} > \\text{Te} > \\text{Po} > \\text{O}$!'],
+        diagram: 'bohr_modern',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy-Medium',
+        trick: 'Four rock-solid periodic anomalies tested every year: (1) $\\text{Cl}$ has MORE negative $\\Delta_{\\text{eg}}H$ than $\\text{F}$ (compact $2p$ repulsion); similarly $\\text{S} > \\text{O}$ (in fact $\\text{O}$ is lowest in Group 16!); (2) $\\text{IE}_1$: $\\text{Be} > \\text{B}$ ($2s^2$ vs $2p^1$) and $\\text{N} > \\text{O}$ (half-filled $2p^3$), whereas $\\text{IE}_2$: $\\mathbf{\\text{O}^+ > \\text{N}^+}$ ($2p^3$ vs $2p^2$)!',
+        deriv: [
+          'Penetration of $2s > 2p$ and exchange-energy stability of half-filled $p^3$ subshells create the sawtooth dips at B and O.'
+        ],
+        trap: 'Don’t overlook NEUTRAL oxides ($\\text{CO, NO, N}_2\\text{O}$)! JEE Main loves asking how many oxides in a list are acidic/amphoteric—neutral oxides do NOT react with acids OR bases.'
+      },
+      {
+        id: 106,
+        subject: 'Chemistry',
+        chapter: 'Coordination Chemistry',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Geometrical & Optical Isomerism Counts + EAN Rule',
+        subtitle: 'Isomer counting for square planar / octahedral complexes and Sidgwick Effective Atomic Number',
+        formula: '[Ma_2b_2c_2] \\to 5\\text{ GI } (1\\text{ opt. active} = 6\\text{ stereoisomers}), \\qquad \\text{EAN} = Z - \\text{OS} + 2(\\text{CN})',
+        variables: ['$[Ma_3b_3]$: $2$ GI (fac, mer; both opt. inactive)', '$[M(AA)_3]$: $2$ optical ($d, l$)', '$[M(AA)_2 a_2]$: $2$ GI (cis opt. active $\\to 3$ total)'],
+        diagram: 'cfse_splitting',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium-Hard',
+        trick: 'Quick GI/Optical cheat table: (1) Square planar $[Mabcd]$ has $3$ GI (all opt. inactive); (2) Octahedral $[Ma_4b_2]$ has $2$ GI (cis/trans, inactive); (3) $[Ma_2b_2c_2]$ has $5$ GI, of which ONLY the all-cis isomer is chiral $\\implies 6$ total stereoisomers; (4) Check plane/center of symmetry ($\\sigma$ or $i$): TRANS isomers of $[M(AA)_2a_2]$ have a plane of symmetry so they are optically INACTIVE!',
+        deriv: [
+          'Fix one ligand in $[Mabcd]$ and place each of the remaining 3 trans to it $\\implies$ exactly $3$ geometrical isomers.'
+        ],
+        trap: 'Watch unsymmetrical bidentate ligands $[M(AB)_3]$ (like $\\text{gly}^-$): it has $2$ geometrical isomers (fac & mer), AND BOTH fac and mer are optically active $\\implies 4$ total stereoisomers!'
+      },
+      {
+        id: 107,
+        subject: 'Chemistry',
+        chapter: 'd & f Block Elements',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Magnetic Moment, Lanthanoid Contraction & $E^\\circ$ Trends',
+        subtitle: 'Spin-only $\\mu$, unusual $3d$ oxidation/electrode potentials, and $4f$ shielding failure',
+        formula: '\\mu = \\sqrt{n(n+2)}\\text{ BM}, \\qquad \\text{Cr}^{2+} \\text{ (reducing } d^4\\to d^3\\text{)}, \\qquad \\text{Mn}^{3+} \\text{ (oxidizing } d^4\\to d^5\\text{)}',
+        variables: ['$n=1\\to 1.73$, $n=2\\to 2.83$, $n=3\\to 3.87$, $n=4\\to 4.90$, $n=5\\to 5.92$ BM', 'Only $\\text{Cu}$ in $3d$ has $+\\text{ve } E^\\circ_{\\text{Cu}^{2+}/\\text{Cu}}$', '$\\text{Eu}^{2+}$ ($f^7$) reducing; $\\text{Ce}^{4+}$ ($f^0$) oxidizing'],
+        diagram: 'cfse_splitting',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'Quick BM decimal match: $\\mu = \\sqrt{n(n+2)}$ is ALWAYS slightly below $n+1$ and starts with the integer $n$! E.g. $n=3 \\implies 3.87$, $n=5 \\implies 5.92$. For $3d$ disproportionation: $\\text{Cu}^+$ disproportionates in water ($2\\text{Cu}^+ \\to \\text{Cu}^{2+} + \\text{Cu}$) due to huge hydration enthalpy of $\\text{Cu}^{2+}$!',
+        deriv: [
+          'Poor shielding by $4f$ orbitals shrinks $5d$ radii down to $4d$ sizes (hence $\\text{Zr} \\approx \\text{Hf}$, $\\text{Nb} \\approx \\text{Ta}$) and lowers basicity from $\\text{La(OH)}_3$ to $\\text{Lu(OH)}_3$.'
+        ],
+        trap: 'Both $\\text{Cr}^{2+}$ and $\\text{Mn}^{3+}$ are $d^4$, yet $\\text{Cr}^{2+}$ is REDUCING (becomes half-filled $t_{2g}^3$ in water!) while $\\text{Mn}^{3+}$ is OXIDIZING (becomes stable half-filled $d^5$ $\\text{Mn}^{2+}$)!'
+      },
+      {
+        id: 108,
+        subject: 'Chemistry',
+        chapter: 'General Organic Chemistry',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Aromaticity (Hückel $4n+2$), Hyperconjugation & $C^+$ Stability',
+        subtitle: 'Distinguishing aromatic, non-aromatic, and anti-aromatic rings, plus $\\alpha$-H count',
+        formula: '\\text{Aromatic: Planar, Cyclic, Conjugated, } (4n+2)\\,\\pi\\,e^-, \\qquad \\text{Anti-aromatic: } 4n\\,\\pi\\,e^-',
+        variables: ['Stability order: Aromatic $>$ Non-aromatic $>$ Anti-aromatic', 'Quasi-aromatic: tropolone, cyclopropenyl cation ($2\\pi\\,e^-$)', 'Hyperconjugation $\\propto$ no. of $\\alpha$-H'],
+        diagram: 'phenol_ring',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'Three classic JEE aromatic traps: (1) Cyclooctatetraene (COT, $8\\pi\\,e^-$) bends into a TUB shape so it is NON-aromatic (stable), NOT anti-aromatic! (2) Pyridine’s lone pair sits in an $sp^2$ orbital OUTSIDE the $6\\pi$ ring (basic!), whereas Pyrrole’s lone pair is INSIDE the $6\\pi$ ring (very weakly basic!); (3) Azulene & Calicene have huge dipole moments because charge separation makes BOTH rings aromatic ($6\\pi$ + $6\\pi$/$2\\pi$)!',
+        deriv: [
+          'Count $\\pi$ electrons carefully: each double bond $= 2$, negative charge/lone pair in conjugation $= 2$, positive charge (empty $p$) $= 0$.'
+        ],
+        trap: 'Don’t assume $3^\\circ$ carbocation always beats everything—cyclopropylmethyl carbocation ($\\text{c-Pr}_3\\text{C}^+$) is MORE stable than benzyl ($\\text{Ph}_3\\text{C}^+$) due to dancing resonance, and tropylium ($C_7H_7^+$, $6\\pi$) is extraordinarily stable!'
+      },
+      {
+        id: 109,
+        subject: 'Chemistry',
+        chapter: 'General Organic Chemistry',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Ortho Effect in Benzoic Acids & Aqueous Amine Basicity',
+        subtitle: 'Why ortho-substituted benzoic acids are stronger and why $2^\\circ > 1^\\circ > 3^\\circ$ in water',
+        formula: '\\text{Aqueous } K_b\\text{ (Et): } 2^\\circ > 3^\\circ > 1^\\circ > \\text{NH}_3, \\qquad \\text{Aqueous } K_b\\text{ (Me): } 2^\\circ > 1^\\circ > 3^\\circ > \\text{NH}_3',
+        variables: ['Gas phase basicity: $3^\\circ > 2^\\circ > 1^\\circ > \\text{NH}_3$', 'Ortho-effect in Benzoic Acid: ANY ortho group ($\\text{CH}_3, \\text{NO}_2, \\text{OMe}$) INCREASES acidity!', 'Ortho-substituted Aniline: WEAKER base (SIR)'],
+        diagram: 'phenol_ring',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium-Hard',
+        trick: 'Two memory mnemonics that never fail: (1) Aqueous amine basicity: Methyl is 213 ($\\text{Me}_2\\text{NH} > \\text{MeNH}_2 > \\text{Me}_3\\text{N} > \\text{NH}_3$), Ethyl is 231 ($\\text{Et}_2\\text{NH} > \\text{Et}_3\\text{N} > \\text{EtNH}_2 > \\text{NH}_3$)! (2) For benzoic acids, $-\\text{OH}$ at ortho (salicylic acid, $\\text{p}K_a = 2.98$) is vastly more acidic than meta/para due to intramolecular H-bonding stabilizing salicylate ion!',
+        deriv: [
+          'Ortho groups twist $-\\text{COOH}$ out of the benzene plane (Steric Inhibition of Resonance, SIR), preventing cross-conjugation with the ring and selectively destabilizing the neutral acid relative to $-\\text{COO}^-$.'
+        ],
+        trap: 'Don’t apply the Ortho Effect to PHENOLS! Ortho-methylphenol ($o$-cresol) is LESS acidic than phenol (no carboxylate twist advantage, $+I$ destabilizes phenoxide).'
+      },
+      {
+        id: 110,
+        subject: 'Chemistry',
+        chapter: 'Hydrocarbons',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Ozonolysis, Birch vs Lindlar & Anti-Markovnikov Rule',
+        subtitle: 'Reductive/oxidative ozonolysis cleavage, stereoselective alkyne reduction, and peroxide HBr',
+        formula: '\\text{R}_2\\text{C=CR\'}_2 \\xrightarrow{\\text{O}_3,\\;\\text{Zn/H}_2\\text{O}} \\text{R}_2\\text{C=O} + \\text{O=CR\'}_2, \\qquad \\text{RC}\\equiv\\text{CR\'} \\xrightarrow{\\text{H}_2/\\text{Lindlar}} \\text{cis}, \\quad \\xrightarrow{\\text{Na/liq. NH}_3} \\text{trans}',
+        variables: ['Oxidative ozonolysis ($\\text{H}_2\\text{O}_2$): aldehydes $\\to$ carboxylic acids', 'Kharasch Peroxide effect works ONLY with $\\text{HBr}$!', 'Terminal alkyne + $\\text{Hg}^{2+}/\\text{H}^+$ $\\to$ ketone'],
+        diagram: 'organic_mech',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Easy-Medium',
+        trick: 'Ozonolysis reverse-engineering trick: To reconstruct the original alkene from carbonyl fragments, simply ERASE the $=\\text{O}$ oxygens and join the two $\\text{C=}$ carbons together with a $\\text{C=C}$ double bond! Also remember Kharasch peroxide effect ($\\text{ROOR}$) reverses regiochemistry ONLY for $\\text{HBr}$ (both propagation steps exothermic), NEVER for $\\text{HCl}$ or $\\text{HI}$!',
+        deriv: [
+          'Lindlar ($\\text{Pd/BaSO}_4$, quinoline) gives syn-addition (cis alkene); Birch ($\\text{Na/liq. NH}_3$) proceeds via radical anion giving anti-addition (trans alkene).'
+        ],
+        trap: 'Adding $\\text{H}_2\\text{O}/\\text{Hg}^{2+}$ to unsymmetrical internal alkynes gives a mixture unless one group stabilizes the vinyl cation (e.g. phenyl gives exclusively acetophenone derivative)!'
+      },
+      {
+        id: 111,
+        subject: 'Chemistry',
+        chapter: 'Carbonyls & Carboxylic Acids',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Iodoform Test, Tollens’/Fehling’s & HVZ Reaction',
+        subtitle: 'Distinguishing carbonyls/alcohols via haloform, silver mirror, and $\\alpha$-halogenation',
+        formula: '\\text{R-CO-CH}_3 \\xrightarrow{\\text{I}_2,\\, \\text{NaOH}} \\text{CHI}_3\\downarrow\\text{ (yellow)} + \\text{R-COO}^-, \\qquad \\text{R-CH}_2\\text{COOH} \\xrightarrow{\\text{X}_2,\\, \\text{Red P}} \\text{R-CH(X)COOH}',
+        variables: ['Positive Iodoform: $\\text{CH}_3\\text{CO}-$, $\\text{CH}_3\\text{CH(OH)}-$, Ethanol, Acetaldehyde', 'Tollens’: ALL aldehydes (aliphatic & aromatic)', 'Fehling’s: Aliphatic aldehydes ONLY (NOT $\\text{Ph-CHO}$!)'],
+        diagram: 'organic_mech',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Medium',
+        trick: 'Four instant test dividers: (1) Ethanol is the ONLY $1^\\circ$ alcohol and Acetaldehyde is the ONLY aldehyde that give a positive Iodoform test! (2) Benzaldehyde ($\\text{Ph-CHO}$) gives a positive Tollens’ silver mirror test but NEGATIVE Fehling’s test! (3) Formic acid ($\\text{HCOOH}$) reduces BOTH Tollens’ and Fehling’s because it carries a hidden $-\\text{CHO}$ group!',
+        deriv: [
+          'Esters and amides like $\\text{CH}_3\\text{COOC}_2\\text{H}_5$ or $\\text{CH}_3\\text{CONH}_2$ do NOT give Iodoform because lone-pair resonance suppresses methyl acidity.'
+        ],
+        trap: 'Beware of $\\alpha$-hydroxy acids or $\\beta$-keto acids! On heating, $\\beta$-keto acids decarboxylate easily ($\\text{R-CO-CH}_2\\text{COOH} \\xrightarrow{\\Delta} \\text{R-CO-CH}_3 + \\text{CO}_2$) via a 6-membered cyclic transition state.'
+      },
+      {
+        id: 112,
+        subject: 'Chemistry',
+        chapter: 'Amines & Diazonium Salts',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Hinsberg Test, Carbylamine & Diazonium Reactions',
+        subtitle: 'Distinguishing $1^\\circ, 2^\\circ, 3^\\circ$ amines ($\\text{PhSO}_2\\text{Cl}$) and aryl diazonium ($\\text{ArN}_2^+\\text{Cl}^-$) transformations',
+        formula: '1^\\circ \\text{ Amine} \\xrightarrow{\\text{CHCl}_3, \\text{ KOH}} \\text{R-NC (foul smell)}, \\qquad \\text{PhN}_2^+\\text{Cl}^- \\xrightarrow{\\text{H}_3\\text{PO}_2, \\text{ H}_2\\text{O}} \\text{Ph-H}',
+        variables: ['Hinsberg $1^\\circ$: ppt soluble in $\\text{KOH}$', 'Hinsberg $2^\\circ$: ppt INSOLUBLE in $\\text{KOH}$', 'Hinsberg $3^\\circ$: NO reaction', 'Coupling with Phenol (weakly basic, pH 9–10): orange dye'],
+        diagram: 'phenol_ring',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy-Medium',
+        trick: 'Diazonium salt multi-tool: $\\text{H}_3\\text{PO}_2/\\text{H}_2\\text{O}$ or $\\text{EtOH}$ strips $-\\text{N}_2^+$ completely to $-\\text{H}$; $\\text{HBF}_4/\\Delta$ (Balz–Schiemann) installs $-\\text{F}$; $\\text{KI}$ installs $-\\text{I}$ WITHOUT $\\text{Cu}$ catalyst; $\\text{Cu}_2\\text{Cl}_2/\\text{HCl}$ (Sandmeyer) beats Gattermann ($\\text{Cu}/\\text{HCl}$) in yield!',
+        deriv: [
+          '$1^\\circ$ sulfonamide $\\text{R-NH-SO}_2\\text{Ph}$ retains an acidic $\\text{N–H}$ proton (acidic due to strong $-\\text{SO}_2-$ group), dissolving in aqueous $\\text{KOH}$.'
+        ],
+        trap: 'Aromatic coupling requires pH control: WITH PHENOL use slightly alkaline medium (pH 9–10, forms reactive phenoxide $\\text{PhO}^-$); WITH ANILINE use slightly ACIDIC medium (pH 4–5), because strong acid protonates aniline into unreactive $\\text{PhNH}_3^+$!'
+      },
+      {
+        id: 113,
+        subject: 'Chemistry',
+        chapter: 'Biomolecules',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Reducing Sugars, Mutarotation & Amino Acid Isoelectric Point',
+        subtitle: 'Hemiacetal vs acetal linkages in carbohydrates and zwitterion pI calculation',
+        formula: '\\text{pI} = \\frac{\\text{p}K_{a1} + \\text{p}K_{a2}}{2}, \\qquad [\\alpha]_{\\text{eq}}(\\text{D-Glucose}) = +52.5^\\circ \\;(\\text{36\\% } \\alpha, \\text{ 64\\% } \\beta)',
+        variables: ['Non-reducing sugar: SUCROSE ($\\alpha$-D-Glc C1 $\\leftrightarrow$ $\\beta$-D-Fru C2)', 'Reducing: Glucose, Fructose, Maltose, Lactose', 'Glycine: only achiral $\\alpha$-amino acid'],
+        diagram: 'titration_curve',
+        testedYears: '2024, 2023, 2022, 2021',
+        difficulty: 'Easy-Medium',
+        trick: 'Quick Sugar Test: A sugar is REDUCING (positive Tollens’/Fehling’s & shows mutarotation) if it has at least ONE free hemiacetal/hemiketal $-\\text{OH}$ on its anomeric carbon! Sucrose locks BOTH anomeric carbons ($C_1$ of glucose + $C_2$ of fructose) in an acetal/ketal glycosidic link $\\implies$ NON-reducing and NO mutarotation!',
+        deriv: [
+          'D-Glucose & D-Fructose BOTH give the EXACT SAME yellow osazone crystals with excess $\\text{PhNHNH}_2$ because C1 and C2 differences are wiped out (C2 epimers Mannose also matches!).'
+        ],
+        trap: 'Fructose is a ketose yet STILL gives a POSITIVE Tollens’ and Fehling’s test because under basic reagent conditions it tautomerizes via enediol intermediate into Glucose & Mannose!'
+      },
+      {
+        id: 114,
+        subject: 'Chemistry',
+        chapter: 'Qualitative Salt Analysis',
+        yieldLabel: 'High-Frequency JEE Main',
+        title: 'Cation Group Precipitation, Chromyl Chloride & Lassaigne',
+        subtitle: 'Selective $\\text{H}_2\\text{S}$ precipitation via $K_{sp}$, $\\text{CrO}_2\\text{Cl}_2$ test, and Prussian blue nitrogen test',
+        formula: '\\text{Group II } (\\text{acidic H}_2\\text{S}): \\text{Cu}^{2+}, \\text{Pb}^{2+}, \\text{Cd}^{2+}, \\qquad \\text{Group IV } (\\text{basic H}_2\\text{S}): \\text{Zn}^{2+}, \\text{Mn}^{2+}, \\text{Ni}^{2+}, \\text{Co}^{2+}',
+        variables: ['Chromyl chloride: $\\text{Cl}^- + \\text{K}_2\\text{Cr}_2\\text{O}_7 + \\text{conc. H}_2\\text{SO}_4 \\to \\text{CrO}_2\\text{Cl}_2$ (red vapors)', 'Prussian blue: $\\text{Fe}_4[\\text{Fe(CN)}_6]_3$', 'Violet with Nitroprusside: $\\text{S}^{2-}$'],
+        diagram: 'cfse_splitting',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Medium',
+        trick: 'Four highest-frequency Salt Analysis facts: (1) Group II uses $\\text{H}_2\\text{S} + \\text{dil. HCl}$ (common ion $\\text{H}^+$ suppresses $[\\text{S}^{2-}]$ so only very low $K_{sp}$ sulfides precipitate); Group IV uses $\\text{H}_2\\text{S} + \\text{NH}_4\\text{OH}$ ($\\text{OH}^-$ boosts $[\\text{S}^{2-}]$); (2) Chromyl chloride test is FAILS for covalent/insoluble chlorides like $\\text{AgCl}, \\text{Hg}_2\\text{Cl}_2, \\text{PbCl}_2, \\text{SnCl}_2$!',
+        deriv: [
+          'In Lassaigne’s test, if BOTH N and S are present, sodium fusion forms $\\text{NaSCN}$, giving BLOOD-RED $[\\text{Fe(SCN)}]^{2+}$ with $\\text{FeCl}_3$ (unless excess $\\text{Na}$ breaks it to $\\text{NaCN} + \\text{Na}_2\\text{S}$).'
+        ],
+        trap: 'Don’t mistake Chromyl Chloride red vapors for $\\text{Br}_2$! Passing $\\text{CrO}_2\\text{Cl}_2$ into $\\text{NaOH}$ gives YELLOW $\\text{Na}_2\\text{CrO}_4$ solution (positive $\\text{Cl}^-$), whereas $\\text{Br}_2$ gives a colorless solution!'
+      },
+      {
+        id: 115,
+        subject: 'Chemistry',
+        chapter: 'p-Block Oxoacids (Unique)',
+        yieldLabel: 'Unique Rank-Booster',
+        title: 'Phosphorus & Sulphur Oxoacids: Basicity & Peroxo Links',
+        subtitle: 'Counting replaceable $-\\text{OH}$ protons vs reducing $\\text{P–H}$ bonds and $-\\text{O–O}-$ linkages',
+        formula: '\\text{H}_3\\text{PO}_2 \\;(\\text{basicity } 1), \\quad \\text{H}_3\\text{PO}_3 \\;(\\text{basicity } 2), \\quad \\text{H}_3\\text{PO}_4 \\;(\\text{basicity } 3), \\quad \\text{H}_2\\text{S}_2\\text{O}_8 \\;(\\text{peroxo }-\\text{O–O}-)',
+        variables: ['$\\text{P–H}$ bonds in $\\text{H}_3\\text{PO}_2$: 2 (strongest reducer!)', '$\\text{H}_2\\text{SO}_5$ (Caro’s) & $\\text{H}_2\\text{S}_2\\text{O}_8$ (Marshall’s) have $-\\text{O–O}-$', 'Oleum $\\text{H}_2\\text{S}_2\\text{O}_7$ has $\\text{S–O–S}$'],
+        diagram: 'phenol_ring',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Medium',
+        trick: 'Every P oxoacid has AT LEAST ONE $\\text{P=O}$ and one $\\text{P–OH}$! Basicity = number of $-\\text{OH}$ groups ONLY ($\\text{H}$ bonded to $\\text{P}$ is NOT acidic, it’s reducing!). Also, whenever formal oxidation state of $\\text{S}$ exceeds $+6$ (e.g. $+7$ in $\\text{H}_2\\text{S}_2\\text{O}_8$, $+8$ in $\\text{H}_2\\text{SO}_5$, $+10$ in $\\text{CrO}_5$), there is ALWAYS a peroxo $-\\text{O–O}-$ bond where those oxygens have $-1$ state!',
+        deriv: [
+          'For two central atoms ($A_2$): if calculated $2\\times(\\text{max OS})$ equals actual total, link is $A\\text{–O–}A$; if less, link is $A\\text{–}A$ (like $\\text{H}_2\\text{S}_2\\text{O}_6$); if greater, link is $A\\text{–O–O–}A$!'
+        ],
+        trap: 'Remember $\\text{H}_3\\text{PO}_2 > \\text{H}_3\\text{PO}_3 > \\text{H}_3\\text{PO}_4$ in BOTH reducing power AND surprisingly acid strength ($K_{a1}$): $\\text{H}_3\\text{PO}_2$ is slightly stronger than $\\text{H}_3\\text{PO}_4$!'
+      },
+      {
+        id: 116,
+        subject: 'Chemistry',
+        chapter: 'Organic Rearrangements (Unique)',
+        yieldLabel: 'Unique Rank-Booster',
+        title: 'Pinacol–Pinacolone, Beckmann & Baeyer–Villiger',
+        subtitle: 'Classic 1,2-shifts: migratory aptitude ($\\text{H} > \\text{Ar} > 3^\\circ > 2^\\circ > 1^\\circ$) vs anti-periplanar geometry',
+        formula: '\\text{R}_2\\text{C=NOH} \\xrightarrow{\\text{H}^+} \\text{R-CO-NHR (anti-migration)}, \\qquad \\text{R-CO-R\'} \\xrightarrow{m\\text{-CPBA}} \\text{R-COO-R\'}',
+        variables: ['Pinacol: leave MOST stable carbocation, then migrate most electron-rich group', 'Beckmann: group ANTI to $-\\text{OH}$ ALWAYS migrates!', 'Baeyer-Villiger: $\\text{H} > 3^\\circ > 2^\\circ \\approx \\text{Ph} > 1^\\circ > \\text{Me}$'],
+        diagram: 'organic_mech',
+        testedYears: '2024, 2022, 2019',
+        difficulty: 'Hard',
+        trick: 'Three rearrangements in one glance: (1) In Pinacol–Pinacolone of unsymmetrical diols, first pick WHICH $-\\text{OH}$ leaves to form the MORE stable carbocation ($\\text{Ph}$/tertiary), THEN migrate from the adjacent carbon! (2) In Beckmann, NEVER check migratory aptitude—ONLY the group TRANS/ANTI to $-\\text{OH}$ migrates to N! (3) In Baeyer–Villiger, $m$-CPBA inserts $-\\text{O}-$ next to the group with HIGHER migratory aptitude (cyclic ketones expand into lactones!).',
+        deriv: [
+          'Aldehydes in Baeyer–Villiger migrate $\\text{H}$ faster than alkyl groups, cleanly forming carboxylic acids ($\\text{R-CHO} \\to \\text{R-COOH}$).'
+        ],
+        trap: 'Don’t apply $\\text{Ph} > 3^\\circ$ blindly in Pinacol vs Baeyer-Villiger: in Pinacol, $p$-$\\text{MeO-Ph} > \\text{Ph} > 3^\\circ > 2^\\circ > \\text{Me}$ (for aryl-alkyl diols), whereas in Baeyer-Villiger $3^\\circ$ alkyl actually beats $\\text{Ph}$ ($\\text{H} > 3^\\circ > \\text{cyc-hex} > 2^\\circ > \\text{Ph} > 1^\\circ$)!'
+      },
+      {
+        id: 117,
+        subject: 'Chemistry',
+        chapter: 'Stereochemistry (Unique)',
+        yieldLabel: 'Unique Rank-Booster',
+        title: 'R/S CIP Rules, Meso Symmetry & Enantiomeric Excess',
+        subtitle: 'Determining absolute configuration, optical purity, and meso compounds with $\\ge 2$ chiral centers',
+        formula: '\\%\\text{ ee} = \\frac{|[\\alpha]_{\\text{obs}}|}{[\\alpha]_{\\text{pure}}} \\times 100 = |\\%R - \\%S|, \\qquad \\text{No. of stereoisomers } (\\text{unsym}) = 2^n',
+        variables: ['CIP priority by atomic number $Z$ ($\\text{I} > \\text{Br} > \\text{Cl} > \\text{S} > \\text{F} > \\text{O} > \\text{N} > \\text{C} > \\text{D} > \\text{H}$)', 'Lowest group (#4) vertical in Fischer: Clockwise = $R$', '#4 HORIZONTAL in Fischer: FLIP result!'],
+        diagram: 'organic_mech',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Medium-Hard',
+        trick: 'Fischer R/S 5-Second Rule: Assign priorities $1 \\to 2 \\to 3$ ignoring #4. If #4 sits on a VERTICAL bond, Clockwise $= R$, Anticlockwise $= S$. If #4 sits on a HORIZONTAL bond, simply REVERSE your answer! Also, an even number of swaps in a Fischer projection keeps configuration UNCHANGED; an odd number flips $R \\leftrightarrow S$!',
+        deriv: [
+          'Meso compounds contain chiral centers yet are optically INACTIVE (internal compensation) because they possess a plane ($\\sigma$) or center ($i$) of symmetry.'
+        ],
+        trap: 'Molecules like cis-1,2-dimethylcyclohexane or 2,3-butanediol can have $(R,S)$ stereocenters yet be optically inactive meso forms; conversely, biphenyls/allenes/spiro compounds with NO chiral carbon can still be optically active if chiral axes lack $\\sigma/i$!'
+      },
+      {
+        id: 118,
+        subject: 'Chemistry',
+        chapter: 'Metallurgy & Batteries (Unique)',
+        yieldLabel: 'Unique Rank-Booster',
+        title: 'Ellingham Diagrams, Lead-Storage Battery & Fuel Cells',
+        subtitle: 'Thermodynamic oxide reduction criteria and commercial galvanic cell reactions',
+        formula: '\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ, \\qquad \\text{Pb} + \\text{PbO}_2 + 2\\text{H}_2\\text{SO}_4 \\underset{\\text{charge}}{\\overset{\\text{discharge}}{\\rightleftharpoons}} 2\\text{PbSO}_4 + 2\\text{H}_2\\text{O}',
+        variables: ['$\\text{C} \\to \\text{CO}$ slopes DOWNWARD ($\\Delta S^\\circ > 0$)', '$\\text{H}_2\\text{–O}_2$ fuel cell efficiency $\\approx 70\\%$', 'Mercury cell ($1.35\\text{ V}$): constant voltage (no ions in net rxn)'],
+        diagram: 'thermo_pv',
+        testedYears: '2024, 2023, 2021',
+        difficulty: 'Medium',
+        trick: 'Three battery facts tested repeatedly: (1) During DISCHARGE of a Lead-Storage battery, BOTH anode ($\\text{Pb}$) and cathode ($\\text{PbO}_2$) turn into solid $\\text{PbSO}_4$ while $\\text{H}_2\\text{SO}_4$ is consumed (density drops); (2) Mercury button cell voltage ($1.35\\text{ V}$) stays rock-steady throughout its life because the overall reaction $\\text{Zn(Hg)} + \\text{HgO} \\to \\text{ZnO} + \\text{Hg}$ involves NO dissolved ions whose concentration could drop!',
+        deriv: [
+          'Below $983\\text{ K}$ in a blast furnace, the $\\text{CO} \\to \\text{CO}_2$ line lies below $\\text{Fe}_2\\text{O}_3$, making $\\text{CO}$ the primary reducer; above $983\\text{ K}$, coke ($\\text{C} \\to \\text{CO}$) takes over.'
+        ],
+        trap: 'Rusting of iron is an electrochemical cell where iron acts as ANODE ($\\text{Fe} \\to \\text{Fe}^{2+} + 2e^-$) and $\\text{O}_2 + 4\\text{H}^+ + 4e^- \\to 2\\text{H}_2\\text{O}$ acts as CATHODE—higher pH (alkaline) INHIBITS rusting!'
+      },
+      {
+        id: 119,
+        subject: 'Chemistry',
+        chapter: 'Quantitative Analysis (Unique)',
+        yieldLabel: 'High-Yield (JEE Main)',
+        title: 'Dumas, Kjeldahl Nitrogen & Carius Halogen/Sulphur',
+        subtitle: 'Calculating %N, %X, %S, and %P in organic quantitative estimation',
+        formula: '\\%\\text{N}_{\\text{Kjeldahl}} = \\frac{1.4 \\times N_{\\text{acid}} \\times V_{\\text{acid (used)}}}{w_{\\text{sample}}}, \\qquad \\%\\text{N}_{\\text{Dumas}} = \\frac{28 \\times V_{\\text{N}_2\\text{ (STP)}}}{22400 \\times w} \\times 100',
+        variables: ['Carius Cl: $\\%\\text{Cl} = \\frac{35.5}{143.5}\\frac{m_{\\text{AgCl}}}{w}\\times 100$', 'Carius S: $\\%\\text{S} = \\frac{32}{233}\\frac{m_{\\text{BaSO}_4}}{w}\\times 100$', '$M_{\\text{AgBr}} = 188$, $M_{\\text{AgI}} = 235$'],
+        diagram: 'chem_kinetics',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Easy-Medium',
+        trick: 'Kjeldahl 5-Second Formula: Always compute milliequivalents of acid neutralized by $\\text{NH}_3$: $\\text{meq}_{\\text{NH}_3} = (M\\cdot V\\cdot n_f)_{\\text{acid initial}} - (M\\cdot V\\cdot n_f)_{\\text{NaOH back-titrated}}$. Then simply multiply by $1.4 / w$! (Remember $n_f = 2$ for $\\text{H}_2\\text{SO}_4$!)',
+        deriv: [
+          'Mass of N $= \\text{meq} \\times 14\\times 10^{-3}\\text{ g}$, so $\\%\\text{N} = \\frac{\\text{meq} \\times 14 \\times 10^{-3}}{w} \\times 100 = \\frac{1.4 \\times \\text{meq}}{w}$.'
+        ],
+        trap: 'CRITICAL KJELDAHL TRAP: Kjeldahl’s method FAILS for compounds containing nitrogen in a RING (pyridine, pyrrole), NITRO groups ($-\\text{NO}_2$), or AZO groups ($-\\text{N=N}-$), because they do NOT convert quantitatively into $(\\text{NH}_4)_2\\text{SO}_4$!'
+      },
+      {
+        id: 120,
+        subject: 'Chemistry',
+        chapter: 'Purification & Chromatography (Unique)',
+        yieldLabel: 'Unique Rank-Booster',
+        title: 'Distillation Types, Steam Distillation & $R_f$ Chromatography',
+        subtitle: 'Choosing separation techniques based on boiling point gap, decomposition, and $R_f$ partition',
+        formula: 'R_f = \\frac{\\text{Distance travelled by solute}}{\\text{Distance travelled by solvent front}} \\le 1, \\qquad P_{\\text{total}} = P_{\\text{water}}^\\circ + P_{\\text{org}}^\\circ',
+        variables: ['Simple distillation: $\\Delta T_b > 25\\text{ K}$', 'Fractional distillation: $\\Delta T_b < 25\\text{ K}$ (e.g. crude oil, acetone+MeOH)', 'Reduced pressure: Glycerol from spent lye'],
+        diagram: 'titration_curve',
+        testedYears: '2024, 2023, 2022',
+        difficulty: 'Easy',
+        trick: 'Four purification matches tested straight from NCERT: (1) $o$-Nitrophenol (intramolecular H-bond, volatile) vs $p$-Nitrophenol (intermolecular H-bond, non-volatile) $\\to$ STEAM DISTILLATION! (2) Glycerol (decomposes at $290^\\circ\\text{C}$) $\\to$ DISTILLATION UNDER REDUCED PRESSURE! (3) Chloroform + Aniline ($\\Delta T_b = 123\\text{ K}$) $\\to$ SIMPLE DISTILLATION; (4) Camphor/Benzoic acid/Naphthalene $\\to$ SUBLIMATION!',
+        deriv: [
+          'In steam distillation, two immiscible liquids boil as soon as $P_{\\text{water}}^\\circ + P_{\\text{org}}^\\circ = P_{\\text{atm}}$, guaranteed BELOW $100^\\circ\\text{C}$!'
+        ],
+        trap: 'In Column Chromatography, the MOST strongly adsorbed (polar on silica/alumina) component moves the SLOWEST and elutes LAST ($R_f$ is smallest), whereas the LEAST adsorbed component elutes FIRST!'
       }
     ];
 
@@ -3626,7 +6415,7 @@
       CARDS: 'momentum_custom_cards_v1',
       BOOKMARKS: 'momentum_bookmarks_v1',
       REVIEWED: 'momentum_reviewed_v1',
-      THEME: 'momentum_theme_cfg_v1',
+      THEME: 'momentum_theme_cfg_v2',
       HISTORY: 'momentum_viewed_history_v1'
     };
 
@@ -3649,14 +6438,14 @@
       }
     }
 
-    // Midnight Ink is the STRICT DEFAULT theme for all first-time visitors.
+    // Gruvbox Dark is the STRICT DEFAULT theme for all first-time visitors.
     // Only when a user actively saves a custom theme (localStorage.THEME) do we override it.
     const DEFAULT_THEME = {
-      presetId: 'midnight',
-      bg: '#161513',
-      card: '#211F1C',
-      accent: '#E28463',
-      text: '#F4F0E8',
+      presetId: 'gruvbox',
+      bg: '#282828',
+      card: '#3c3836',
+      accent: '#fabd2f',
+      text: '#ebdbb2',
       bgMode: 'globe',
       bgOpacity: 72
     };
@@ -4018,6 +6807,9 @@
       document.getElementById('bookmark-count').textContent = bookmarks.size;
       document.getElementById('toggle-bookmarks').classList.toggle('active', showBookmarksOnly);
 
+      const browseCountEl = document.getElementById('browse-count');
+      if (browseCountEl) browseCountEl.textContent = allCards.length;
+
       // High-Frequency pill active state
       const hfBtn = document.getElementById('toggle-highfreq');
       if (hfBtn) hfBtn.setAttribute('aria-pressed', showHighFreqOnly ? 'true' : 'false');
@@ -4223,6 +7015,176 @@
       renderStage();
     }
 
+    // ===================== SUBJECT-WISE FLASHCARD BROWSER =====================
+    let browseSubjectFilter = 'All';
+    let browseSearchQuery = '';
+    let browseHighFreqOnly = false;
+
+    function getBrowseSubjectBuckets() {
+      const counts = { All: allCards.length, Physics: 0, Mathematics: 0, Chemistry: 0, Other: 0 };
+      allCards.forEach((c) => {
+        if (c.subject === 'Physics' || c.subject === 'Mathematics' || c.subject === 'Chemistry') {
+          counts[c.subject] += 1;
+        } else {
+          counts.Other += 1;
+        }
+      });
+      return counts;
+    }
+
+    function renderBrowseTabs() {
+      const tabsEl = document.getElementById('browse-subject-tabs');
+      if (!tabsEl) return;
+      const counts = getBrowseSubjectBuckets();
+      const tabs = [
+        { key: 'All', label: `All (${counts.All})` },
+        { key: 'Physics', label: `Physics (${counts.Physics})` },
+        { key: 'Mathematics', label: `Mathematics (${counts.Mathematics})` },
+        { key: 'Chemistry', label: `Chemistry (${counts.Chemistry})` },
+      ];
+      if (counts.Other > 0) {
+        tabs.push({ key: 'Other', label: `Custom (${counts.Other})` });
+      }
+      if (browseSubjectFilter === 'Other' && counts.Other === 0) {
+        browseSubjectFilter = 'All';
+      }
+
+      tabsEl.innerHTML = tabs
+        .map(
+          (t) => `<button type="button" class="browse-tab ${browseSubjectFilter === t.key ? 'active' : ''}" data-bsubj="${t.key}" role="tab" aria-selected="${browseSubjectFilter === t.key ? 'true' : 'false'}">${t.label}</button>`
+        )
+        .join('');
+
+      tabsEl.querySelectorAll('.browse-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          browseSubjectFilter = btn.dataset.bsubj;
+          renderBrowseModal();
+        });
+      });
+    }
+
+    function renderBrowseModal() {
+      renderBrowseTabs();
+      const listEl = document.getElementById('browse-list');
+      const summaryEl = document.getElementById('browse-result-summary');
+      const hfBtn = document.getElementById('browse-hf-toggle');
+      if (hfBtn) {
+        hfBtn.classList.toggle('active', browseHighFreqOnly);
+        hfBtn.setAttribute('aria-pressed', browseHighFreqOnly ? 'true' : 'false');
+      }
+      if (!listEl) return;
+
+      const q = browseSearchQuery.trim().toLowerCase();
+      const filtered = allCards.filter((card) => {
+        const isCoreSubj = card.subject === 'Physics' || card.subject === 'Mathematics' || card.subject === 'Chemistry';
+        const subjMatch =
+          browseSubjectFilter === 'All' ||
+          (browseSubjectFilter === 'Other' ? !isCoreSubj : card.subject === browseSubjectFilter);
+        if (!subjMatch) return false;
+        if (browseHighFreqOnly && !isHighFrequency(card)) return false;
+        if (!q) return true;
+        const hay = `#${card.id} ${card.subject} ${card.chapter} ${card.title} ${card.subtitle || ''} ${card.testedYears || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (summaryEl) {
+        summaryEl.textContent = `Showing ${filtered.length} of ${allCards.length} flashcards`;
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="browse-empty">No matching flashcards found. Try clearing the search or switching subjects.</div>`;
+        return;
+      }
+
+      const subjectOrder = ['Physics', 'Mathematics', 'Chemistry'];
+      const groups = new Map();
+      subjectOrder.forEach((s) => groups.set(s, []));
+      filtered.forEach((card) => {
+        const key = groups.has(card.subject) ? card.subject : card.subject || 'Other';
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(card);
+      });
+
+      const sectionsHtml = [];
+      for (const [subj, cards] of groups.entries()) {
+        if (cards.length === 0) continue;
+        const cardsHtml = cards
+          .map((card) => {
+            const isCurrent = currentCard && currentCard.id === card.id;
+            const isSaved = bookmarks.has(card.id);
+            const isDone = reviewedIds.has(card.id);
+            const hf = isHighFrequency(card);
+            return `
+              <button type="button" class="browse-card-btn ${isCurrent ? 'is-current' : ''}" data-browse-id="${card.id}">
+                <div class="browse-card-top">
+                  <span class="browse-card-chap">${escapeHtml(card.chapter)}</span>
+                  <span class="browse-card-id">#${card.id}</span>
+                </div>
+                <div class="browse-card-title">${renderInlineMath(card.title)}</div>
+                <div class="browse-card-foot">
+                  <span>${escapeHtml(card.difficulty)}${hf ? ' · 🔥 High-Freq' : ''}</span>
+                  <span class="browse-badges">
+                    ${isSaved ? '<span title="Bookmarked">★ Saved</span>' : ''}
+                    ${isDone ? '<span title="Reviewed">✓ Seen</span>' : ''}
+                  </span>
+                </div>
+              </button>
+            `;
+          })
+          .join('');
+
+        sectionsHtml.push(`
+          <section class="browse-subject-section">
+            <div class="browse-subject-header">
+              <span>${escapeHtml(subj)}</span>
+              <span class="browse-subject-count">${cards.length} card${cards.length === 1 ? '' : 's'}</span>
+            </div>
+            <div class="browse-grid">${cardsHtml}</div>
+          </section>
+        `);
+      }
+
+      listEl.innerHTML = sectionsHtml.join('');
+      listEl.querySelectorAll('.browse-card-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          jumpToCardFromBrowser(Number(btn.dataset.browseId));
+        });
+      });
+    }
+
+    function openBrowseModal() {
+      browseSubjectFilter = activeSubject === 'All' ? 'All' : activeSubject;
+      browseSearchQuery = '';
+      const searchEl = document.getElementById('browse-search-input');
+      if (searchEl) searchEl.value = '';
+      browseHighFreqOnly = showHighFreqOnly;
+      renderBrowseModal();
+      openModal('browse-modal');
+      setTimeout(() => searchEl?.focus(), 60);
+    }
+
+    function jumpToCardFromBrowser(cardId) {
+      const card = allCards.find((c) => c.id === cardId);
+      if (!card) return;
+      if (currentCard && currentCard.id !== card.id) {
+        cardHistory.push(currentCard.id);
+        if (cardHistory.length > 50) cardHistory.shift();
+      }
+      const nextSubj =
+        card.subject === 'Physics' || card.subject === 'Mathematics' || card.subject === 'Chemistry'
+          ? card.subject
+          : 'All';
+      activeSubject = browseSubjectFilter === 'All' ? 'All' : nextSubj;
+      showBookmarksOnly = false;
+      showHighFreqOnly = false;
+      document.querySelectorAll('.subject-tab[data-subject]').forEach((tab) => {
+        tab.classList.toggle('active', tab.dataset.subject === activeSubject);
+      });
+      currentCard = card;
+      closeModal('browse-modal');
+      renderStage();
+    }
+
     function toggleCurrentBookmark(e) {
       if (e) e.stopPropagation();
       if (!currentCard) return;
@@ -4379,8 +7341,27 @@
       clearViewedHistory();
     });
 
+    // Subject-wise Flashcard Browser modal events
+    document.getElementById('open-browse-modal')?.addEventListener('click', openBrowseModal);
+    document.getElementById('browse-search-input')?.addEventListener('input', (e) => {
+      browseSearchQuery = e.target.value || '';
+      renderBrowseModal();
+    });
+    document.getElementById('browse-hf-toggle')?.addEventListener('click', () => {
+      browseHighFreqOnly = !browseHighFreqOnly;
+      renderBrowseModal();
+    });
+
     // Keyboard Shortcuts: [Space] to Flip • [Left Arrow] Previous • [Right Arrow] for Next
     document.addEventListener('keydown', (e) => {
+      if (!hasEnteredSite) {
+        if (e.key === 'Enter' && !e.target?.closest('.gate-device-switch, .gate-pcontrols, .gate-preview-card, a')) {
+          e.preventDefault();
+          enterMomentumSite();
+        }
+        return;
+      }
+
       const anyModalOpen = document.querySelector('.modal-backdrop.open');
       if (anyModalOpen) {
         if (e.key === 'Escape') anyModalOpen.classList.remove('open');
@@ -4932,18 +7913,19 @@
     // Bump PATCH_RELEASE.version whenever you deploy a site update so all users
     // see the short patch popup once and get a clearable dot on Updates.
     const PATCH_RELEASE = {
-      version: '2.2',
-      tag: 'Update • v2.2',
+      version: '2.5',
+      tag: 'Update • v2.5',
       intro: 'Latest improvements now live:',
       items: [
-        '<strong>PDF &amp; Notes to Cards:</strong> Upload PDFs, note images, or text notes to generate flashcards with AI.',
-        '<strong>Settings &amp; GitHub Link:</strong> Manage settings from the top bar and access the GitHub repo from the bottom corner.'
+        '<strong>Subject-Wise Deck Browser:</strong> Click <em>All Cards</em> in the top bar to browse all 120+ flashcards organized by Physics, Mathematics &amp; Chemistry, search chapters, and jump to any card.',
+        '<strong>Gruvbox Dark Default Theme:</strong> Warm Gruvbox Dark is now the default look across the entire Momentum hub.'
       ]
     };
 
     const PATCH_STORAGE_KEY = 'momentum_patch_seen_version';
     const patchModalEl = document.getElementById('patch-modal');
     const updatesDotEl = document.getElementById('updates-dot');
+    let hasEnteredSite = false;
 
     function renderPatchNotes() {
       const tagEl = document.getElementById('patch-version-tag');
@@ -4997,7 +7979,156 @@
     });
 
     // =========================================================================
-    // 11. BOOTSTRAP APP
+    // 11. ENTRY GATE & LIVE INTERACTIVE DEVICE PREVIEW
+    // =========================================================================
+    let gatePreviewTimer = null;
+    let gatePreviewPaused = false;
+    let gatePreviewIdx = 0;
+    let gatePreviewFlipped = false;
+
+    function getGatePreviewCards() {
+      const picks = [
+        BASE_CARDS.find((c) => c.id === 1),
+        BASE_CARDS.find((c) => c.subject === 'Mathematics'),
+        BASE_CARDS.find((c) => c.subject === 'Chemistry'),
+        BASE_CARDS.find((c) => c.id === 3)
+      ].filter(Boolean);
+      return picks.length > 0 ? picks : BASE_CARDS.slice(0, 4);
+    }
+
+    function renderGatePreviewCard() {
+      const cards = getGatePreviewCards();
+      const card = cards[gatePreviewIdx % cards.length];
+      if (!card) return;
+
+      const cardEl = document.getElementById('gate-preview-card');
+      if (cardEl) cardEl.classList.toggle('is-flipped', gatePreviewFlipped);
+
+      document.getElementById('gate-p-tax').textContent = `${card.subject.toUpperCase()} • ${card.chapter.toUpperCase()}`;
+      document.getElementById('gate-p-num').textContent = `Card #${card.id}`;
+      document.getElementById('gate-p-title').innerHTML = renderInlineMath(card.title);
+      document.getElementById('gate-p-formula').innerHTML = renderDisplayMath(card.formula.split(/\\q?quad/)[0].trim());
+      document.getElementById('gate-p-diagram').innerHTML = getDiagramSVG(card.diagram);
+
+      document.getElementById('gate-p-back-tax').textContent = `${card.subject.toUpperCase()} • TRICK & TRAP`;
+      document.getElementById('gate-p-back-num').textContent = `Card #${card.id}`;
+      document.getElementById('gate-p-trick').innerHTML = renderInlineMath(card.trick);
+      document.getElementById('gate-p-trap').innerHTML = renderInlineMath(card.trap);
+
+      document.querySelectorAll('.gate-mini-tab[data-mini-subj]').forEach((tab) => {
+        tab.classList.toggle('active', tab.dataset.miniSubj === card.subject);
+      });
+
+      const flipBtn = document.getElementById('gate-pflip-btn');
+      if (flipBtn) flipBtn.textContent = gatePreviewFlipped ? 'Show Formula' : 'Flip Card';
+
+      const statusEl = document.getElementById('gate-pstatus');
+      if (statusEl) {
+        statusEl.textContent = `${(gatePreviewIdx % cards.length) + 1} / ${cards.length} · ${gatePreviewPaused ? 'Manual' : 'Auto'}`;
+      }
+    }
+
+    function stopGatePreviewLoop() {
+      if (gatePreviewTimer) {
+        clearTimeout(gatePreviewTimer);
+        gatePreviewTimer = null;
+      }
+    }
+
+    function scheduleGatePreviewStep() {
+      stopGatePreviewLoop();
+      if (hasEnteredSite || gatePreviewPaused) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      gatePreviewTimer = setTimeout(() => {
+        if (hasEnteredSite || gatePreviewPaused) return;
+        const flipBtn = document.getElementById('gate-pflip-btn');
+        const nextBtn = document.getElementById('gate-pnext-btn');
+        const cardEl = document.getElementById('gate-preview-card');
+
+        if (!gatePreviewFlipped) {
+          if (flipBtn) flipBtn.classList.add('is-primed');
+          setTimeout(() => {
+            if (flipBtn) flipBtn.classList.remove('is-primed');
+            gatePreviewFlipped = true;
+            renderGatePreviewCard();
+            scheduleGatePreviewStep();
+          }, 260);
+        } else {
+          if (nextBtn) nextBtn.classList.add('is-primed');
+          if (cardEl) cardEl.classList.add('is-switching');
+          setTimeout(() => {
+            if (nextBtn) nextBtn.classList.remove('is-primed');
+            if (cardEl) cardEl.classList.remove('is-switching');
+            gatePreviewFlipped = false;
+            gatePreviewIdx = (gatePreviewIdx + 1) % getGatePreviewCards().length;
+            renderGatePreviewCard();
+            scheduleGatePreviewStep();
+          }, 260);
+        }
+      }, gatePreviewFlipped ? 3400 : 2800);
+    }
+
+    function initEntryGate() {
+      const rig = document.getElementById('gate-device-rig');
+      document.querySelectorAll('.gate-device-btn[data-gate-device]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.gateDevice;
+          if (rig) rig.dataset.device = mode;
+          document.querySelectorAll('.gate-device-btn[data-gate-device]').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+          });
+        });
+      });
+
+      const pauseAndRender = () => {
+        gatePreviewPaused = true;
+        stopGatePreviewLoop();
+        renderGatePreviewCard();
+      };
+
+      document.getElementById('gate-preview-card')?.addEventListener('click', () => {
+        gatePreviewFlipped = !gatePreviewFlipped;
+        pauseAndRender();
+      });
+
+      document.getElementById('gate-pflip-btn')?.addEventListener('click', () => {
+        gatePreviewFlipped = !gatePreviewFlipped;
+        pauseAndRender();
+      });
+
+      document.getElementById('gate-pnext-btn')?.addEventListener('click', () => {
+        gatePreviewFlipped = false;
+        gatePreviewIdx = (gatePreviewIdx + 1) % getGatePreviewCards().length;
+        pauseAndRender();
+      });
+
+      document.getElementById('gate-enter-btn')?.addEventListener('click', enterMomentumSite);
+    }
+
+    function enterMomentumSite() {
+      if (hasEnteredSite) return;
+      hasEnteredSite = true;
+      stopGatePreviewLoop();
+
+      const gate = document.getElementById('entry-gate');
+      document.body.classList.remove('gate-active');
+      if (gate) {
+        gate.classList.add('is-entering');
+        setTimeout(() => {
+          gate.classList.add('is-dismissed');
+        }, 420);
+      }
+
+      if (!hasSeenCurrentPatch()) {
+        setTimeout(() => {
+          patchModalEl?.classList.add('open');
+        }, 380);
+      }
+    }
+
+    // =========================================================================
+    // 12. BOOTSTRAP APP
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       // Fresh Claude-style study line on every refresh
@@ -5008,6 +8139,7 @@
       initThemeStudio();
       syncThemeControlsUI();
       renderPatchNotes();
+      initEntryGate();
 
       const boot = () => {
         if (typeof katex === 'undefined') {
@@ -5017,15 +8149,13 @@
         currentCard = pickRandomCard();
         renderStage();
         buildBackdropCards();
+        renderGatePreviewCard();
+        scheduleGatePreviewStep();
       };
       boot();
 
       if (hasSeenCurrentPatch()) {
         if (updatesDotEl) updatesDotEl.classList.add('is-seen');
-      } else {
-        setTimeout(() => {
-          patchModalEl?.classList.add('open');
-        }, 350);
       }
     });
   </script>

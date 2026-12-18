@@ -3,15 +3,16 @@
 
 
 Minimalist, distraction-free flashcards built for rapid JEE Main & Advanced revision.
-🌐 Live App: momentzn.vercel.app
+🌐 Live App: https://momentum-1-d5xi.vercel.app
 
 ✨ Features
 
-• 🧠 High-Yield Cards — Curated formulas, derivations, shortcut tricks, and common exam traps.
-• ⚡ Fluid Navigation — Switch cards effortlessly via buttons, left-side screen taps, or keyboard shortcuts (Space to flip · ← → to navigate).
-• 🌑 Aesthetic Dark Mode — Clean, low-glare interface crafted for focused late-night study sessions on desktop & mobile.
-• 📋 Patch Notes — Built-in update modal to keep track of the latest features.
+• 🧠 120+ High-Yield & Rank-Booster Cards — Curated Physics, Mathematics, and Chemistry formulas, derivations, shortcut tricks, and common exam traps.
+• 📚 Subject-Wise Deck Browser — View all flashcards organized by subject and chapter, search instantly, and jump straight to any card.
+• ✨ AI PDF & Notes Studio — Upload PDFs, note photos, or chapter prompts to generate KaTeX flashcards with live progress.
+• 🎨 Gruvbox Dark Default & Theme Studio — Warm, low-glare Gruvbox Dark theme with customizable presets and a 3D formula globe.
+• ⚡ Fluid Navigation — Switch cards via buttons, left-side screen taps, or keyboard shortcuts (Space to flip · ← → to navigate).
 
 🛠️ Built With
 
-HTML5 · CSS3 · Vanilla JS · Vercel
+HTML5 · CSS3 · Vanilla JS · KaTeX · Express · Gemini AI · Vercel

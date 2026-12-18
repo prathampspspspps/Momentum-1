@@ -52,6 +52,12 @@ const ALLOWED_DIAGRAMS = [
   'organic_mech',
   'phenol_ring',
   'thermo_pv',
+  'wheatstone_bridge',
+  'shm_spring',
+  'fluid_bernoulli',
+  'wave_doppler',
+  'ellipse_foci',
+  'titration_curve',
 ];
 
 const FLASHCARD_SCHEMA = {
@@ -442,6 +448,10 @@ app.use((req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Momentum server listening on http://0.0.0.0:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Momentum server listening on http://0.0.0.0:${PORT}`);
+  });
+}
+
+export default app;
